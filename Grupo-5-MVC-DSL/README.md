@@ -1,7 +1,7 @@
 # Generador de modelos MVC desde DSL
 
 **Universidad Interamericana de Panamá · Compiladores · Grupo 5**  
-Alonso Pinzón, Miguel Mes, Carlos Contreras y Abel Gallardo
+Alonso Pinzón, Miguel Mes, Carlos Contreras
 
 MVC-DSL convierte un esquema de datos escrito en un lenguaje específico de dominio (DSL) en una aplicación web Python que puede instalarse y ejecutarse por separado. La salida contiene modelos SQLAlchemy, controladores Flask, formularios, vistas Jinja y una migración inicial de Alembic. La demostración principal declara `Autor` y `Libro`. El ejemplo de inventario usa el mismo compilador para generar `Categoria` y `Producto`.
 
