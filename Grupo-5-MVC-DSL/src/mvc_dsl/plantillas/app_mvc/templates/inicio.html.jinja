@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+<h1><<| proyecto.nombre|capitalize |>></h1>
+<p>Seleccione una entidad para consultar o administrar sus registros.</p>
+<ul class="tarjetas">
+[% for entidad in proyecto.entidades %]
+    <li><a href="{{ url_for('<<| entidad.slug |>>.index') }}"><<| entidad.nombre |>> <span>Ver registros →</span></a></li>
+[% endfor %]
+</ul>
+{% endblock %}

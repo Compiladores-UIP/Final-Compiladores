@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block titulo %}Crear Categoria{% endblock %}
+{% block contenido %}
+<h1>Crear registro de Categoria</h1>
+{% set cancelar = url_for('categoria.index') %}
+{% include "formulario.html" %}
+{% endblock %}

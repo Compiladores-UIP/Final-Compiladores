@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Catálogo{% endblock %} · MVC-DSL</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='catalogo.css') }}">
+</head>
+<body>
+<header>
+  <nav aria-label="Catálogo">
+    <a href="{{ url_for('web.proyectos') }}">Catálogo MVC-DSL</a>
+    {% if not ocultar_sesion and current_user.is_authenticated %}
+      <span>{{ current_user.usuario }} · {{ current_user.rol }}</span>
+      <form method="post" action="{{ url_for('web.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="alterno">Cerrar sesión</button>
+      </form>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% for mensaje in get_flashed_messages() %}
+    <p class="aviso" role="status">{{ mensaje }}</p>
+  {% endfor %}
+  {% block contenido %}{% endblock %}
+</main>
+</body>
+</html>

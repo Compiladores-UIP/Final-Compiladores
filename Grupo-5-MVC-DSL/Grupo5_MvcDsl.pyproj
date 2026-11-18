@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{094E1293-A3C9-4B18-99CE-547965033908}</ProjectGuid>
+    <Name>Grupo5_MvcDsl</Name>
+    <ProjectHome>.</ProjectHome>
+    <StartupFile>iniciar_catalogo.py</StartupFile>
+    <WorkingDirectory>.</WorkingDirectory>
+    <SearchPath>src</SearchPath>
+    <OutputPath>.</OutputPath>
+    <LaunchProvider>Standard Python launcher</LaunchProvider>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="iniciar_catalogo.py" />
+    <Compile Include="src\**\*.py" Exclude="src\**\plantillas\**" />
+    <Compile Include="tests\**\*.py" />
+    <Compile Include="migrations_catalogo\**\*.py" />
+    <Content Include="src\mvc_dsl\plantillas\**\*" Exclude="**\__pycache__\**" />
+    <Content Include="src\catalogo\templates\**\*;src\catalogo\static\**\*" />
+    <Content Include="ejemplos\entrada\*.mvcdsl;db\*.sql" />
+    <Content Include="README.md;pyproject.toml;requirements.txt;requirements-dev.txt;alembic_catalogo.ini;.env.example" />
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
+</Project>

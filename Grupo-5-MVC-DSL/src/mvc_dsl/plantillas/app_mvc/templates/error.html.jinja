@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}Solicitud interrumpida{% endblock %}
+{% block contenido %}
+<section class="panel corto">
+    <h1>Solicitud interrumpida</h1>
+    <p class="aviso error" role="alert">{{ mensaje }}</p>
+    <a href="{{ url_for('inicio') }}">Volver al inicio</a>
+</section>
+{% endblock %}

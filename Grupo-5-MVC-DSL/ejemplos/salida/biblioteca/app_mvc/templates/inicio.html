@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+<h1>Biblioteca</h1>
+<p>Seleccione una entidad para consultar o administrar sus registros.</p>
+<ul class="tarjetas">
+    <li><a href="{{ url_for('autor.index') }}">Autor <span>Ver registros →</span></a></li>
+    <li><a href="{{ url_for('libro.index') }}">Libro <span>Ver registros →</span></a></li>
+</ul>
+{% endblock %}

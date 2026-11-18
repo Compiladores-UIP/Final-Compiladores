@@ -1,0 +1,81 @@
+Comando: python -m mvc_dsl compilar ejemplos/entrada/biblioteca.mvcdsl --output build\evidencia-62m21ppg\biblioteca
+Código de salida: 0
+
+Proyecto biblioteca generado en build\evidencia-62m21ppg\biblioteca.
+Manifiesto con 38 archivos.
+
+SHA-256 de fuente normalizada: d92a0dadf54dfb4eff9c1be78b81e5c75516e8a699b8fc50c4cc681f568e0f3a
+SHA-256 de IR: 59eecbff3d3bf5245ab1186c3d3fc929c43146b162d2d1b7e144df7f918c704c
+
+Árbol de archivos publicados
+
+.env.example
+.gitignore
+README.md
+alembic.ini
+app_mvc/__init__.py
+app_mvc/controladores/__init__.py
+app_mvc/controladores/autor.py
+app_mvc/controladores/libro.py
+app_mvc/crud.py
+app_mvc/db.py
+app_mvc/formularios/__init__.py
+app_mvc/formularios/autor.py
+app_mvc/formularios/libro.py
+app_mvc/modelos/__init__.py
+app_mvc/modelos/_usuario.py
+app_mvc/modelos/autor.py
+app_mvc/modelos/libro.py
+app_mvc/seguridad.py
+app_mvc/static/estilos.css
+app_mvc/templates/autor/create.html
+app_mvc/templates/autor/delete.html
+app_mvc/templates/autor/detail.html
+app_mvc/templates/autor/edit.html
+app_mvc/templates/autor/index.html
+app_mvc/templates/base.html
+app_mvc/templates/error.html
+app_mvc/templates/formulario.html
+app_mvc/templates/inicio.html
+app_mvc/templates/libro/create.html
+app_mvc/templates/libro/delete.html
+app_mvc/templates/libro/detail.html
+app_mvc/templates/libro/edit.html
+app_mvc/templates/libro/index.html
+app_mvc/templates/login.html
+app_mvc/validadores.py
+migrations/env.py
+migrations/versions/0001_inicial.py
+requirements.txt
+manifiesto.json
+
+Extractos de los archivos publicados
+
+app_mvc/modelos/libro.py
+class Libro(db.Base):
+...
+        _sa.ForeignKey(
+            "autor.id",
+            name="fk_libro_autor_id", ondelete="NO ACTION",
+        ),
+
+app_mvc/controladores/libro.py
+bp = Blueprint("libro", __name__, url_prefix="/libro")
+...
+@bp.get("/")
+@login_required
+def index():
+
+app_mvc/templates/libro/detail.html
+    <dt>Autor id</dt>
+    <dd>{{ entidad.valor(registro, 'autor_id') }}</dd>
+
+migrations/versions/0001_inicial.py
+    op.create_table(
+        "libro",
+...
+        sa.ForeignKeyConstraint(
+            ["autor_id"], ["autor.id"],
+            name="fk_libro_autor_id", ondelete="NO ACTION",
+        ),
+

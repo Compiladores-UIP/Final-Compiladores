@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Eliminar Autor{% endblock %}
+{% block contenido %}
+<h1>Eliminar Autor #{{ registro.id }}</h1>
+<form method="post" class="panel corto">
+    {{ formulario.hidden_tag() }}
+    <p>Se eliminará el registro <strong>{{ registro._etiqueta }}</strong>.</p>
+    <p class="casilla">{{ formulario.confirmar() }} {{ formulario.confirmar.label }}</p>
+    {% for error in formulario.confirmar.errors %}<p class="mensaje-error">{{ error }}</p>{% endfor %}
+    <div class="acciones">
+        <button class="peligro" type="submit">Eliminar registro</button>
+        <a href="{{ url_for('autor.detail', registro_id=registro.id) }}">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block titulo %}Producto{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+    <h1>Registros de Producto</h1>
+    <a class="boton" href="{{ url_for('producto.create') }}">Nuevo registro</a>
+</div>
+{% if registros %}
+<div class="tabla">
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Sku</th>
+                <th scope="col">Descripcion</th>
+                <th scope="col">Existencias</th>
+                <th scope="col">Categoria id</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for registro in registros %}
+            <tr>
+                <th scope="row"><a href="{{ url_for('producto.detail', registro_id=registro.id) }}">{{ registro.id }}</a></th>
+                <td>{{ entidad.valor(registro, 'sku') }}</td>
+                <td>{{ entidad.valor(registro, 'descripcion') }}</td>
+                <td>{{ entidad.valor(registro, 'existencias') }}</td>
+                <td>{{ entidad.valor(registro, 'categoria_id') }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="panel">Aún no hay registros.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,2250 @@
+{
+  "fuente": "PROYECTO biblioteca {\n  // Un autor puede tener varios libros.\n  ENTIDAD Autor {\n    id: ENTERO PK AUTO;\n    nombre: TEXTO(120) REQUERIDO;\n    correo: TEXTO(160) REQUERIDO UNICO;\n  }\n\n  ENTIDAD Libro {\n    id: ENTERO PK AUTO;\n    titulo: TEXTO(180) REQUERIDO;\n    anio: ENTERO;\n    precio: DECIMAL(10,2) REQUERIDO;\n    disponible: BOOLEANO REQUERIDO;\n    fecha_publicacion: FECHA;\n    autor_id: ENTERO REQUERIDO FK Autor.id;\n  }\n\n  RELACION Autor 1:N Libro POR autor_id;\n}\n",
+  "origen": "ejemplos/entrada/biblioteca.mvcdsl",
+  "tokens": [
+    {
+      "tipo": "PROYECTO",
+      "lexema": "PROYECTO",
+      "span": {
+        "inicio": 0,
+        "fin": 8,
+        "linea": 1,
+        "columna": 1,
+        "linea_fin": 1,
+        "columna_fin": 9
+      },
+      "linea": 1,
+      "columna": 1
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "biblioteca",
+      "span": {
+        "inicio": 9,
+        "fin": 19,
+        "linea": 1,
+        "columna": 10,
+        "linea_fin": 1,
+        "columna_fin": 20
+      },
+      "linea": 1,
+      "columna": 10
+    },
+    {
+      "tipo": "{",
+      "lexema": "{",
+      "span": {
+        "inicio": 20,
+        "fin": 21,
+        "linea": 1,
+        "columna": 21,
+        "linea_fin": 1,
+        "columna_fin": 22
+      },
+      "linea": 1,
+      "columna": 21
+    },
+    {
+      "tipo": "ENTIDAD",
+      "lexema": "ENTIDAD",
+      "span": {
+        "inicio": 65,
+        "fin": 72,
+        "linea": 3,
+        "columna": 3,
+        "linea_fin": 3,
+        "columna_fin": 10
+      },
+      "linea": 3,
+      "columna": 3
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "Autor",
+      "span": {
+        "inicio": 73,
+        "fin": 78,
+        "linea": 3,
+        "columna": 11,
+        "linea_fin": 3,
+        "columna_fin": 16
+      },
+      "linea": 3,
+      "columna": 11
+    },
+    {
+      "tipo": "{",
+      "lexema": "{",
+      "span": {
+        "inicio": 79,
+        "fin": 80,
+        "linea": 3,
+        "columna": 17,
+        "linea_fin": 3,
+        "columna_fin": 18
+      },
+      "linea": 3,
+      "columna": 17
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "id",
+      "span": {
+        "inicio": 85,
+        "fin": 87,
+        "linea": 4,
+        "columna": 5,
+        "linea_fin": 4,
+        "columna_fin": 7
+      },
+      "linea": 4,
+      "columna": 5
+    },
+    {
+      "tipo": ":",
+      "lexema": ":",
+      "span": {
+        "inicio": 87,
+        "fin": 88,
+        "linea": 4,
+        "columna": 7,
+        "linea_fin": 4,
+        "columna_fin": 8
+      },
+      "linea": 4,
+      "columna": 7
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "ENTERO",
+      "span": {
+        "inicio": 89,
+        "fin": 95,
+        "linea": 4,
+        "columna": 9,
+        "linea_fin": 4,
+        "columna_fin": 15
+      },
+      "linea": 4,
+      "columna": 9
+    },
+    {
+      "tipo": "PK",
+      "lexema": "PK",
+      "span": {
+        "inicio": 96,
+        "fin": 98,
+        "linea": 4,
+        "columna": 16,
+        "linea_fin": 4,
+        "columna_fin": 18
+      },
+      "linea": 4,
+      "columna": 16
+    },
+    {
+      "tipo": "AUTO",
+      "lexema": "AUTO",
+      "span": {
+        "inicio": 99,
+        "fin": 103,
+        "linea": 4,
+        "columna": 19,
+        "linea_fin": 4,
+        "columna_fin": 23
+      },
+      "linea": 4,
+      "columna": 19
+    },
+    {
+      "tipo": ";",
+      "lexema": ";",
+      "span": {
+        "inicio": 103,
+        "fin": 104,
+        "linea": 4,
+        "columna": 23,
+        "linea_fin": 4,
+        "columna_fin": 24
+      },
+      "linea": 4,
+      "columna": 23
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "nombre",
+      "span": {
+        "inicio": 109,
+        "fin": 115,
+        "linea": 5,
+        "columna": 5,
+        "linea_fin": 5,
+        "columna_fin": 11
+      },
+      "linea": 5,
+      "columna": 5
+    },
+    {
+      "tipo": ":",
+      "lexema": ":",
+      "span": {
+        "inicio": 115,
+        "fin": 116,
+        "linea": 5,
+        "columna": 11,
+        "linea_fin": 5,
+        "columna_fin": 12
+      },
+      "linea": 5,
+      "columna": 11
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "TEXTO",
+      "span": {
+        "inicio": 117,
+        "fin": 122,
+        "linea": 5,
+        "columna": 13,
+        "linea_fin": 5,
+        "columna_fin": 18
+      },
+      "linea": 5,
+      "columna": 13
+    },
+    {
+      "tipo": "(",
+      "lexema": "(",
+      "span": {
+        "inicio": 122,
+        "fin": 123,
+        "linea": 5,
+        "columna": 18,
+        "linea_fin": 5,
+        "columna_fin": 19
+      },
+      "linea": 5,
+      "columna": 18
+    },
+    {
+      "tipo": "INT",
+      "lexema": "120",
+      "span": {
+        "inicio": 123,
+        "fin": 126,
+        "linea": 5,
+        "columna": 19,
+        "linea_fin": 5,
+        "columna_fin": 22
+      },
+      "linea": 5,
+      "columna": 19
+    },
+    {
+      "tipo": ")",
+      "lexema": ")",
+      "span": {
+        "inicio": 126,
+        "fin": 127,
+        "linea": 5,
+        "columna": 22,
+        "linea_fin": 5,
+        "columna_fin": 23
+      },
+      "linea": 5,
+      "columna": 22
+    },
+    {
+      "tipo": "REQUERIDO",
+      "lexema": "REQUERIDO",
+      "span": {
+        "inicio": 128,
+        "fin": 137,
+        "linea": 5,
+        "columna": 24,
+        "linea_fin": 5,
+        "columna_fin": 33
+      },
+      "linea": 5,
+      "columna": 24
+    },
+    {
+      "tipo": ";",
+      "lexema": ";",
+      "span": {
+        "inicio": 137,
+        "fin": 138,
+        "linea": 5,
+        "columna": 33,
+        "linea_fin": 5,
+        "columna_fin": 34
+      },
+      "linea": 5,
+      "columna": 33
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "correo",
+      "span": {
+        "inicio": 143,
+        "fin": 149,
+        "linea": 6,
+        "columna": 5,
+        "linea_fin": 6,
+        "columna_fin": 11
+      },
+      "linea": 6,
+      "columna": 5
+    },
+    {
+      "tipo": ":",
+      "lexema": ":",
+      "span": {
+        "inicio": 149,
+        "fin": 150,
+        "linea": 6,
+        "columna": 11,
+        "linea_fin": 6,
+        "columna_fin": 12
+      },
+      "linea": 6,
+      "columna": 11
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "TEXTO",
+      "span": {
+        "inicio": 151,
+        "fin": 156,
+        "linea": 6,
+        "columna": 13,
+        "linea_fin": 6,
+        "columna_fin": 18
+      },
+      "linea": 6,
+      "columna": 13
+    },
+    {
+      "tipo": "(",
+      "lexema": "(",
+      "span": {
+        "inicio": 156,
+        "fin": 157,
+        "linea": 6,
+        "columna": 18,
+        "linea_fin": 6,
+        "columna_fin": 19
+      },
+      "linea": 6,
+      "columna": 18
+    },
+    {
+      "tipo": "INT",
+      "lexema": "160",
+      "span": {
+        "inicio": 157,
+        "fin": 160,
+        "linea": 6,
+        "columna": 19,
+        "linea_fin": 6,
+        "columna_fin": 22
+      },
+      "linea": 6,
+      "columna": 19
+    },
+    {
+      "tipo": ")",
+      "lexema": ")",
+      "span": {
+        "inicio": 160,
+        "fin": 161,
+        "linea": 6,
+        "columna": 22,
+        "linea_fin": 6,
+        "columna_fin": 23
+      },
+      "linea": 6,
+      "columna": 22
+    },
+    {
+      "tipo": "REQUERIDO",
+      "lexema": "REQUERIDO",
+      "span": {
+        "inicio": 162,
+        "fin": 171,
+        "linea": 6,
+        "columna": 24,
+        "linea_fin": 6,
+        "columna_fin": 33
+      },
+      "linea": 6,
+      "columna": 24
+    },
+    {
+      "tipo": "UNICO",
+      "lexema": "UNICO",
+      "span": {
+        "inicio": 172,
+        "fin": 177,
+        "linea": 6,
+        "columna": 34,
+        "linea_fin": 6,
+        "columna_fin": 39
+      },
+      "linea": 6,
+      "columna": 34
+    },
+    {
+      "tipo": ";",
+      "lexema": ";",
+      "span": {
+        "inicio": 177,
+        "fin": 178,
+        "linea": 6,
+        "columna": 39,
+        "linea_fin": 6,
+        "columna_fin": 40
+      },
+      "linea": 6,
+      "columna": 39
+    },
+    {
+      "tipo": "}",
+      "lexema": "}",
+      "span": {
+        "inicio": 181,
+        "fin": 182,
+        "linea": 7,
+        "columna": 3,
+        "linea_fin": 7,
+        "columna_fin": 4
+      },
+      "linea": 7,
+      "columna": 3
+    },
+    {
+      "tipo": "ENTIDAD",
+      "lexema": "ENTIDAD",
+      "span": {
+        "inicio": 186,
+        "fin": 193,
+        "linea": 9,
+        "columna": 3,
+        "linea_fin": 9,
+        "columna_fin": 10
+      },
+      "linea": 9,
+      "columna": 3
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "Libro",
+      "span": {
+        "inicio": 194,
+        "fin": 199,
+        "linea": 9,
+        "columna": 11,
+        "linea_fin": 9,
+        "columna_fin": 16
+      },
+      "linea": 9,
+      "columna": 11
+    },
+    {
+      "tipo": "{",
+      "lexema": "{",
+      "span": {
+        "inicio": 200,
+        "fin": 201,
+        "linea": 9,
+        "columna": 17,
+        "linea_fin": 9,
+        "columna_fin": 18
+      },
+      "linea": 9,
+      "columna": 17
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "id",
+      "span": {
+        "inicio": 206,
+        "fin": 208,
+        "linea": 10,
+        "columna": 5,
+        "linea_fin": 10,
+        "columna_fin": 7
+      },
+      "linea": 10,
+      "columna": 5
+    },
+    {
+      "tipo": ":",
+      "lexema": ":",
+      "span": {
+        "inicio": 208,
+        "fin": 209,
+        "linea": 10,
+        "columna": 7,
+        "linea_fin": 10,
+        "columna_fin": 8
+      },
+      "linea": 10,
+      "columna": 7
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "ENTERO",
+      "span": {
+        "inicio": 210,
+        "fin": 216,
+        "linea": 10,
+        "columna": 9,
+        "linea_fin": 10,
+        "columna_fin": 15
+      },
+      "linea": 10,
+      "columna": 9
+    },
+    {
+      "tipo": "PK",
+      "lexema": "PK",
+      "span": {
+        "inicio": 217,
+        "fin": 219,
+        "linea": 10,
+        "columna": 16,
+        "linea_fin": 10,
+        "columna_fin": 18
+      },
+      "linea": 10,
+      "columna": 16
+    },
+    {
+      "tipo": "AUTO",
+      "lexema": "AUTO",
+      "span": {
+        "inicio": 220,
+        "fin": 224,
+        "linea": 10,
+        "columna": 19,
+        "linea_fin": 10,
+        "columna_fin": 23
+      },
+      "linea": 10,
+      "columna": 19
+    },
+    {
+      "tipo": ";",
+      "lexema": ";",
+      "span": {
+        "inicio": 224,
+        "fin": 225,
+        "linea": 10,
+        "columna": 23,
+        "linea_fin": 10,
+        "columna_fin": 24
+      },
+      "linea": 10,
+      "columna": 23
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "titulo",
+      "span": {
+        "inicio": 230,
+        "fin": 236,
+        "linea": 11,
+        "columna": 5,
+        "linea_fin": 11,
+        "columna_fin": 11
+      },
+      "linea": 11,
+      "columna": 5
+    },
+    {
+      "tipo": ":",
+      "lexema": ":",
+      "span": {
+        "inicio": 236,
+        "fin": 237,
+        "linea": 11,
+        "columna": 11,
+        "linea_fin": 11,
+        "columna_fin": 12
+      },
+      "linea": 11,
+      "columna": 11
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "TEXTO",
+      "span": {
+        "inicio": 238,
+        "fin": 243,
+        "linea": 11,
+        "columna": 13,
+        "linea_fin": 11,
+        "columna_fin": 18
+      },
+      "linea": 11,
+      "columna": 13
+    },
+    {
+      "tipo": "(",
+      "lexema": "(",
+      "span": {
+        "inicio": 243,
+        "fin": 244,
+        "linea": 11,
+        "columna": 18,
+        "linea_fin": 11,
+        "columna_fin": 19
+      },
+      "linea": 11,
+      "columna": 18
+    },
+    {
+      "tipo": "INT",
+      "lexema": "180",
+      "span": {
+        "inicio": 244,
+        "fin": 247,
+        "linea": 11,
+        "columna": 19,
+        "linea_fin": 11,
+        "columna_fin": 22
+      },
+      "linea": 11,
+      "columna": 19
+    },
+    {
+      "tipo": ")",
+      "lexema": ")",
+      "span": {
+        "inicio": 247,
+        "fin": 248,
+        "linea": 11,
+        "columna": 22,
+        "linea_fin": 11,
+        "columna_fin": 23
+      },
+      "linea": 11,
+      "columna": 22
+    },
+    {
+      "tipo": "REQUERIDO",
+      "lexema": "REQUERIDO",
+      "span": {
+        "inicio": 249,
+        "fin": 258,
+        "linea": 11,
+        "columna": 24,
+        "linea_fin": 11,
+        "columna_fin": 33
+      },
+      "linea": 11,
+      "columna": 24
+    },
+    {
+      "tipo": ";",
+      "lexema": ";",
+      "span": {
+        "inicio": 258,
+        "fin": 259,
+        "linea": 11,
+        "columna": 33,
+        "linea_fin": 11,
+        "columna_fin": 34
+      },
+      "linea": 11,
+      "columna": 33
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "anio",
+      "span": {
+        "inicio": 264,
+        "fin": 268,
+        "linea": 12,
+        "columna": 5,
+        "linea_fin": 12,
+        "columna_fin": 9
+      },
+      "linea": 12,
+      "columna": 5
+    },
+    {
+      "tipo": ":",
+      "lexema": ":",
+      "span": {
+        "inicio": 268,
+        "fin": 269,
+        "linea": 12,
+        "columna": 9,
+        "linea_fin": 12,
+        "columna_fin": 10
+      },
+      "linea": 12,
+      "columna": 9
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "ENTERO",
+      "span": {
+        "inicio": 270,
+        "fin": 276,
+        "linea": 12,
+        "columna": 11,
+        "linea_fin": 12,
+        "columna_fin": 17
+      },
+      "linea": 12,
+      "columna": 11
+    },
+    {
+      "tipo": ";",
+      "lexema": ";",
+      "span": {
+        "inicio": 276,
+        "fin": 277,
+        "linea": 12,
+        "columna": 17,
+        "linea_fin": 12,
+        "columna_fin": 18
+      },
+      "linea": 12,
+      "columna": 17
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "precio",
+      "span": {
+        "inicio": 282,
+        "fin": 288,
+        "linea": 13,
+        "columna": 5,
+        "linea_fin": 13,
+        "columna_fin": 11
+      },
+      "linea": 13,
+      "columna": 5
+    },
+    {
+      "tipo": ":",
+      "lexema": ":",
+      "span": {
+        "inicio": 288,
+        "fin": 289,
+        "linea": 13,
+        "columna": 11,
+        "linea_fin": 13,
+        "columna_fin": 12
+      },
+      "linea": 13,
+      "columna": 11
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "DECIMAL",
+      "span": {
+        "inicio": 290,
+        "fin": 297,
+        "linea": 13,
+        "columna": 13,
+        "linea_fin": 13,
+        "columna_fin": 20
+      },
+      "linea": 13,
+      "columna": 13
+    },
+    {
+      "tipo": "(",
+      "lexema": "(",
+      "span": {
+        "inicio": 297,
+        "fin": 298,
+        "linea": 13,
+        "columna": 20,
+        "linea_fin": 13,
+        "columna_fin": 21
+      },
+      "linea": 13,
+      "columna": 20
+    },
+    {
+      "tipo": "INT",
+      "lexema": "10",
+      "span": {
+        "inicio": 298,
+        "fin": 300,
+        "linea": 13,
+        "columna": 21,
+        "linea_fin": 13,
+        "columna_fin": 23
+      },
+      "linea": 13,
+      "columna": 21
+    },
+    {
+      "tipo": ",",
+      "lexema": ",",
+      "span": {
+        "inicio": 300,
+        "fin": 301,
+        "linea": 13,
+        "columna": 23,
+        "linea_fin": 13,
+        "columna_fin": 24
+      },
+      "linea": 13,
+      "columna": 23
+    },
+    {
+      "tipo": "INT",
+      "lexema": "2",
+      "span": {
+        "inicio": 301,
+        "fin": 302,
+        "linea": 13,
+        "columna": 24,
+        "linea_fin": 13,
+        "columna_fin": 25
+      },
+      "linea": 13,
+      "columna": 24
+    },
+    {
+      "tipo": ")",
+      "lexema": ")",
+      "span": {
+        "inicio": 302,
+        "fin": 303,
+        "linea": 13,
+        "columna": 25,
+        "linea_fin": 13,
+        "columna_fin": 26
+      },
+      "linea": 13,
+      "columna": 25
+    },
+    {
+      "tipo": "REQUERIDO",
+      "lexema": "REQUERIDO",
+      "span": {
+        "inicio": 304,
+        "fin": 313,
+        "linea": 13,
+        "columna": 27,
+        "linea_fin": 13,
+        "columna_fin": 36
+      },
+      "linea": 13,
+      "columna": 27
+    },
+    {
+      "tipo": ";",
+      "lexema": ";",
+      "span": {
+        "inicio": 313,
+        "fin": 314,
+        "linea": 13,
+        "columna": 36,
+        "linea_fin": 13,
+        "columna_fin": 37
+      },
+      "linea": 13,
+      "columna": 36
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "disponible",
+      "span": {
+        "inicio": 319,
+        "fin": 329,
+        "linea": 14,
+        "columna": 5,
+        "linea_fin": 14,
+        "columna_fin": 15
+      },
+      "linea": 14,
+      "columna": 5
+    },
+    {
+      "tipo": ":",
+      "lexema": ":",
+      "span": {
+        "inicio": 329,
+        "fin": 330,
+        "linea": 14,
+        "columna": 15,
+        "linea_fin": 14,
+        "columna_fin": 16
+      },
+      "linea": 14,
+      "columna": 15
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "BOOLEANO",
+      "span": {
+        "inicio": 331,
+        "fin": 339,
+        "linea": 14,
+        "columna": 17,
+        "linea_fin": 14,
+        "columna_fin": 25
+      },
+      "linea": 14,
+      "columna": 17
+    },
+    {
+      "tipo": "REQUERIDO",
+      "lexema": "REQUERIDO",
+      "span": {
+        "inicio": 340,
+        "fin": 349,
+        "linea": 14,
+        "columna": 26,
+        "linea_fin": 14,
+        "columna_fin": 35
+      },
+      "linea": 14,
+      "columna": 26
+    },
+    {
+      "tipo": ";",
+      "lexema": ";",
+      "span": {
+        "inicio": 349,
+        "fin": 350,
+        "linea": 14,
+        "columna": 35,
+        "linea_fin": 14,
+        "columna_fin": 36
+      },
+      "linea": 14,
+      "columna": 35
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "fecha_publicacion",
+      "span": {
+        "inicio": 355,
+        "fin": 372,
+        "linea": 15,
+        "columna": 5,
+        "linea_fin": 15,
+        "columna_fin": 22
+      },
+      "linea": 15,
+      "columna": 5
+    },
+    {
+      "tipo": ":",
+      "lexema": ":",
+      "span": {
+        "inicio": 372,
+        "fin": 373,
+        "linea": 15,
+        "columna": 22,
+        "linea_fin": 15,
+        "columna_fin": 23
+      },
+      "linea": 15,
+      "columna": 22
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "FECHA",
+      "span": {
+        "inicio": 374,
+        "fin": 379,
+        "linea": 15,
+        "columna": 24,
+        "linea_fin": 15,
+        "columna_fin": 29
+      },
+      "linea": 15,
+      "columna": 24
+    },
+    {
+      "tipo": ";",
+      "lexema": ";",
+      "span": {
+        "inicio": 379,
+        "fin": 380,
+        "linea": 15,
+        "columna": 29,
+        "linea_fin": 15,
+        "columna_fin": 30
+      },
+      "linea": 15,
+      "columna": 29
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "autor_id",
+      "span": {
+        "inicio": 385,
+        "fin": 393,
+        "linea": 16,
+        "columna": 5,
+        "linea_fin": 16,
+        "columna_fin": 13
+      },
+      "linea": 16,
+      "columna": 5
+    },
+    {
+      "tipo": ":",
+      "lexema": ":",
+      "span": {
+        "inicio": 393,
+        "fin": 394,
+        "linea": 16,
+        "columna": 13,
+        "linea_fin": 16,
+        "columna_fin": 14
+      },
+      "linea": 16,
+      "columna": 13
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "ENTERO",
+      "span": {
+        "inicio": 395,
+        "fin": 401,
+        "linea": 16,
+        "columna": 15,
+        "linea_fin": 16,
+        "columna_fin": 21
+      },
+      "linea": 16,
+      "columna": 15
+    },
+    {
+      "tipo": "REQUERIDO",
+      "lexema": "REQUERIDO",
+      "span": {
+        "inicio": 402,
+        "fin": 411,
+        "linea": 16,
+        "columna": 22,
+        "linea_fin": 16,
+        "columna_fin": 31
+      },
+      "linea": 16,
+      "columna": 22
+    },
+    {
+      "tipo": "FK",
+      "lexema": "FK",
+      "span": {
+        "inicio": 412,
+        "fin": 414,
+        "linea": 16,
+        "columna": 32,
+        "linea_fin": 16,
+        "columna_fin": 34
+      },
+      "linea": 16,
+      "columna": 32
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "Autor",
+      "span": {
+        "inicio": 415,
+        "fin": 420,
+        "linea": 16,
+        "columna": 35,
+        "linea_fin": 16,
+        "columna_fin": 40
+      },
+      "linea": 16,
+      "columna": 35
+    },
+    {
+      "tipo": ".",
+      "lexema": ".",
+      "span": {
+        "inicio": 420,
+        "fin": 421,
+        "linea": 16,
+        "columna": 40,
+        "linea_fin": 16,
+        "columna_fin": 41
+      },
+      "linea": 16,
+      "columna": 40
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "id",
+      "span": {
+        "inicio": 421,
+        "fin": 423,
+        "linea": 16,
+        "columna": 41,
+        "linea_fin": 16,
+        "columna_fin": 43
+      },
+      "linea": 16,
+      "columna": 41
+    },
+    {
+      "tipo": ";",
+      "lexema": ";",
+      "span": {
+        "inicio": 423,
+        "fin": 424,
+        "linea": 16,
+        "columna": 43,
+        "linea_fin": 16,
+        "columna_fin": 44
+      },
+      "linea": 16,
+      "columna": 43
+    },
+    {
+      "tipo": "}",
+      "lexema": "}",
+      "span": {
+        "inicio": 427,
+        "fin": 428,
+        "linea": 17,
+        "columna": 3,
+        "linea_fin": 17,
+        "columna_fin": 4
+      },
+      "linea": 17,
+      "columna": 3
+    },
+    {
+      "tipo": "RELACION",
+      "lexema": "RELACION",
+      "span": {
+        "inicio": 432,
+        "fin": 440,
+        "linea": 19,
+        "columna": 3,
+        "linea_fin": 19,
+        "columna_fin": 11
+      },
+      "linea": 19,
+      "columna": 3
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "Autor",
+      "span": {
+        "inicio": 441,
+        "fin": 446,
+        "linea": 19,
+        "columna": 12,
+        "linea_fin": 19,
+        "columna_fin": 17
+      },
+      "linea": 19,
+      "columna": 12
+    },
+    {
+      "tipo": "INT",
+      "lexema": "1",
+      "span": {
+        "inicio": 447,
+        "fin": 448,
+        "linea": 19,
+        "columna": 18,
+        "linea_fin": 19,
+        "columna_fin": 19
+      },
+      "linea": 19,
+      "columna": 18
+    },
+    {
+      "tipo": ":",
+      "lexema": ":",
+      "span": {
+        "inicio": 448,
+        "fin": 449,
+        "linea": 19,
+        "columna": 19,
+        "linea_fin": 19,
+        "columna_fin": 20
+      },
+      "linea": 19,
+      "columna": 19
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "N",
+      "span": {
+        "inicio": 449,
+        "fin": 450,
+        "linea": 19,
+        "columna": 20,
+        "linea_fin": 19,
+        "columna_fin": 21
+      },
+      "linea": 19,
+      "columna": 20
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "Libro",
+      "span": {
+        "inicio": 451,
+        "fin": 456,
+        "linea": 19,
+        "columna": 22,
+        "linea_fin": 19,
+        "columna_fin": 27
+      },
+      "linea": 19,
+      "columna": 22
+    },
+    {
+      "tipo": "POR",
+      "lexema": "POR",
+      "span": {
+        "inicio": 457,
+        "fin": 460,
+        "linea": 19,
+        "columna": 28,
+        "linea_fin": 19,
+        "columna_fin": 31
+      },
+      "linea": 19,
+      "columna": 28
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "autor_id",
+      "span": {
+        "inicio": 461,
+        "fin": 469,
+        "linea": 19,
+        "columna": 32,
+        "linea_fin": 19,
+        "columna_fin": 40
+      },
+      "linea": 19,
+      "columna": 32
+    },
+    {
+      "tipo": ";",
+      "lexema": ";",
+      "span": {
+        "inicio": 469,
+        "fin": 470,
+        "linea": 19,
+        "columna": 40,
+        "linea_fin": 19,
+        "columna_fin": 41
+      },
+      "linea": 19,
+      "columna": 40
+    },
+    {
+      "tipo": "}",
+      "lexema": "}",
+      "span": {
+        "inicio": 471,
+        "fin": 472,
+        "linea": 20,
+        "columna": 1,
+        "linea_fin": 20,
+        "columna_fin": 2
+      },
+      "linea": 20,
+      "columna": 1
+    },
+    {
+      "tipo": "EOF",
+      "lexema": "",
+      "span": {
+        "inicio": 473,
+        "fin": 473,
+        "linea": 21,
+        "columna": 1,
+        "linea_fin": 21,
+        "columna_fin": 1
+      },
+      "linea": 21,
+      "columna": 1
+    }
+  ],
+  "ast": {
+    "nodo": "ProyectoDecl",
+    "nombre": "biblioteca",
+    "declaraciones": [
+      {
+        "nodo": "EntidadDecl",
+        "nombre": "Autor",
+        "campos": [
+          {
+            "nodo": "CampoDecl",
+            "nombre": "id",
+            "tipo": {
+              "nodo": "TipoDecl",
+              "nombre": "ENTERO",
+              "argumentos": [],
+              "span": {
+                "inicio": 89,
+                "fin": 95,
+                "linea": 4,
+                "columna": 9,
+                "linea_fin": 4,
+                "columna_fin": 15
+              }
+            },
+            "modificadores": [
+              {
+                "nodo": "ModificadorDecl",
+                "nombre": "PK",
+                "referencia": null,
+                "span": {
+                  "inicio": 96,
+                  "fin": 98,
+                  "linea": 4,
+                  "columna": 16,
+                  "linea_fin": 4,
+                  "columna_fin": 18
+                }
+              },
+              {
+                "nodo": "ModificadorDecl",
+                "nombre": "AUTO",
+                "referencia": null,
+                "span": {
+                  "inicio": 99,
+                  "fin": 103,
+                  "linea": 4,
+                  "columna": 19,
+                  "linea_fin": 4,
+                  "columna_fin": 23
+                }
+              }
+            ],
+            "span_nombre": {
+              "inicio": 85,
+              "fin": 87,
+              "linea": 4,
+              "columna": 5,
+              "linea_fin": 4,
+              "columna_fin": 7
+            },
+            "span": {
+              "inicio": 85,
+              "fin": 104,
+              "linea": 4,
+              "columna": 5,
+              "linea_fin": 4,
+              "columna_fin": 24
+            }
+          },
+          {
+            "nodo": "CampoDecl",
+            "nombre": "nombre",
+            "tipo": {
+              "nodo": "TipoDecl",
+              "nombre": "TEXTO",
+              "argumentos": [
+                "120"
+              ],
+              "span": {
+                "inicio": 117,
+                "fin": 127,
+                "linea": 5,
+                "columna": 13,
+                "linea_fin": 5,
+                "columna_fin": 23
+              }
+            },
+            "modificadores": [
+              {
+                "nodo": "ModificadorDecl",
+                "nombre": "REQUERIDO",
+                "referencia": null,
+                "span": {
+                  "inicio": 128,
+                  "fin": 137,
+                  "linea": 5,
+                  "columna": 24,
+                  "linea_fin": 5,
+                  "columna_fin": 33
+                }
+              }
+            ],
+            "span_nombre": {
+              "inicio": 109,
+              "fin": 115,
+              "linea": 5,
+              "columna": 5,
+              "linea_fin": 5,
+              "columna_fin": 11
+            },
+            "span": {
+              "inicio": 109,
+              "fin": 138,
+              "linea": 5,
+              "columna": 5,
+              "linea_fin": 5,
+              "columna_fin": 34
+            }
+          },
+          {
+            "nodo": "CampoDecl",
+            "nombre": "correo",
+            "tipo": {
+              "nodo": "TipoDecl",
+              "nombre": "TEXTO",
+              "argumentos": [
+                "160"
+              ],
+              "span": {
+                "inicio": 151,
+                "fin": 161,
+                "linea": 6,
+                "columna": 13,
+                "linea_fin": 6,
+                "columna_fin": 23
+              }
+            },
+            "modificadores": [
+              {
+                "nodo": "ModificadorDecl",
+                "nombre": "REQUERIDO",
+                "referencia": null,
+                "span": {
+                  "inicio": 162,
+                  "fin": 171,
+                  "linea": 6,
+                  "columna": 24,
+                  "linea_fin": 6,
+                  "columna_fin": 33
+                }
+              },
+              {
+                "nodo": "ModificadorDecl",
+                "nombre": "UNICO",
+                "referencia": null,
+                "span": {
+                  "inicio": 172,
+                  "fin": 177,
+                  "linea": 6,
+                  "columna": 34,
+                  "linea_fin": 6,
+                  "columna_fin": 39
+                }
+              }
+            ],
+            "span_nombre": {
+              "inicio": 143,
+              "fin": 149,
+              "linea": 6,
+              "columna": 5,
+              "linea_fin": 6,
+              "columna_fin": 11
+            },
+            "span": {
+              "inicio": 143,
+              "fin": 178,
+              "linea": 6,
+              "columna": 5,
+              "linea_fin": 6,
+              "columna_fin": 40
+            }
+          }
+        ],
+        "span_nombre": {
+          "inicio": 73,
+          "fin": 78,
+          "linea": 3,
+          "columna": 11,
+          "linea_fin": 3,
+          "columna_fin": 16
+        },
+        "span": {
+          "inicio": 65,
+          "fin": 182,
+          "linea": 3,
+          "columna": 3,
+          "linea_fin": 7,
+          "columna_fin": 4
+        }
+      },
+      {
+        "nodo": "EntidadDecl",
+        "nombre": "Libro",
+        "campos": [
+          {
+            "nodo": "CampoDecl",
+            "nombre": "id",
+            "tipo": {
+              "nodo": "TipoDecl",
+              "nombre": "ENTERO",
+              "argumentos": [],
+              "span": {
+                "inicio": 210,
+                "fin": 216,
+                "linea": 10,
+                "columna": 9,
+                "linea_fin": 10,
+                "columna_fin": 15
+              }
+            },
+            "modificadores": [
+              {
+                "nodo": "ModificadorDecl",
+                "nombre": "PK",
+                "referencia": null,
+                "span": {
+                  "inicio": 217,
+                  "fin": 219,
+                  "linea": 10,
+                  "columna": 16,
+                  "linea_fin": 10,
+                  "columna_fin": 18
+                }
+              },
+              {
+                "nodo": "ModificadorDecl",
+                "nombre": "AUTO",
+                "referencia": null,
+                "span": {
+                  "inicio": 220,
+                  "fin": 224,
+                  "linea": 10,
+                  "columna": 19,
+                  "linea_fin": 10,
+                  "columna_fin": 23
+                }
+              }
+            ],
+            "span_nombre": {
+              "inicio": 206,
+              "fin": 208,
+              "linea": 10,
+              "columna": 5,
+              "linea_fin": 10,
+              "columna_fin": 7
+            },
+            "span": {
+              "inicio": 206,
+              "fin": 225,
+              "linea": 10,
+              "columna": 5,
+              "linea_fin": 10,
+              "columna_fin": 24
+            }
+          },
+          {
+            "nodo": "CampoDecl",
+            "nombre": "titulo",
+            "tipo": {
+              "nodo": "TipoDecl",
+              "nombre": "TEXTO",
+              "argumentos": [
+                "180"
+              ],
+              "span": {
+                "inicio": 238,
+                "fin": 248,
+                "linea": 11,
+                "columna": 13,
+                "linea_fin": 11,
+                "columna_fin": 23
+              }
+            },
+            "modificadores": [
+              {
+                "nodo": "ModificadorDecl",
+                "nombre": "REQUERIDO",
+                "referencia": null,
+                "span": {
+                  "inicio": 249,
+                  "fin": 258,
+                  "linea": 11,
+                  "columna": 24,
+                  "linea_fin": 11,
+                  "columna_fin": 33
+                }
+              }
+            ],
+            "span_nombre": {
+              "inicio": 230,
+              "fin": 236,
+              "linea": 11,
+              "columna": 5,
+              "linea_fin": 11,
+              "columna_fin": 11
+            },
+            "span": {
+              "inicio": 230,
+              "fin": 259,
+              "linea": 11,
+              "columna": 5,
+              "linea_fin": 11,
+              "columna_fin": 34
+            }
+          },
+          {
+            "nodo": "CampoDecl",
+            "nombre": "anio",
+            "tipo": {
+              "nodo": "TipoDecl",
+              "nombre": "ENTERO",
+              "argumentos": [],
+              "span": {
+                "inicio": 270,
+                "fin": 276,
+                "linea": 12,
+                "columna": 11,
+                "linea_fin": 12,
+                "columna_fin": 17
+              }
+            },
+            "modificadores": [],
+            "span_nombre": {
+              "inicio": 264,
+              "fin": 268,
+              "linea": 12,
+              "columna": 5,
+              "linea_fin": 12,
+              "columna_fin": 9
+            },
+            "span": {
+              "inicio": 264,
+              "fin": 277,
+              "linea": 12,
+              "columna": 5,
+              "linea_fin": 12,
+              "columna_fin": 18
+            }
+          },
+          {
+            "nodo": "CampoDecl",
+            "nombre": "precio",
+            "tipo": {
+              "nodo": "TipoDecl",
+              "nombre": "DECIMAL",
+              "argumentos": [
+                "10",
+                "2"
+              ],
+              "span": {
+                "inicio": 290,
+                "fin": 303,
+                "linea": 13,
+                "columna": 13,
+                "linea_fin": 13,
+                "columna_fin": 26
+              }
+            },
+            "modificadores": [
+              {
+                "nodo": "ModificadorDecl",
+                "nombre": "REQUERIDO",
+                "referencia": null,
+                "span": {
+                  "inicio": 304,
+                  "fin": 313,
+                  "linea": 13,
+                  "columna": 27,
+                  "linea_fin": 13,
+                  "columna_fin": 36
+                }
+              }
+            ],
+            "span_nombre": {
+              "inicio": 282,
+              "fin": 288,
+              "linea": 13,
+              "columna": 5,
+              "linea_fin": 13,
+              "columna_fin": 11
+            },
+            "span": {
+              "inicio": 282,
+              "fin": 314,
+              "linea": 13,
+              "columna": 5,
+              "linea_fin": 13,
+              "columna_fin": 37
+            }
+          },
+          {
+            "nodo": "CampoDecl",
+            "nombre": "disponible",
+            "tipo": {
+              "nodo": "TipoDecl",
+              "nombre": "BOOLEANO",
+              "argumentos": [],
+              "span": {
+                "inicio": 331,
+                "fin": 339,
+                "linea": 14,
+                "columna": 17,
+                "linea_fin": 14,
+                "columna_fin": 25
+              }
+            },
+            "modificadores": [
+              {
+                "nodo": "ModificadorDecl",
+                "nombre": "REQUERIDO",
+                "referencia": null,
+                "span": {
+                  "inicio": 340,
+                  "fin": 349,
+                  "linea": 14,
+                  "columna": 26,
+                  "linea_fin": 14,
+                  "columna_fin": 35
+                }
+              }
+            ],
+            "span_nombre": {
+              "inicio": 319,
+              "fin": 329,
+              "linea": 14,
+              "columna": 5,
+              "linea_fin": 14,
+              "columna_fin": 15
+            },
+            "span": {
+              "inicio": 319,
+              "fin": 350,
+              "linea": 14,
+              "columna": 5,
+              "linea_fin": 14,
+              "columna_fin": 36
+            }
+          },
+          {
+            "nodo": "CampoDecl",
+            "nombre": "fecha_publicacion",
+            "tipo": {
+              "nodo": "TipoDecl",
+              "nombre": "FECHA",
+              "argumentos": [],
+              "span": {
+                "inicio": 374,
+                "fin": 379,
+                "linea": 15,
+                "columna": 24,
+                "linea_fin": 15,
+                "columna_fin": 29
+              }
+            },
+            "modificadores": [],
+            "span_nombre": {
+              "inicio": 355,
+              "fin": 372,
+              "linea": 15,
+              "columna": 5,
+              "linea_fin": 15,
+              "columna_fin": 22
+            },
+            "span": {
+              "inicio": 355,
+              "fin": 380,
+              "linea": 15,
+              "columna": 5,
+              "linea_fin": 15,
+              "columna_fin": 30
+            }
+          },
+          {
+            "nodo": "CampoDecl",
+            "nombre": "autor_id",
+            "tipo": {
+              "nodo": "TipoDecl",
+              "nombre": "ENTERO",
+              "argumentos": [],
+              "span": {
+                "inicio": 395,
+                "fin": 401,
+                "linea": 16,
+                "columna": 15,
+                "linea_fin": 16,
+                "columna_fin": 21
+              }
+            },
+            "modificadores": [
+              {
+                "nodo": "ModificadorDecl",
+                "nombre": "REQUERIDO",
+                "referencia": null,
+                "span": {
+                  "inicio": 402,
+                  "fin": 411,
+                  "linea": 16,
+                  "columna": 22,
+                  "linea_fin": 16,
+                  "columna_fin": 31
+                }
+              },
+              {
+                "nodo": "ModificadorDecl",
+                "nombre": "FK",
+                "referencia": {
+                  "nodo": "ReferenciaDecl",
+                  "entidad": "Autor",
+                  "campo": "id",
+                  "span": {
+                    "inicio": 415,
+                    "fin": 423,
+                    "linea": 16,
+                    "columna": 35,
+                    "linea_fin": 16,
+                    "columna_fin": 43
+                  }
+                },
+                "span": {
+                  "inicio": 412,
+                  "fin": 423,
+                  "linea": 16,
+                  "columna": 32,
+                  "linea_fin": 16,
+                  "columna_fin": 43
+                }
+              }
+            ],
+            "span_nombre": {
+              "inicio": 385,
+              "fin": 393,
+              "linea": 16,
+              "columna": 5,
+              "linea_fin": 16,
+              "columna_fin": 13
+            },
+            "span": {
+              "inicio": 385,
+              "fin": 424,
+              "linea": 16,
+              "columna": 5,
+              "linea_fin": 16,
+              "columna_fin": 44
+            }
+          }
+        ],
+        "span_nombre": {
+          "inicio": 194,
+          "fin": 199,
+          "linea": 9,
+          "columna": 11,
+          "linea_fin": 9,
+          "columna_fin": 16
+        },
+        "span": {
+          "inicio": 186,
+          "fin": 428,
+          "linea": 9,
+          "columna": 3,
+          "linea_fin": 17,
+          "columna_fin": 4
+        }
+      },
+      {
+        "nodo": "RelacionDecl",
+        "padre": "Autor",
+        "hija": "Libro",
+        "campo": "autor_id",
+        "cardinalidad": [
+          "1",
+          "N"
+        ],
+        "span_padre": {
+          "inicio": 441,
+          "fin": 446,
+          "linea": 19,
+          "columna": 12,
+          "linea_fin": 19,
+          "columna_fin": 17
+        },
+        "span_hija": {
+          "inicio": 451,
+          "fin": 456,
+          "linea": 19,
+          "columna": 22,
+          "linea_fin": 19,
+          "columna_fin": 27
+        },
+        "span_campo": {
+          "inicio": 461,
+          "fin": 469,
+          "linea": 19,
+          "columna": 32,
+          "linea_fin": 19,
+          "columna_fin": 40
+        },
+        "span_cardinalidad": {
+          "inicio": 447,
+          "fin": 450,
+          "linea": 19,
+          "columna": 18,
+          "linea_fin": 19,
+          "columna_fin": 21
+        },
+        "span": {
+          "inicio": 432,
+          "fin": 470,
+          "linea": 19,
+          "columna": 3,
+          "linea_fin": 19,
+          "columna_fin": 41
+        }
+      }
+    ],
+    "span_nombre": {
+      "inicio": 9,
+      "fin": 19,
+      "linea": 1,
+      "columna": 10,
+      "linea_fin": 1,
+      "columna_fin": 20
+    },
+    "span": {
+      "inicio": 0,
+      "fin": 472,
+      "linea": 1,
+      "columna": 1,
+      "linea_fin": 20,
+      "columna_fin": 2
+    }
+  },
+  "simbolos": {
+    "entidades": [
+      {
+        "nombre": "Autor",
+        "slug": "autor",
+        "span": {
+          "inicio": 73,
+          "fin": 78,
+          "linea": 3,
+          "columna": 11,
+          "linea_fin": 3,
+          "columna_fin": 16
+        },
+        "campos": [
+          {
+            "nombre": "id",
+            "tipo": "ENTERO",
+            "span": {
+              "inicio": 85,
+              "fin": 87,
+              "linea": 4,
+              "columna": 5,
+              "linea_fin": 4,
+              "columna_fin": 7
+            }
+          },
+          {
+            "nombre": "nombre",
+            "tipo": "TEXTO",
+            "span": {
+              "inicio": 109,
+              "fin": 115,
+              "linea": 5,
+              "columna": 5,
+              "linea_fin": 5,
+              "columna_fin": 11
+            }
+          },
+          {
+            "nombre": "correo",
+            "tipo": "TEXTO",
+            "span": {
+              "inicio": 143,
+              "fin": 149,
+              "linea": 6,
+              "columna": 5,
+              "linea_fin": 6,
+              "columna_fin": 11
+            }
+          }
+        ]
+      },
+      {
+        "nombre": "Libro",
+        "slug": "libro",
+        "span": {
+          "inicio": 194,
+          "fin": 199,
+          "linea": 9,
+          "columna": 11,
+          "linea_fin": 9,
+          "columna_fin": 16
+        },
+        "campos": [
+          {
+            "nombre": "id",
+            "tipo": "ENTERO",
+            "span": {
+              "inicio": 206,
+              "fin": 208,
+              "linea": 10,
+              "columna": 5,
+              "linea_fin": 10,
+              "columna_fin": 7
+            }
+          },
+          {
+            "nombre": "titulo",
+            "tipo": "TEXTO",
+            "span": {
+              "inicio": 230,
+              "fin": 236,
+              "linea": 11,
+              "columna": 5,
+              "linea_fin": 11,
+              "columna_fin": 11
+            }
+          },
+          {
+            "nombre": "anio",
+            "tipo": "ENTERO",
+            "span": {
+              "inicio": 264,
+              "fin": 268,
+              "linea": 12,
+              "columna": 5,
+              "linea_fin": 12,
+              "columna_fin": 9
+            }
+          },
+          {
+            "nombre": "precio",
+            "tipo": "DECIMAL",
+            "span": {
+              "inicio": 282,
+              "fin": 288,
+              "linea": 13,
+              "columna": 5,
+              "linea_fin": 13,
+              "columna_fin": 11
+            }
+          },
+          {
+            "nombre": "disponible",
+            "tipo": "BOOLEANO",
+            "span": {
+              "inicio": 319,
+              "fin": 329,
+              "linea": 14,
+              "columna": 5,
+              "linea_fin": 14,
+              "columna_fin": 15
+            }
+          },
+          {
+            "nombre": "fecha_publicacion",
+            "tipo": "FECHA",
+            "span": {
+              "inicio": 355,
+              "fin": 372,
+              "linea": 15,
+              "columna": 5,
+              "linea_fin": 15,
+              "columna_fin": 22
+            }
+          },
+          {
+            "nombre": "autor_id",
+            "tipo": "ENTERO",
+            "span": {
+              "inicio": 385,
+              "fin": 393,
+              "linea": 16,
+              "columna": 5,
+              "linea_fin": 16,
+              "columna_fin": 13
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "ir": {
+    "nombre": "biblioteca",
+    "entidades": [
+      {
+        "nombre": "Autor",
+        "slug": "autor",
+        "tabla": "autor",
+        "ruta": "/autor",
+        "campos": [
+          {
+            "nombre": "id",
+            "tipo": {
+              "nombre": "ENTERO",
+              "argumentos": [],
+              "sql": "INT"
+            },
+            "pk": true,
+            "auto": true,
+            "requerido": true,
+            "unico": true,
+            "fk": null
+          },
+          {
+            "nombre": "nombre",
+            "tipo": {
+              "nombre": "TEXTO",
+              "argumentos": [
+                120
+              ],
+              "sql": "NVARCHAR(120)"
+            },
+            "pk": false,
+            "auto": false,
+            "requerido": true,
+            "unico": false,
+            "fk": null
+          },
+          {
+            "nombre": "correo",
+            "tipo": {
+              "nombre": "TEXTO",
+              "argumentos": [
+                160
+              ],
+              "sql": "NVARCHAR(160)"
+            },
+            "pk": false,
+            "auto": false,
+            "requerido": true,
+            "unico": true,
+            "fk": null
+          }
+        ]
+      },
+      {
+        "nombre": "Libro",
+        "slug": "libro",
+        "tabla": "libro",
+        "ruta": "/libro",
+        "campos": [
+          {
+            "nombre": "id",
+            "tipo": {
+              "nombre": "ENTERO",
+              "argumentos": [],
+              "sql": "INT"
+            },
+            "pk": true,
+            "auto": true,
+            "requerido": true,
+            "unico": true,
+            "fk": null
+          },
+          {
+            "nombre": "titulo",
+            "tipo": {
+              "nombre": "TEXTO",
+              "argumentos": [
+                180
+              ],
+              "sql": "NVARCHAR(180)"
+            },
+            "pk": false,
+            "auto": false,
+            "requerido": true,
+            "unico": false,
+            "fk": null
+          },
+          {
+            "nombre": "anio",
+            "tipo": {
+              "nombre": "ENTERO",
+              "argumentos": [],
+              "sql": "INT"
+            },
+            "pk": false,
+            "auto": false,
+            "requerido": false,
+            "unico": false,
+            "fk": null
+          },
+          {
+            "nombre": "precio",
+            "tipo": {
+              "nombre": "DECIMAL",
+              "argumentos": [
+                10,
+                2
+              ],
+              "sql": "NUMERIC(10,2)"
+            },
+            "pk": false,
+            "auto": false,
+            "requerido": true,
+            "unico": false,
+            "fk": null
+          },
+          {
+            "nombre": "disponible",
+            "tipo": {
+              "nombre": "BOOLEANO",
+              "argumentos": [],
+              "sql": "BIT"
+            },
+            "pk": false,
+            "auto": false,
+            "requerido": true,
+            "unico": false,
+            "fk": null
+          },
+          {
+            "nombre": "fecha_publicacion",
+            "tipo": {
+              "nombre": "FECHA",
+              "argumentos": [],
+              "sql": "DATE"
+            },
+            "pk": false,
+            "auto": false,
+            "requerido": false,
+            "unico": false,
+            "fk": null
+          },
+          {
+            "nombre": "autor_id",
+            "tipo": {
+              "nombre": "ENTERO",
+              "argumentos": [],
+              "sql": "INT"
+            },
+            "pk": false,
+            "auto": false,
+            "requerido": true,
+            "unico": false,
+            "fk": {
+              "entidad": "Autor",
+              "tabla": "autor",
+              "campo": "id"
+            }
+          }
+        ]
+      }
+    ],
+    "relaciones": [
+      {
+        "padre": "Autor",
+        "hija": "Libro",
+        "campo": "autor_id",
+        "cardinalidad": "1:N"
+      }
+    ],
+    "orden_creacion": [
+      "Autor",
+      "Libro"
+    ]
+  },
+  "diagnosticos": []
+}

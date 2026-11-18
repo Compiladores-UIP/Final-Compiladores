@@ -1,0 +1,54 @@
+"""Esquema inicial de <<| proyecto.nombre |>>."""
+
+from alembic import op
+import sqlalchemy as sa
+
+revision = "0001"
+down_revision = None
+branch_labels = None
+depends_on = None
+
+
+def upgrade():
+    op.create_table(
+        "mvc_usuario",
+        sa.Column("id", sa.Integer(), sa.Identity(), primary_key=True),
+        sa.Column("nombre", sa.Unicode(80), nullable=False),
+        sa.Column("contrasena_hash", sa.String(255), nullable=False),
+        sa.Column("rol", sa.String(15), nullable=False),
+        sa.Column("activo", sa.Boolean(), nullable=False),
+        sa.UniqueConstraint("nombre", name="uq_mvc_usuario_nombre"),
+        sa.CheckConstraint("rol IN ('administrador', 'operador')", name="ck_mvc_usuario_rol"),
+        sqlite_autoincrement=True,
+    )
+[% for entidad in tablas %]
+    op.create_table(
+        "<<| entidad.tabla |>>",
+[% for campo in entidad.campos %]
+[% if campo.pk %]
+        sa.Column("<<| campo.nombre |>>", <<| tipo_sql(campo) |>>, sa.Identity(), primary_key=True),
+[% else %]
+        sa.Column("<<| campo.nombre |>>", <<| tipo_sql(campo) |>>, nullable=<<| (not campo.requerido)|pprint |>>),
+[% endif %]
+[% endfor %]
+[% for campo in entidad.campos %]
+[% if campo.unico and not campo.pk %]
+        sa.UniqueConstraint("<<| campo.nombre |>>", name="<<| restriccion('uq', entidad, campo) |>>"),
+[% endif %]
+[% if campo.fk %]
+        sa.ForeignKeyConstraint(
+            ["<<| campo.nombre |>>"], ["<<| campo.fk.tabla |>>.<<| campo.fk.campo |>>"],
+            name="<<| restriccion('fk', entidad, campo) |>>", ondelete="NO ACTION",
+        ),
+[% endif %]
+[% endfor %]
+        sqlite_autoincrement=True,
+    )
+[% endfor %]
+
+
+def downgrade():
+[% for entidad in tablas|reverse %]
+    op.drop_table("<<| entidad.tabla |>>")
+[% endfor %]
+    op.drop_table("mvc_usuario")

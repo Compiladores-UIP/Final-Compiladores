@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Compilación {{ compilacion.id }}{% endblock %}
+{% block contenido %}
+<p><a href="{{ url_for('web.proyecto', id=version.proyecto_id) }}">Volver a la definición</a></p>
+<h1>Compilación {{ compilacion.id }}</h1>
+<dl>
+  <dt>Fuente</dt><dd><a href="{{ url_for('web.fuente', id=version.id) }}">Versión {{ version.numero }}</a></dd>
+  <dt>Estado</dt><dd>{{ compilacion.estado }}</dd>
+  <dt>Fase</dt><dd>{{ compilacion.fase }}</dd>
+  <dt>Inicio (UTC)</dt><dd>{{ compilacion.iniciada.strftime('%Y-%m-%d %H:%M:%S') }}</dd>
+  {% if compilacion.finalizada %}
+  <dt>Fin (UTC)</dt><dd>{{ compilacion.finalizada.strftime('%Y-%m-%d %H:%M:%S') }}</dd>
+  {% endif %}
+</dl>
+<h2>Diagnósticos</h2>
+<ul>
+{% for diagnostico in diagnosticos %}
+  <li><code>{{ diagnostico.codigo }}</code> · {{ diagnostico.fase }}{% if diagnostico.linea %}
+    · línea {{ diagnostico.linea }}, columna {{ diagnostico.columna }}{% endif %} · {{ diagnostico.mensaje }}</li>
+{% else %}<li>No hay diagnósticos registrados.</li>{% endfor %}
+</ul>
+{% if secciones %}
+<h2>Inspección</h2>
+{% for titulo, contenido in secciones %}
+  <details><summary>{{ titulo }}</summary><pre>{{ contenido }}</pre></details>
+{% endfor %}
+{% endif %}
+{% if compilacion.estado == 'exito' %}
+<h2>Artefactos</h2>
+<div class="tabla">
+<table>
+  <thead><tr><th>Archivo</th><th>Bytes</th><th>SHA-256</th></tr></thead>
+  <tbody>
+  {% for artefacto in artefactos %}
+    <tr>
+      <td><a href="{{ url_for('web.descargar', id=compilacion.id, artifact_id=artefacto.id) }}">{{ artefacto.ruta }}</a></td>
+      <td>{{ artefacto.tamano }}</td><td><code>{{ artefacto.sha256 }}</code></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+{% endblock %}

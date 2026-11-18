@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titulo %}Detalle de Autor{% endblock %}
+{% block contenido %}
+<h1>Autor #{{ registro.id }}</h1>
+<dl class="panel detalle">
+    <dt>ID</dt>
+    <dd>{{ registro.id }}</dd>
+    <dt>Nombre</dt>
+    <dd>{{ entidad.valor(registro, 'nombre') }}</dd>
+    <dt>Correo</dt>
+    <dd>{{ entidad.valor(registro, 'correo') }}</dd>
+</dl>
+<div class="acciones">
+    <a class="boton" href="{{ url_for('autor.edit', registro_id=registro.id) }}">Editar</a>
+    {% if current_user.rol == "administrador" %}
+    <a class="boton peligro" href="{{ url_for('autor.delete', registro_id=registro.id) }}">Eliminar</a>
+    {% endif %}
+    <a href="{{ url_for('autor.index') }}">Volver al listado</a>
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block titulo %}Editar Libro{% endblock %}
+{% block contenido %}
+<h1>Editar Libro #{{ registro.id }}</h1>
+{% set cancelar = url_for('libro.detail', registro_id=registro.id) %}
+{% include "formulario.html" %}
+{% endblock %}

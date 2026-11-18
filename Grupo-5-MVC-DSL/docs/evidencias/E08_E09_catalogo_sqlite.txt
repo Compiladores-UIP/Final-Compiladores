@@ -1,0 +1,22 @@
+python -c import sqlite3; print(sqlite3.sqlite_version) -> salida 0
+Motor de la demostración local: SQLite 3.53.1
+python -m alembic -c alembic_catalogo.ini upgrade head -> salida 0
+python -m flask --app catalogo:create_app crear-usuario --usuario admin_demo --rol Administrador -> salida 0
+python -m flask --app catalogo:create_app crear-usuario --usuario operador_demo --rol Operador -> salida 0
+python -m flask --app catalogo:create_app run --host 127.0.0.1 --port 49781 -> servidor local disponible
+Autenticación de admin_demo -> HTTP 200 · /proyectos
+Alta de Biblioteca del Grupo 5 -> HTTP 200 · /proyectos/1
+Edición y versión 2 -> HTTP 200 · /proyectos/1
+Compilación de versión 1 -> HTTP 200 · /compilaciones/1
+Descarga del manifiesto y consulta de artefactos registrados -> HTTP 200
+Compilación de versión 2 -> HTTP 200 · /compilaciones/2
+Versión 1 exitosa y versión 2 con diagnóstico sin artefactos verificados en el historial
+Captura real de Edge -> E09_01_catalogo_versiones_historial.png
+Autenticación de operador_demo -> HTTP 200 · /proyectos
+Alta de Borrador para eliminación -> HTTP 200 · /proyectos/2
+Captura real de Edge -> E08_01_catalogo_sesion_operador.png
+Operador intenta POST de eliminación con CSRF válido -> HTTP 403 · /proyectos/2/eliminar
+Captura real de Edge -> E08_02_catalogo_operador_403.png
+Administrador confirma eliminación de borrador -> HTTP 200 · /proyectos
+Consulta del borrador eliminado -> HTTP 404
+Captura real de Edge -> E09_02_catalogo_borrador_eliminado.png

@@ -1,0 +1,198 @@
+{
+  "archivos": [
+    {
+      "ruta": ".env.example",
+      "sha256": "6b53b4daa2cbab7679078782c137a61e286dc0ae62170029b34b9e3ff4d592d0",
+      "tamano": 360
+    },
+    {
+      "ruta": ".gitignore",
+      "sha256": "1379f84fb2760f9e449fd067749913bc2d19f2c8f3818c9ed25957061a0bcd96",
+      "tamano": 59
+    },
+    {
+      "ruta": "README.md",
+      "sha256": "3399d5e6ca9d1ffd1e86dd15a9dcbe6980c447c8a5fee9792719de459af8dc88",
+      "tamano": 1941
+    },
+    {
+      "ruta": "alembic.ini",
+      "sha256": "4be35c86b24192bde1327811488c4fcbc1f446b8c1e688fbbcba8f27640a252b",
+      "tamano": 96
+    },
+    {
+      "ruta": "app_mvc/__init__.py",
+      "sha256": "f3809cfffc7aa1777ac29aa704d4aae278075ac4369ab53d6bd5e1e4be026ddb",
+      "tamano": 2235
+    },
+    {
+      "ruta": "app_mvc/controladores/__init__.py",
+      "sha256": "de5a5771e7f1eda4b3d05b8ff12515932fff5a4f12aabbec935035f1cffd701a",
+      "tamano": 43
+    },
+    {
+      "ruta": "app_mvc/controladores/autor.py",
+      "sha256": "6fe241bd24aca90bf47815898fd6d836e9570c4d268c5640acfced9b0b516a42",
+      "tamano": 1155
+    },
+    {
+      "ruta": "app_mvc/controladores/libro.py",
+      "sha256": "2ea800d50344dba38fd3eed7cba6b2c1900e51960de29a7b3f00aef9e5b93691",
+      "tamano": 1292
+    },
+    {
+      "ruta": "app_mvc/crud.py",
+      "sha256": "03470e23f54e1b6dc3307d770fc4f8afe16394742ac970a7a21dca12fdf34e81",
+      "tamano": 4458
+    },
+    {
+      "ruta": "app_mvc/db.py",
+      "sha256": "f1af88b7a437da54ca0aaeeeacc26a3b2bddf98028fe0b5f0160f322af6bdf32",
+      "tamano": 1032
+    },
+    {
+      "ruta": "app_mvc/formularios/__init__.py",
+      "sha256": "d64e497b766f58427c5d95c24f0153cf3e9e821c5644b24c416bf81b7c96eab5",
+      "tamano": 41
+    },
+    {
+      "ruta": "app_mvc/formularios/autor.py",
+      "sha256": "6427a3675c2565062a2508da7cdb948f721cbd23e63f6bb0859f3eab586c1437",
+      "tamano": 629
+    },
+    {
+      "ruta": "app_mvc/formularios/libro.py",
+      "sha256": "1ec0108bc805d07eaf963675bf0794cd9e58476afaaa0b3c5b4f85b719c91c74",
+      "tamano": 1263
+    },
+    {
+      "ruta": "app_mvc/modelos/__init__.py",
+      "sha256": "304b26f89ece8fa95c8d89c9b0e1c6869db893302a7ddbfe9f940b0ecb0b9f36",
+      "tamano": 138
+    },
+    {
+      "ruta": "app_mvc/modelos/_usuario.py",
+      "sha256": "5f89215c2a6a336eeb716a93704960a7de70cd2a64c8250c2fa33199a696f245",
+      "tamano": 784
+    },
+    {
+      "ruta": "app_mvc/modelos/autor.py",
+      "sha256": "9586663d7453aa0de58c4172b7377c575980b89218c2eb2b52c62c5ca57693c3",
+      "tamano": 685
+    },
+    {
+      "ruta": "app_mvc/modelos/libro.py",
+      "sha256": "9a1a35ff3b75041aaa66293065032d4b3ed4b74652be102ac6474e17a1b14b7e",
+      "tamano": 1263
+    },
+    {
+      "ruta": "app_mvc/seguridad.py",
+      "sha256": "94ae0d6c46b577dc6808758ae25808ac2130c122806fab0e3ce0937cb7b7a87f",
+      "tamano": 4171
+    },
+    {
+      "ruta": "app_mvc/static/estilos.css",
+      "sha256": "c4d9f4c1530667288778db95f5e78f13459fda55c7af441801ba980e1a5d8032",
+      "tamano": 3325
+    },
+    {
+      "ruta": "app_mvc/templates/autor/create.html",
+      "sha256": "54a5abe0d6bbbca0a0526b68f99508a8add0a16ca87ec745c21a7174e0138d0e",
+      "tamano": 216
+    },
+    {
+      "ruta": "app_mvc/templates/autor/delete.html",
+      "sha256": "8cff3ebd01993bf4bceafe24737c243939a892f1784267c87353f00f0971333c",
+      "tamano": 705
+    },
+    {
+      "ruta": "app_mvc/templates/autor/detail.html",
+      "sha256": "255922892c08befceaca24e6526e795e345da91c19b77014f2bd1f0ad7aacd0d",
+      "tamano": 728
+    },
+    {
+      "ruta": "app_mvc/templates/autor/edit.html",
+      "sha256": "89ec997a96e6b3af0038f11d1f381814faa463767d3c739f6176e8931c95caa5",
+      "tamano": 251
+    },
+    {
+      "ruta": "app_mvc/templates/autor/index.html",
+      "sha256": "feedbbc1ae6229206e34abeeecf996bb2da29b244310a9c730e9950c410fa016",
+      "tamano": 959
+    },
+    {
+      "ruta": "app_mvc/templates/base.html",
+      "sha256": "df6cfa7351339e3824d398d0408dbe2fe2fe80bd001b1d51756ea838be342e94",
+      "tamano": 1205
+    },
+    {
+      "ruta": "app_mvc/templates/error.html",
+      "sha256": "31bbbae5b5b19ff9b585713559ccac4fbee6dfac5ae12aba153e60894eb08e4c",
+      "tamano": 312
+    },
+    {
+      "ruta": "app_mvc/templates/formulario.html",
+      "sha256": "f4a28799bf61669f8395631b91e52d15b0fc224b99f89372d7047698dc2b942e",
+      "tamano": 583
+    },
+    {
+      "ruta": "app_mvc/templates/inicio.html",
+      "sha256": "ba86a7677bfcd22660ba8208b062405cdf63f769c25927288d5eb26f2c4e4912",
+      "tamano": 410
+    },
+    {
+      "ruta": "app_mvc/templates/libro/create.html",
+      "sha256": "1993ed2fc78be746d25714497dbd5fc4986b88ffb86e5af673fe7e8e90e35842",
+      "tamano": 216
+    },
+    {
+      "ruta": "app_mvc/templates/libro/delete.html",
+      "sha256": "e442bab2393b2fadb0383c582975ba7ac9b2fe1439215a13d35903ab5f4585f9",
+      "tamano": 705
+    },
+    {
+      "ruta": "app_mvc/templates/libro/detail.html",
+      "sha256": "8076a050ad2cfc8024a40beec165e45e31e8b07667b2ada77bdaa5eff83491ec",
+      "tamano": 1050
+    },
+    {
+      "ruta": "app_mvc/templates/libro/edit.html",
+      "sha256": "adc3cef704ff855c9e4ac941006802dfe82562f4eacc38185c612593aeaab821",
+      "tamano": 251
+    },
+    {
+      "ruta": "app_mvc/templates/libro/index.html",
+      "sha256": "ead9e02732b227df0bba2e7eec1ed75ec3f427f17788612acfc8fd26e77bdcd6",
+      "tamano": 1425
+    },
+    {
+      "ruta": "app_mvc/templates/login.html",
+      "sha256": "3d62f8a9f19436867e1e591dfa4e669ff2294133b1c54e1c524973ecad8268be",
+      "tamano": 715
+    },
+    {
+      "ruta": "app_mvc/validadores.py",
+      "sha256": "fdf079e4a3ed1a55e700e64cc36cca59d4948996d8f6d132ed34a29ef4012955",
+      "tamano": 3013
+    },
+    {
+      "ruta": "migrations/env.py",
+      "sha256": "5eaa09bdf3ab773275042299c5c355aa85c878de00916ae2583896641850d6c3",
+      "tamano": 829
+    },
+    {
+      "ruta": "migrations/versions/0001_inicial.py",
+      "sha256": "a8bf23cea37626f9e322e884ba17fff29aebb98620b71f04a5f8831ef2bae70e",
+      "tamano": 1860
+    },
+    {
+      "ruta": "requirements.txt",
+      "sha256": "3b1bcaf8eb7102b98cc7b22d73f77e78ef90fbcda8c3bd80391483e67b13e101",
+      "tamano": 143
+    }
+  ],
+  "fuente_sha256": "d92a0dadf54dfb4eff9c1be78b81e5c75516e8a699b8fc50c4cc681f568e0f3a",
+  "ir_sha256": "59eecbff3d3bf5245ab1186c3d3fc929c43146b162d2d1b7e144df7f918c704c",
+  "proyecto": "biblioteca",
+  "version": 1
+}

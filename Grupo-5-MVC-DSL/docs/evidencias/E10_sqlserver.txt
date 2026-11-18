@@ -1,0 +1,14 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0
+cachedir: .pytest_cache
+rootdir: Grupo-5-MVC-DSL
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 84 items / 80 deselected / 4 selected
+
+tests/test_catalogo.py::test_catalogo_versiona_compila_y_preserva_historial[sqlserver] SKIPPED
+tests/test_catalogo.py::test_catalogo_roles_csrf_y_borrado_confirmado[sqlserver] SKIPPED
+tests/test_catalogo.py::test_catalogo_revierte_registro_y_retira_archivos_ante_fallo[sqlserver] SKIPPED
+tests/test_generado.py::test_mvc_crud_persistencia_integridad_y_seguridad[sqlserver] SKIPPED
+
+====================== 4 skipped, 80 deselected in 1.26s ======================

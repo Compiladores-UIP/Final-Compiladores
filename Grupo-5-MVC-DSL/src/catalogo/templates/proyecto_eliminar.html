@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Eliminar borrador{% endblock %}
+{% block contenido %}
+<h1>Eliminar borrador</h1>
+<p>Confirma el borrado de <strong>{{ proyecto.nombre }}</strong> y de todas sus versiones.</p>
+<form method="post" class="acciones">
+  {{ form.hidden_tag() }}
+  <button type="submit" class="peligro">Confirmar eliminación</button>
+  <a href="{{ url_for('web.proyecto', id=proyecto.id) }}">Cancelar</a>
+</form>
+{% endblock %}

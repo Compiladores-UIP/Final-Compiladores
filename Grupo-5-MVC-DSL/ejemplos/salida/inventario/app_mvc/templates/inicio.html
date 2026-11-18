@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+<h1>Inventario</h1>
+<p>Seleccione una entidad para consultar o administrar sus registros.</p>
+<ul class="tarjetas">
+    <li><a href="{{ url_for('producto.index') }}">Producto <span>Ver registros →</span></a></li>
+    <li><a href="{{ url_for('categoria.index') }}">Categoria <span>Ver registros →</span></a></li>
+</ul>
+{% endblock %}

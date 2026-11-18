@@ -1,0 +1,17 @@
+PROYECTO inventario {
+  // La categoría se declara después de la referencia.
+  ENTIDAD Producto {
+    id: ENTERO AUTO PK;
+    sku: TEXTO(32) REQUERIDO UNICO;
+    descripcion: TEXTO(200);
+    existencias: ENTERO REQUERIDO;
+    categoria_id: ENTERO FK Categoria.id REQUERIDO;
+  }
+
+  ENTIDAD Categoria {
+    id: ENTERO PK AUTO;
+    nombre: TEXTO(80) REQUERIDO UNICO;
+  }
+
+  RELACION Categoria 1:N Producto POR categoria_id;
+}

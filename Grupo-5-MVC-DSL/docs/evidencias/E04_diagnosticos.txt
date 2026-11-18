@@ -1,0 +1,23 @@
+Comando: python -m mvc_dsl inspeccionar ejemplos/entrada/invalido_lexico.mvcdsl
+Código de salida: 1
+
+ejemplos/entrada/invalido_lexico.mvcdsl:4:24: LEX_CARACTER [lexico] Carácter ilegal '@'.
+      nombre: TEXTO(120) @ REQUERIDO;
+                         ^
+
+Comando: python -m mvc_dsl inspeccionar ejemplos/entrada/invalido_sintactico.mvcdsl
+Código de salida: 1
+
+ejemplos/entrada/invalido_sintactico.mvcdsl:4:3: SIN_ESPERADO [sintaxis] Se esperaba ; y se encontró '}'.
+    }
+    ^
+
+Comando: python -m mvc_dsl inspeccionar ejemplos/entrada/invalido_semantico.mvcdsl
+Código de salida: 1
+
+ejemplos/entrada/invalido_semantico.mvcdsl:4:13: SEM_TIPO [semantica] Tipo desconocido 'MONEDA'.
+      precio: MONEDA REQUERIDO;
+              ^^^^^^
+ejemplos/entrada/invalido_semantico.mvcdsl:5:35: SEM_FK [semantica] No existe el destino Autor.id.
+      autor_id: ENTERO REQUERIDO FK Autor.id;
+                                    ^^^^^^^^

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block contenido %}
+<h1>{{ titulo }}</h1>
+<p>La fuente se conserva en una versión y se analiza cuando eliges compilarla.</p>
+<form method="post" class="edicion">
+  {{ form.hidden_tag() }}
+  {% if form.version is defined %}
+    {% for error in form.version.errors %}<p class="error">{{ error }}</p>{% endfor %}
+  {% endif %}
+  {{ form.nombre.label }} {{ form.nombre(maxlength=120) }}
+  {% for error in form.nombre.errors %}<p class="error">{{ error }}</p>{% endfor %}
+  {{ form.fuente.label }} {{ form.fuente(rows=14, spellcheck='false') }}
+  {% for error in form.fuente.errors %}<p class="error">{{ error }}</p>{% endfor %}
+  <div class="acciones">
+    <button type="submit">Guardar versión</button>
+    <a href="{{ url_for('web.proyecto', id=proyecto.id) if proyecto else url_for('web.proyectos') }}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}
