@@ -1,0 +1,16 @@
+<form method="post" class="panel formulario">
+    {{ formulario.hidden_tag() }}
+    {% for campo in formulario %}
+    {% if campo.type != "CSRFTokenField" %}
+    <div class="campo">
+        {{ campo.label }}{% if campo.flags.required %} <span aria-label="requerido">*</span>{% endif %}
+        {{ campo() }}
+        {% for error in campo.errors %}<p class="mensaje-error">{{ error }}</p>{% endfor %}
+    </div>
+    {% endif %}
+    {% endfor %}
+    <div class="acciones">
+        <button type="submit">Guardar</button>
+        <a href="{{ cancelar }}">Cancelar</a>
+    </div>
+</form>

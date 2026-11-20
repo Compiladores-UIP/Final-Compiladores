@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Iniciar sesión{% endblock %}
+{% block contenido %}
+<h1>Iniciar sesión</h1>
+<p>Ingresa al catálogo de definiciones, versiones y compilaciones MVC-DSL.</p>
+{% if mensaje %}<p class="error" role="alert">{{ mensaje }}</p>{% endif %}
+<form method="post" class="edicion">
+  {{ form.hidden_tag() }}
+  {{ form.usuario.label }} {{ form.usuario(autocomplete='username') }}
+  {% for error in form.usuario.errors %}<p class="error">{{ error }}</p>{% endfor %}
+  {{ form.password.label }} {{ form.password(autocomplete='current-password') }}
+  {% for error in form.password.errors %}<p class="error">{{ error }}</p>{% endfor %}
+  <button type="submit">Entrar</button>
+</form>
+{% endblock %}

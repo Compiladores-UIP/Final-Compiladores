@@ -1,0 +1,10 @@
+from ._usuario import Usuario
+[% for entidad in proyecto.entidades %]
+from .<<| entidad.slug |>> import <<| entidad.nombre |>>
+[% endfor %]
+
+POR_NOMBRE = {
+[% for entidad in proyecto.entidades %]
+    "<<| entidad.nombre |>>": <<| entidad.nombre |>>,
+[% endfor %]
+}

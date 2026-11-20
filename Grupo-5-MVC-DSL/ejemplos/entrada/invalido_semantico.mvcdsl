@@ -1,0 +1,7 @@
+PROYECTO biblioteca {
+  ENTIDAD Libro {
+    id: ENTERO PK AUTO;
+    precio: MONEDA REQUERIDO;
+    autor_id: ENTERO REQUERIDO FK Autor.id;
+  }
+}

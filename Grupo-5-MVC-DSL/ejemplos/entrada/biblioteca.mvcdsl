@@ -1,0 +1,20 @@
+PROYECTO biblioteca {
+  // Un autor puede tener varios libros.
+  ENTIDAD Autor {
+    id: ENTERO PK AUTO;
+    nombre: TEXTO(120) REQUERIDO;
+    correo: TEXTO(160) REQUERIDO UNICO;
+  }
+
+  ENTIDAD Libro {
+    id: ENTERO PK AUTO;
+    titulo: TEXTO(180) REQUERIDO;
+    anio: ENTERO;
+    precio: DECIMAL(10,2) REQUERIDO;
+    disponible: BOOLEANO REQUERIDO;
+    fecha_publicacion: FECHA;
+    autor_id: ENTERO REQUERIDO FK Autor.id;
+  }
+
+  RELACION Autor 1:N Libro POR autor_id;
+}

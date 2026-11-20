@@ -1,0 +1,47 @@
+from flask_wtf import FlaskForm
+[% if entidad.campos|rejectattr("pk")|list %]
+from wtforms import SelectField, StringField
+from wtforms.validators import DataRequired, InputRequired, Optional
+
+from .. import validadores as _v
+[% endif %]
+
+
+class Formulario(FlaskForm):
+[% if not entidad.campos|rejectattr("pk")|list %]
+    pass
+[% endif %]
+[% for campo in entidad.campos if not campo.pk %]
+[% set etiqueta = campo.nombre.replace('_', ' ').capitalize() %]
+[% set requerido = 'InputRequired(message="Este campo es obligatorio.")' if campo.requerido else 'Optional()' %]
+[% if campo.fk %]
+    <<| campo.nombre |>> = SelectField(
+        "<<| etiqueta |>>", coerce=_v.entero_opcion, validators=[<<| requerido |>>],
+        invalid_value_message="Seleccione un registro existente.",
+        invalid_choice_message="Seleccione un registro existente.",
+    )
+[% elif campo.tipo.nombre == 'ENTERO' %]
+    <<| campo.nombre |>> = _v.Entero("<<| etiqueta |>>", validators=[<<| requerido |>>, _v.rango_entero])
+[% elif campo.tipo.nombre == 'TEXTO' %]
+    <<| campo.nombre |>> = StringField(
+        "<<| etiqueta |>>", filters=[_v.texto_o_nulo],
+        validators=[
+            <<| 'DataRequired(message="Este campo es obligatorio.")' if campo.requerido else 'Optional()' |>>,
+            _v.longitud_utf16(<<| campo.tipo.argumentos[0] |>>),
+        ],
+    )
+[% elif campo.tipo.nombre == 'DECIMAL' %]
+    <<| campo.nombre |>> = _v.Importe(
+        "<<| etiqueta |>>", places=None,
+        validators=[<<| requerido |>>, _v.precision_decimal(<<| campo.tipo.argumentos|join(', ') |>>)],
+    )
+[% elif campo.tipo.nombre == 'BOOLEANO' %]
+    <<| campo.nombre |>> = SelectField(
+        "<<| etiqueta |>>", choices=_v.OPCIONES_BOOLEANO, coerce=_v.booleano,
+        validators=[<<| requerido |>>],
+        invalid_value_message="Seleccione verdadero o falso.",
+    )
+[% elif campo.tipo.nombre == 'FECHA' %]
+    <<| campo.nombre |>> = _v.FechaISO("<<| etiqueta |>>", validators=[<<| requerido |>>])
+[% endif %]
+[% endfor %]

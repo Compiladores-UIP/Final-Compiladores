@@ -1,0 +1,8 @@
+.s.s.s.................................................................. [ 85%]
+..........s.                                                             [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_catalogo.py:82: SQL Server pendiente: falta TEST_CATALOGO_DATABASE_URL
+SKIPPED [1] tests\test_catalogo.py:134: SQL Server pendiente: falta TEST_CATALOGO_DATABASE_URL
+SKIPPED [1] tests\test_catalogo.py:168: SQL Server pendiente: falta TEST_CATALOGO_DATABASE_URL
+SKIPPED [1] tests\test_generado.py:258: SQL Server pendiente: falta TEST_MVC_DATABASE_URL
+80 passed, 4 skipped in 18.34s

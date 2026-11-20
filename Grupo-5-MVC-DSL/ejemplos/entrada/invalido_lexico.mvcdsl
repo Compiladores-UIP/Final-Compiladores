@@ -1,0 +1,6 @@
+PROYECTO biblioteca {
+  ENTIDAD Autor {
+    id: ENTERO PK AUTO;
+    nombre: TEXTO(120) @ REQUERIDO;
+  }
+}

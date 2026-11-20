@@ -1,0 +1,1 @@
+"""Controladores generados por entidad."""

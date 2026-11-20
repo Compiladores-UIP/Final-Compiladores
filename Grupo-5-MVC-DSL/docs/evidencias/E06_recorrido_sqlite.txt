@@ -1,0 +1,42 @@
+Capturas de la aplicación generada en Microsoft Edge oculto. Motor SQLite.
+python -c import importlib.util,sqlite3; assert importlib.util.find_spec("mvc_dsl") is None; print("SQLite",sqlite3.sqlite_version)
+SQLite 3.53.1
+python -m alembic upgrade head
+
+python -m alembic current
+0001 (head)
+python -m flask --app app_mvc:create_app usuario-crear admin_demo --rol administrador
+Usuario creado.
+python -m flask --app app_mvc:create_app usuario-crear operador_demo --rol operador
+Usuario creado.
+Edge 157.0.4341.42
+GET /login → HTTP 200
+POST /login → HTTP 302
+GET /autor/nuevo → HTTP 200
+POST /autor/nuevo → HTTP 303
+GET /autor/1/editar → HTTP 200
+POST /autor/1/editar → HTTP 303
+GET /autor/ → HTTP 200
+GET /libro/nuevo → HTTP 200
+E06_01_alta_libro.png
+POST /libro/nuevo → HTTP 303
+GET /libro/1/editar → HTTP 200
+POST /libro/1/editar → HTTP 303
+GET /libro/ → HTTP 200
+GET /libro/1 → HTTP 200
+Proceso Flask reiniciado con la misma base SQLite.
+GET /libro/1 → HTTP 200
+E06_02_detalle_persistido.png
+GET /autor/1/eliminar → HTTP 200
+POST /autor/1/eliminar → HTTP 409
+E06_03_bloqueo_autor.png
+GET /login → HTTP 200
+POST /login → HTTP 302
+GET /autor/1/eliminar → HTTP 403
+E08_01_operador_mvc.png
+GET /libro/1/eliminar → HTTP 200
+POST /libro/1/eliminar → HTTP 303
+GET /autor/1/eliminar → HTTP 200
+POST /autor/1/eliminar → HTTP 303
+GET /autor/1 → HTTP 404
+GET /libro/1 → HTTP 404

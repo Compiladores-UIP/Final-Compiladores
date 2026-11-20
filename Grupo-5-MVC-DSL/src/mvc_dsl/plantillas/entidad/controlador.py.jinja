@@ -1,0 +1,55 @@
+from flask import Blueprint
+from flask_login import login_required
+
+from .. import crud, modelos
+from ..formularios.<<| entidad.slug |>> import Formulario
+from ..seguridad import administrador
+
+bp = Blueprint("<<| entidad.slug |>>", __name__, url_prefix="<<| entidad.ruta |>>")
+entidad = crud.EntidadMvc(
+    nombre="<<| entidad.nombre |>>",
+    slug="<<| entidad.slug |>>",
+    modelo=modelos.POR_NOMBRE["<<| entidad.nombre |>>"],
+    formulario=Formulario,
+    campos=(
+[% for campo in entidad.campos if not campo.pk %]
+        "<<| campo.nombre |>>",
+[% endfor %]
+    ),
+    referencias={
+[% for campo in entidad.campos if campo.fk %]
+        "<<| campo.nombre |>>": modelos.POR_NOMBRE["<<| campo.fk.entidad |>>"],
+[% endfor %]
+    },
+    tiene_dependientes=<<| (proyecto.relaciones|selectattr('padre', 'equalto', entidad.nombre)|list|length > 0)|pprint |>>,
+)
+
+
+@bp.get("/")
+@login_required
+def index():
+    return crud.listar(entidad)
+
+
+@bp.route("/nuevo", methods=["GET", "POST"])
+@login_required
+def create():
+    return crud.guardar(entidad)
+
+
+@bp.get("/<int(min=1,max=2147483647):registro_id>")
+@login_required
+def detail(registro_id):
+    return crud.detalle(entidad, registro_id)
+
+
+@bp.route("/<int(min=1,max=2147483647):registro_id>/editar", methods=["GET", "POST"])
+@login_required
+def edit(registro_id):
+    return crud.guardar(entidad, registro_id)
+
+
+@bp.route("/<int(min=1,max=2147483647):registro_id>/eliminar", methods=["GET", "POST"])
+@administrador
+def delete(registro_id):
+    return crud.eliminar(entidad, registro_id)

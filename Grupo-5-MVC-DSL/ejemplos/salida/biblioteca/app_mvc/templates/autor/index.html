@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titulo %}Autor{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+    <h1>Registros de Autor</h1>
+    <a class="boton" href="{{ url_for('autor.create') }}">Nuevo registro</a>
+</div>
+{% if registros %}
+<div class="tabla">
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Correo</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for registro in registros %}
+            <tr>
+                <th scope="row"><a href="{{ url_for('autor.detail', registro_id=registro.id) }}">{{ registro.id }}</a></th>
+                <td>{{ entidad.valor(registro, 'nombre') }}</td>
+                <td>{{ entidad.valor(registro, 'correo') }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="panel">Aún no hay registros.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}<<| proyecto.nombre |>>{% endblock %} · MVC-DSL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+<header>
+    <a class="marca" href="{{ url_for('inicio') }}">MVC-DSL <small><<| proyecto.nombre |>></small></a>
+    {% if not sin_sesion and current_user.is_authenticated %}
+    <nav aria-label="Entidades">
+[% for entidad in proyecto.entidades %]
+        <a href="{{ url_for('<<| entidad.slug |>>.index') }}"><<| entidad.nombre |>></a>
+[% endfor %]
+    </nav>
+    <form action="{{ url_for('auth.logout') }}" method="post" class="sesion">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <span>{{ current_user.nombre }} · {{ current_user.rol|capitalize }}</span>
+        <button class="secundario" type="submit">Salir</button>
+    </form>
+    {% endif %}
+</header>
+<main>
+    {% for categoria, mensaje in get_flashed_messages(with_categories=true) %}
+    <p class="aviso {{ categoria }}" role="status">{{ mensaje }}</p>
+    {% endfor %}
+    {% block contenido %}{% endblock %}
+</main>
+</body>
+</html>

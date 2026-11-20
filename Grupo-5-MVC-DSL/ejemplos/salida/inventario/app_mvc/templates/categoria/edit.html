@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block titulo %}Editar Categoria{% endblock %}
+{% block contenido %}
+<h1>Editar Categoria #{{ registro.id }}</h1>
+{% set cancelar = url_for('categoria.detail', registro_id=registro.id) %}
+{% include "formulario.html" %}
+{% endblock %}

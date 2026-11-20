@@ -1,0 +1,51 @@
+from __future__ import annotations
+
+[% if entidad.campos|selectattr("tipo.nombre", "equalto", "FECHA")|list %]
+import datetime as _datetime
+[% endif %]
+[% if entidad.campos|selectattr("tipo.nombre", "equalto", "DECIMAL")|list %]
+import decimal as _decimal
+[% endif %]
+
+import sqlalchemy as _sa
+from sqlalchemy import orm as _orm
+
+from .. import db
+
+
+class <<| entidad.nombre |>>(db.Base):
+    __tablename__ = "<<| entidad.tabla |>>"
+    __table_args__ = (
+[% for campo in entidad.campos if campo.unico and not campo.pk %]
+        _sa.UniqueConstraint("<<| campo.nombre |>>", name="<<| restriccion('uq', entidad, campo) |>>"),
+[% endfor %]
+        {"sqlite_autoincrement": True},
+    )
+
+[% for campo in entidad.campos %]
+[% if campo.pk %]
+    <<| campo.nombre |>>: _orm.Mapped[int] = _orm.mapped_column(_sa.Integer(), _sa.Identity(), primary_key=True)
+[% elif campo.fk %]
+    <<| campo.nombre |>>: _orm.Mapped[int] = _orm.mapped_column(
+        _sa.ForeignKey(
+            "<<| campo.fk.tabla |>>.<<| campo.fk.campo |>>",
+            name="<<| restriccion('fk', entidad, campo) |>>", ondelete="NO ACTION",
+        ),
+        nullable=False,
+    )
+    _rel_<<| campo.nombre |>> = _orm.relationship("<<| campo.fk.entidad |>>")
+[% else %]
+    <<| campo.nombre |>>: _orm.Mapped[<<| tipos_py[campo.tipo.nombre] |>>[% if not campo.requerido %] | None[% endif %]] = _orm.mapped_column(
+        <<| tipo_sql(campo, '_sa') |>>, nullable=<<| (not campo.requerido)|pprint |>>,
+    )
+[% endif %]
+[% endfor %]
+
+    @property
+    def _etiqueta(self):
+[% set textos = entidad.campos|selectattr("tipo.nombre", "equalto", "TEXTO")|list %]
+[% if textos %]
+        return self.<<| textos[0].nombre |>> or f"<<| entidad.nombre |>> #{self.id}"
+[% else %]
+        return f"<<| entidad.nombre |>> #{self.id}"
+[% endif %]

@@ -1,0 +1,198 @@
+{
+  "archivos": [
+    {
+      "ruta": ".env.example",
+      "sha256": "6b53b4daa2cbab7679078782c137a61e286dc0ae62170029b34b9e3ff4d592d0",
+      "tamano": 360
+    },
+    {
+      "ruta": ".gitignore",
+      "sha256": "1379f84fb2760f9e449fd067749913bc2d19f2c8f3818c9ed25957061a0bcd96",
+      "tamano": 59
+    },
+    {
+      "ruta": "README.md",
+      "sha256": "3112557f189d2c27d15f08bd6b8821e77b10e54059830f894ff4472fd1addc8f",
+      "tamano": 1962
+    },
+    {
+      "ruta": "alembic.ini",
+      "sha256": "4be35c86b24192bde1327811488c4fcbc1f446b8c1e688fbbcba8f27640a252b",
+      "tamano": 96
+    },
+    {
+      "ruta": "app_mvc/__init__.py",
+      "sha256": "3bca96f753fd2ed58a2a1fe2747d5d3c3218467161b9e8770610b73552fb2741",
+      "tamano": 2242
+    },
+    {
+      "ruta": "app_mvc/controladores/__init__.py",
+      "sha256": "de5a5771e7f1eda4b3d05b8ff12515932fff5a4f12aabbec935035f1cffd701a",
+      "tamano": 43
+    },
+    {
+      "ruta": "app_mvc/controladores/categoria.py",
+      "sha256": "a29c06354b1030f7a2ea69936c6ec0e3addef469e8c523fb3f7e6d5bc638049a",
+      "tamano": 1161
+    },
+    {
+      "ruta": "app_mvc/controladores/producto.py",
+      "sha256": "42930e730edbe8035a232a8f285284933174f6f02a6e2c76fea51c8f2a5fece6",
+      "tamano": 1280
+    },
+    {
+      "ruta": "app_mvc/crud.py",
+      "sha256": "03470e23f54e1b6dc3307d770fc4f8afe16394742ac970a7a21dca12fdf34e81",
+      "tamano": 4458
+    },
+    {
+      "ruta": "app_mvc/db.py",
+      "sha256": "f1af88b7a437da54ca0aaeeeacc26a3b2bddf98028fe0b5f0160f322af6bdf32",
+      "tamano": 1032
+    },
+    {
+      "ruta": "app_mvc/formularios/__init__.py",
+      "sha256": "d64e497b766f58427c5d95c24f0153cf3e9e821c5644b24c416bf81b7c96eab5",
+      "tamano": 41
+    },
+    {
+      "ruta": "app_mvc/formularios/categoria.py",
+      "sha256": "e1057138edc7be4f32e3f1f0b17fc1d8b9a293b4c2f3a64a58a3ff07723ccd54",
+      "tamano": 419
+    },
+    {
+      "ruta": "app_mvc/formularios/producto.py",
+      "sha256": "f1f8caed43e002ac985226a9ac209a79c3a6d38b5661fbe0a02f1d27a115de70",
+      "tamano": 1006
+    },
+    {
+      "ruta": "app_mvc/modelos/__init__.py",
+      "sha256": "8cef954696b70b5c3fe7e972cdf5cbe6622c778586a2d8551b2c0ac082a6dfbc",
+      "tamano": 166
+    },
+    {
+      "ruta": "app_mvc/modelos/_usuario.py",
+      "sha256": "5f89215c2a6a336eeb716a93704960a7de70cd2a64c8250c2fa33199a696f245",
+      "tamano": 784
+    },
+    {
+      "ruta": "app_mvc/modelos/categoria.py",
+      "sha256": "6df53587d157e7b75a9c033fb4479e40e1cdb25da987102763512fb6c43d1d5e",
+      "tamano": 601
+    },
+    {
+      "ruta": "app_mvc/modelos/producto.py",
+      "sha256": "5fa07ab1a395bf2f68d72c24e64a72c21272a8d74b28595bfacdf2e6701385b2",
+      "tamano": 1068
+    },
+    {
+      "ruta": "app_mvc/seguridad.py",
+      "sha256": "94ae0d6c46b577dc6808758ae25808ac2130c122806fab0e3ce0937cb7b7a87f",
+      "tamano": 4171
+    },
+    {
+      "ruta": "app_mvc/static/estilos.css",
+      "sha256": "c4d9f4c1530667288778db95f5e78f13459fda55c7af441801ba980e1a5d8032",
+      "tamano": 3325
+    },
+    {
+      "ruta": "app_mvc/templates/base.html",
+      "sha256": "e8fab66fddbfe2fdc3e2527148ad45e3d67c241c3aeeb1c92776d2067ddec99b",
+      "tamano": 1219
+    },
+    {
+      "ruta": "app_mvc/templates/categoria/create.html",
+      "sha256": "3f311184cbca65b1af75ad01abbb2bf07e4719a7985c8c12df79407c04310ea6",
+      "tamano": 228
+    },
+    {
+      "ruta": "app_mvc/templates/categoria/delete.html",
+      "sha256": "4e24909c39beee7160c8ddeffd923f9525ca0f320a8069194eb3175752052442",
+      "tamano": 717
+    },
+    {
+      "ruta": "app_mvc/templates/categoria/detail.html",
+      "sha256": "4b341cc5d387b86399f2c1a4829a8e005b11d1302d49937fdac98fc743cb559f",
+      "tamano": 675
+    },
+    {
+      "ruta": "app_mvc/templates/categoria/edit.html",
+      "sha256": "5854836e5be6d416e8b389a877b6df36b0411a9b0ac3be89a5efbd0a0a23e427",
+      "tamano": 263
+    },
+    {
+      "ruta": "app_mvc/templates/categoria/index.html",
+      "sha256": "dc3e15449cc9ae774a787879a6b25e0b0a4ecadcd205d4a5ae8a454e9a2cbfee",
+      "tamano": 866
+    },
+    {
+      "ruta": "app_mvc/templates/error.html",
+      "sha256": "31bbbae5b5b19ff9b585713559ccac4fbee6dfac5ae12aba153e60894eb08e4c",
+      "tamano": 312
+    },
+    {
+      "ruta": "app_mvc/templates/formulario.html",
+      "sha256": "f4a28799bf61669f8395631b91e52d15b0fc224b99f89372d7047698dc2b942e",
+      "tamano": 583
+    },
+    {
+      "ruta": "app_mvc/templates/inicio.html",
+      "sha256": "e16f256fd1cc9bf15800f2eb120f7bd4fca888ae1ba7abd41e961ffc991a2e7b",
+      "tamano": 424
+    },
+    {
+      "ruta": "app_mvc/templates/login.html",
+      "sha256": "3d62f8a9f19436867e1e591dfa4e669ff2294133b1c54e1c524973ecad8268be",
+      "tamano": 715
+    },
+    {
+      "ruta": "app_mvc/templates/producto/create.html",
+      "sha256": "760bbe4edb9376aac6e4fe7feffea6de29805f3f909e0145936755eff3dd0710",
+      "tamano": 225
+    },
+    {
+      "ruta": "app_mvc/templates/producto/delete.html",
+      "sha256": "59e04c8e13001e56b46d46c8947a6dd02c6bdc6592af319d58473fbc53066e12",
+      "tamano": 714
+    },
+    {
+      "ruta": "app_mvc/templates/producto/detail.html",
+      "sha256": "d3a775a64d92e730b5e28c3ab4862590801a7c234ece31c3be6d71de2777f6b9",
+      "tamano": 915
+    },
+    {
+      "ruta": "app_mvc/templates/producto/edit.html",
+      "sha256": "13a72be71a6df7b8833df12283de4c581d86c2a0df4a51b5e01773bb06ee68ed",
+      "tamano": 260
+    },
+    {
+      "ruta": "app_mvc/templates/producto/index.html",
+      "sha256": "34f4827767864ab09cfbd9695f7d47a4b7a6bd63f815e4f1f538e808e0c970b5",
+      "tamano": 1215
+    },
+    {
+      "ruta": "app_mvc/validadores.py",
+      "sha256": "fdf079e4a3ed1a55e700e64cc36cca59d4948996d8f6d132ed34a29ef4012955",
+      "tamano": 3013
+    },
+    {
+      "ruta": "migrations/env.py",
+      "sha256": "5eaa09bdf3ab773275042299c5c355aa85c878de00916ae2583896641850d6c3",
+      "tamano": 829
+    },
+    {
+      "ruta": "migrations/versions/0001_inicial.py",
+      "sha256": "06bdc2e6810764284ca785c6be39cebd864566b8429bc036a53ed986dc36c502",
+      "tamano": 1771
+    },
+    {
+      "ruta": "requirements.txt",
+      "sha256": "3b1bcaf8eb7102b98cc7b22d73f77e78ef90fbcda8c3bd80391483e67b13e101",
+      "tamano": 143
+    }
+  ],
+  "fuente_sha256": "5a0bdd9ded507f62e67db199fda46ee6f084ff81489eb234c641b2eca8c9a6cd",
+  "ir_sha256": "62884260218e960201789d619ab5416bc7d8d33fb6f7a87684555cff6b8897ee",
+  "proyecto": "inventario",
+  "version": 1
+}

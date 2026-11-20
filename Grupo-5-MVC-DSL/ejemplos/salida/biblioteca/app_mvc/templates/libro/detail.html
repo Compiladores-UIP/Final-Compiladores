@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block titulo %}Detalle de Libro{% endblock %}
+{% block contenido %}
+<h1>Libro #{{ registro.id }}</h1>
+<dl class="panel detalle">
+    <dt>ID</dt>
+    <dd>{{ registro.id }}</dd>
+    <dt>Titulo</dt>
+    <dd>{{ entidad.valor(registro, 'titulo') }}</dd>
+    <dt>Anio</dt>
+    <dd>{{ entidad.valor(registro, 'anio') }}</dd>
+    <dt>Precio</dt>
+    <dd>{{ entidad.valor(registro, 'precio') }}</dd>
+    <dt>Disponible</dt>
+    <dd>{{ entidad.valor(registro, 'disponible') }}</dd>
+    <dt>Fecha publicacion</dt>
+    <dd>{{ entidad.valor(registro, 'fecha_publicacion') }}</dd>
+    <dt>Autor id</dt>
+    <dd>{{ entidad.valor(registro, 'autor_id') }}</dd>
+</dl>
+<div class="acciones">
+    <a class="boton" href="{{ url_for('libro.edit', registro_id=registro.id) }}">Editar</a>
+    {% if current_user.rol == "administrador" %}
+    <a class="boton peligro" href="{{ url_for('libro.delete', registro_id=registro.id) }}">Eliminar</a>
+    {% endif %}
+    <a href="{{ url_for('libro.index') }}">Volver al listado</a>
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block titulo %}Crear Autor{% endblock %}
+{% block contenido %}
+<h1>Crear registro de Autor</h1>
+{% set cancelar = url_for('autor.index') %}
+{% include "formulario.html" %}
+{% endblock %}

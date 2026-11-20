@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}Detalle de Categoria{% endblock %}
+{% block contenido %}
+<h1>Categoria #{{ registro.id }}</h1>
+<dl class="panel detalle">
+    <dt>ID</dt>
+    <dd>{{ registro.id }}</dd>
+    <dt>Nombre</dt>
+    <dd>{{ entidad.valor(registro, 'nombre') }}</dd>
+</dl>
+<div class="acciones">
+    <a class="boton" href="{{ url_for('categoria.edit', registro_id=registro.id) }}">Editar</a>
+    {% if current_user.rol == "administrador" %}
+    <a class="boton peligro" href="{{ url_for('categoria.delete', registro_id=registro.id) }}">Eliminar</a>
+    {% endif %}
+    <a href="{{ url_for('categoria.index') }}">Volver al listado</a>
+</div>
+{% endblock %}

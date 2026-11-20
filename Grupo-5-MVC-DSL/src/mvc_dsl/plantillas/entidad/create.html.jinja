@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block titulo %}Crear <<| entidad.nombre |>>{% endblock %}
+{% block contenido %}
+<h1>Crear registro de <<| entidad.nombre |>></h1>
+{% set cancelar = url_for('<<| entidad.slug |>>.index') %}
+{% include "formulario.html" %}
+{% endblock %}

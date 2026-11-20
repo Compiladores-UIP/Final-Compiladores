@@ -1,0 +1,1800 @@
+{
+  "fuente": "PROYECTO inventario {\n  // La categor\u00eda se declara despu\u00e9s de la referencia.\n  ENTIDAD Producto {\n    id: ENTERO AUTO PK;\n    sku: TEXTO(32) REQUERIDO UNICO;\n    descripcion: TEXTO(200);\n    existencias: ENTERO REQUERIDO;\n    categoria_id: ENTERO FK Categoria.id REQUERIDO;\n  }\n\n  ENTIDAD Categoria {\n    id: ENTERO PK AUTO;\n    nombre: TEXTO(80) REQUERIDO UNICO;\n  }\n\n  RELACION Categoria 1:N Producto POR categoria_id;\n}\n",
+  "origen": "ejemplos/entrada/inventario.mvcdsl",
+  "tokens": [
+    {
+      "tipo": "PROYECTO",
+      "lexema": "PROYECTO",
+      "span": {
+        "inicio": 0,
+        "fin": 8,
+        "linea": 1,
+        "columna": 1,
+        "linea_fin": 1,
+        "columna_fin": 9
+      },
+      "linea": 1,
+      "columna": 1
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "inventario",
+      "span": {
+        "inicio": 9,
+        "fin": 19,
+        "linea": 1,
+        "columna": 10,
+        "linea_fin": 1,
+        "columna_fin": 20
+      },
+      "linea": 1,
+      "columna": 10
+    },
+    {
+      "tipo": "{",
+      "lexema": "{",
+      "span": {
+        "inicio": 20,
+        "fin": 21,
+        "linea": 1,
+        "columna": 21,
+        "linea_fin": 1,
+        "columna_fin": 22
+      },
+      "linea": 1,
+      "columna": 21
+    },
+    {
+      "tipo": "ENTIDAD",
+      "lexema": "ENTIDAD",
+      "span": {
+        "inicio": 79,
+        "fin": 86,
+        "linea": 3,
+        "columna": 3,
+        "linea_fin": 3,
+        "columna_fin": 10
+      },
+      "linea": 3,
+      "columna": 3
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "Producto",
+      "span": {
+        "inicio": 87,
+        "fin": 95,
+        "linea": 3,
+        "columna": 11,
+        "linea_fin": 3,
+        "columna_fin": 19
+      },
+      "linea": 3,
+      "columna": 11
+    },
+    {
+      "tipo": "{",
+      "lexema": "{",
+      "span": {
+        "inicio": 96,
+        "fin": 97,
+        "linea": 3,
+        "columna": 20,
+        "linea_fin": 3,
+        "columna_fin": 21
+      },
+      "linea": 3,
+      "columna": 20
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "id",
+      "span": {
+        "inicio": 102,
+        "fin": 104,
+        "linea": 4,
+        "columna": 5,
+        "linea_fin": 4,
+        "columna_fin": 7
+      },
+      "linea": 4,
+      "columna": 5
+    },
+    {
+      "tipo": ":",
+      "lexema": ":",
+      "span": {
+        "inicio": 104,
+        "fin": 105,
+        "linea": 4,
+        "columna": 7,
+        "linea_fin": 4,
+        "columna_fin": 8
+      },
+      "linea": 4,
+      "columna": 7
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "ENTERO",
+      "span": {
+        "inicio": 106,
+        "fin": 112,
+        "linea": 4,
+        "columna": 9,
+        "linea_fin": 4,
+        "columna_fin": 15
+      },
+      "linea": 4,
+      "columna": 9
+    },
+    {
+      "tipo": "AUTO",
+      "lexema": "AUTO",
+      "span": {
+        "inicio": 113,
+        "fin": 117,
+        "linea": 4,
+        "columna": 16,
+        "linea_fin": 4,
+        "columna_fin": 20
+      },
+      "linea": 4,
+      "columna": 16
+    },
+    {
+      "tipo": "PK",
+      "lexema": "PK",
+      "span": {
+        "inicio": 118,
+        "fin": 120,
+        "linea": 4,
+        "columna": 21,
+        "linea_fin": 4,
+        "columna_fin": 23
+      },
+      "linea": 4,
+      "columna": 21
+    },
+    {
+      "tipo": ";",
+      "lexema": ";",
+      "span": {
+        "inicio": 120,
+        "fin": 121,
+        "linea": 4,
+        "columna": 23,
+        "linea_fin": 4,
+        "columna_fin": 24
+      },
+      "linea": 4,
+      "columna": 23
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "sku",
+      "span": {
+        "inicio": 126,
+        "fin": 129,
+        "linea": 5,
+        "columna": 5,
+        "linea_fin": 5,
+        "columna_fin": 8
+      },
+      "linea": 5,
+      "columna": 5
+    },
+    {
+      "tipo": ":",
+      "lexema": ":",
+      "span": {
+        "inicio": 129,
+        "fin": 130,
+        "linea": 5,
+        "columna": 8,
+        "linea_fin": 5,
+        "columna_fin": 9
+      },
+      "linea": 5,
+      "columna": 8
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "TEXTO",
+      "span": {
+        "inicio": 131,
+        "fin": 136,
+        "linea": 5,
+        "columna": 10,
+        "linea_fin": 5,
+        "columna_fin": 15
+      },
+      "linea": 5,
+      "columna": 10
+    },
+    {
+      "tipo": "(",
+      "lexema": "(",
+      "span": {
+        "inicio": 136,
+        "fin": 137,
+        "linea": 5,
+        "columna": 15,
+        "linea_fin": 5,
+        "columna_fin": 16
+      },
+      "linea": 5,
+      "columna": 15
+    },
+    {
+      "tipo": "INT",
+      "lexema": "32",
+      "span": {
+        "inicio": 137,
+        "fin": 139,
+        "linea": 5,
+        "columna": 16,
+        "linea_fin": 5,
+        "columna_fin": 18
+      },
+      "linea": 5,
+      "columna": 16
+    },
+    {
+      "tipo": ")",
+      "lexema": ")",
+      "span": {
+        "inicio": 139,
+        "fin": 140,
+        "linea": 5,
+        "columna": 18,
+        "linea_fin": 5,
+        "columna_fin": 19
+      },
+      "linea": 5,
+      "columna": 18
+    },
+    {
+      "tipo": "REQUERIDO",
+      "lexema": "REQUERIDO",
+      "span": {
+        "inicio": 141,
+        "fin": 150,
+        "linea": 5,
+        "columna": 20,
+        "linea_fin": 5,
+        "columna_fin": 29
+      },
+      "linea": 5,
+      "columna": 20
+    },
+    {
+      "tipo": "UNICO",
+      "lexema": "UNICO",
+      "span": {
+        "inicio": 151,
+        "fin": 156,
+        "linea": 5,
+        "columna": 30,
+        "linea_fin": 5,
+        "columna_fin": 35
+      },
+      "linea": 5,
+      "columna": 30
+    },
+    {
+      "tipo": ";",
+      "lexema": ";",
+      "span": {
+        "inicio": 156,
+        "fin": 157,
+        "linea": 5,
+        "columna": 35,
+        "linea_fin": 5,
+        "columna_fin": 36
+      },
+      "linea": 5,
+      "columna": 35
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "descripcion",
+      "span": {
+        "inicio": 162,
+        "fin": 173,
+        "linea": 6,
+        "columna": 5,
+        "linea_fin": 6,
+        "columna_fin": 16
+      },
+      "linea": 6,
+      "columna": 5
+    },
+    {
+      "tipo": ":",
+      "lexema": ":",
+      "span": {
+        "inicio": 173,
+        "fin": 174,
+        "linea": 6,
+        "columna": 16,
+        "linea_fin": 6,
+        "columna_fin": 17
+      },
+      "linea": 6,
+      "columna": 16
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "TEXTO",
+      "span": {
+        "inicio": 175,
+        "fin": 180,
+        "linea": 6,
+        "columna": 18,
+        "linea_fin": 6,
+        "columna_fin": 23
+      },
+      "linea": 6,
+      "columna": 18
+    },
+    {
+      "tipo": "(",
+      "lexema": "(",
+      "span": {
+        "inicio": 180,
+        "fin": 181,
+        "linea": 6,
+        "columna": 23,
+        "linea_fin": 6,
+        "columna_fin": 24
+      },
+      "linea": 6,
+      "columna": 23
+    },
+    {
+      "tipo": "INT",
+      "lexema": "200",
+      "span": {
+        "inicio": 181,
+        "fin": 184,
+        "linea": 6,
+        "columna": 24,
+        "linea_fin": 6,
+        "columna_fin": 27
+      },
+      "linea": 6,
+      "columna": 24
+    },
+    {
+      "tipo": ")",
+      "lexema": ")",
+      "span": {
+        "inicio": 184,
+        "fin": 185,
+        "linea": 6,
+        "columna": 27,
+        "linea_fin": 6,
+        "columna_fin": 28
+      },
+      "linea": 6,
+      "columna": 27
+    },
+    {
+      "tipo": ";",
+      "lexema": ";",
+      "span": {
+        "inicio": 185,
+        "fin": 186,
+        "linea": 6,
+        "columna": 28,
+        "linea_fin": 6,
+        "columna_fin": 29
+      },
+      "linea": 6,
+      "columna": 28
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "existencias",
+      "span": {
+        "inicio": 191,
+        "fin": 202,
+        "linea": 7,
+        "columna": 5,
+        "linea_fin": 7,
+        "columna_fin": 16
+      },
+      "linea": 7,
+      "columna": 5
+    },
+    {
+      "tipo": ":",
+      "lexema": ":",
+      "span": {
+        "inicio": 202,
+        "fin": 203,
+        "linea": 7,
+        "columna": 16,
+        "linea_fin": 7,
+        "columna_fin": 17
+      },
+      "linea": 7,
+      "columna": 16
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "ENTERO",
+      "span": {
+        "inicio": 204,
+        "fin": 210,
+        "linea": 7,
+        "columna": 18,
+        "linea_fin": 7,
+        "columna_fin": 24
+      },
+      "linea": 7,
+      "columna": 18
+    },
+    {
+      "tipo": "REQUERIDO",
+      "lexema": "REQUERIDO",
+      "span": {
+        "inicio": 211,
+        "fin": 220,
+        "linea": 7,
+        "columna": 25,
+        "linea_fin": 7,
+        "columna_fin": 34
+      },
+      "linea": 7,
+      "columna": 25
+    },
+    {
+      "tipo": ";",
+      "lexema": ";",
+      "span": {
+        "inicio": 220,
+        "fin": 221,
+        "linea": 7,
+        "columna": 34,
+        "linea_fin": 7,
+        "columna_fin": 35
+      },
+      "linea": 7,
+      "columna": 34
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "categoria_id",
+      "span": {
+        "inicio": 226,
+        "fin": 238,
+        "linea": 8,
+        "columna": 5,
+        "linea_fin": 8,
+        "columna_fin": 17
+      },
+      "linea": 8,
+      "columna": 5
+    },
+    {
+      "tipo": ":",
+      "lexema": ":",
+      "span": {
+        "inicio": 238,
+        "fin": 239,
+        "linea": 8,
+        "columna": 17,
+        "linea_fin": 8,
+        "columna_fin": 18
+      },
+      "linea": 8,
+      "columna": 17
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "ENTERO",
+      "span": {
+        "inicio": 240,
+        "fin": 246,
+        "linea": 8,
+        "columna": 19,
+        "linea_fin": 8,
+        "columna_fin": 25
+      },
+      "linea": 8,
+      "columna": 19
+    },
+    {
+      "tipo": "FK",
+      "lexema": "FK",
+      "span": {
+        "inicio": 247,
+        "fin": 249,
+        "linea": 8,
+        "columna": 26,
+        "linea_fin": 8,
+        "columna_fin": 28
+      },
+      "linea": 8,
+      "columna": 26
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "Categoria",
+      "span": {
+        "inicio": 250,
+        "fin": 259,
+        "linea": 8,
+        "columna": 29,
+        "linea_fin": 8,
+        "columna_fin": 38
+      },
+      "linea": 8,
+      "columna": 29
+    },
+    {
+      "tipo": ".",
+      "lexema": ".",
+      "span": {
+        "inicio": 259,
+        "fin": 260,
+        "linea": 8,
+        "columna": 38,
+        "linea_fin": 8,
+        "columna_fin": 39
+      },
+      "linea": 8,
+      "columna": 38
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "id",
+      "span": {
+        "inicio": 260,
+        "fin": 262,
+        "linea": 8,
+        "columna": 39,
+        "linea_fin": 8,
+        "columna_fin": 41
+      },
+      "linea": 8,
+      "columna": 39
+    },
+    {
+      "tipo": "REQUERIDO",
+      "lexema": "REQUERIDO",
+      "span": {
+        "inicio": 263,
+        "fin": 272,
+        "linea": 8,
+        "columna": 42,
+        "linea_fin": 8,
+        "columna_fin": 51
+      },
+      "linea": 8,
+      "columna": 42
+    },
+    {
+      "tipo": ";",
+      "lexema": ";",
+      "span": {
+        "inicio": 272,
+        "fin": 273,
+        "linea": 8,
+        "columna": 51,
+        "linea_fin": 8,
+        "columna_fin": 52
+      },
+      "linea": 8,
+      "columna": 51
+    },
+    {
+      "tipo": "}",
+      "lexema": "}",
+      "span": {
+        "inicio": 276,
+        "fin": 277,
+        "linea": 9,
+        "columna": 3,
+        "linea_fin": 9,
+        "columna_fin": 4
+      },
+      "linea": 9,
+      "columna": 3
+    },
+    {
+      "tipo": "ENTIDAD",
+      "lexema": "ENTIDAD",
+      "span": {
+        "inicio": 281,
+        "fin": 288,
+        "linea": 11,
+        "columna": 3,
+        "linea_fin": 11,
+        "columna_fin": 10
+      },
+      "linea": 11,
+      "columna": 3
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "Categoria",
+      "span": {
+        "inicio": 289,
+        "fin": 298,
+        "linea": 11,
+        "columna": 11,
+        "linea_fin": 11,
+        "columna_fin": 20
+      },
+      "linea": 11,
+      "columna": 11
+    },
+    {
+      "tipo": "{",
+      "lexema": "{",
+      "span": {
+        "inicio": 299,
+        "fin": 300,
+        "linea": 11,
+        "columna": 21,
+        "linea_fin": 11,
+        "columna_fin": 22
+      },
+      "linea": 11,
+      "columna": 21
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "id",
+      "span": {
+        "inicio": 305,
+        "fin": 307,
+        "linea": 12,
+        "columna": 5,
+        "linea_fin": 12,
+        "columna_fin": 7
+      },
+      "linea": 12,
+      "columna": 5
+    },
+    {
+      "tipo": ":",
+      "lexema": ":",
+      "span": {
+        "inicio": 307,
+        "fin": 308,
+        "linea": 12,
+        "columna": 7,
+        "linea_fin": 12,
+        "columna_fin": 8
+      },
+      "linea": 12,
+      "columna": 7
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "ENTERO",
+      "span": {
+        "inicio": 309,
+        "fin": 315,
+        "linea": 12,
+        "columna": 9,
+        "linea_fin": 12,
+        "columna_fin": 15
+      },
+      "linea": 12,
+      "columna": 9
+    },
+    {
+      "tipo": "PK",
+      "lexema": "PK",
+      "span": {
+        "inicio": 316,
+        "fin": 318,
+        "linea": 12,
+        "columna": 16,
+        "linea_fin": 12,
+        "columna_fin": 18
+      },
+      "linea": 12,
+      "columna": 16
+    },
+    {
+      "tipo": "AUTO",
+      "lexema": "AUTO",
+      "span": {
+        "inicio": 319,
+        "fin": 323,
+        "linea": 12,
+        "columna": 19,
+        "linea_fin": 12,
+        "columna_fin": 23
+      },
+      "linea": 12,
+      "columna": 19
+    },
+    {
+      "tipo": ";",
+      "lexema": ";",
+      "span": {
+        "inicio": 323,
+        "fin": 324,
+        "linea": 12,
+        "columna": 23,
+        "linea_fin": 12,
+        "columna_fin": 24
+      },
+      "linea": 12,
+      "columna": 23
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "nombre",
+      "span": {
+        "inicio": 329,
+        "fin": 335,
+        "linea": 13,
+        "columna": 5,
+        "linea_fin": 13,
+        "columna_fin": 11
+      },
+      "linea": 13,
+      "columna": 5
+    },
+    {
+      "tipo": ":",
+      "lexema": ":",
+      "span": {
+        "inicio": 335,
+        "fin": 336,
+        "linea": 13,
+        "columna": 11,
+        "linea_fin": 13,
+        "columna_fin": 12
+      },
+      "linea": 13,
+      "columna": 11
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "TEXTO",
+      "span": {
+        "inicio": 337,
+        "fin": 342,
+        "linea": 13,
+        "columna": 13,
+        "linea_fin": 13,
+        "columna_fin": 18
+      },
+      "linea": 13,
+      "columna": 13
+    },
+    {
+      "tipo": "(",
+      "lexema": "(",
+      "span": {
+        "inicio": 342,
+        "fin": 343,
+        "linea": 13,
+        "columna": 18,
+        "linea_fin": 13,
+        "columna_fin": 19
+      },
+      "linea": 13,
+      "columna": 18
+    },
+    {
+      "tipo": "INT",
+      "lexema": "80",
+      "span": {
+        "inicio": 343,
+        "fin": 345,
+        "linea": 13,
+        "columna": 19,
+        "linea_fin": 13,
+        "columna_fin": 21
+      },
+      "linea": 13,
+      "columna": 19
+    },
+    {
+      "tipo": ")",
+      "lexema": ")",
+      "span": {
+        "inicio": 345,
+        "fin": 346,
+        "linea": 13,
+        "columna": 21,
+        "linea_fin": 13,
+        "columna_fin": 22
+      },
+      "linea": 13,
+      "columna": 21
+    },
+    {
+      "tipo": "REQUERIDO",
+      "lexema": "REQUERIDO",
+      "span": {
+        "inicio": 347,
+        "fin": 356,
+        "linea": 13,
+        "columna": 23,
+        "linea_fin": 13,
+        "columna_fin": 32
+      },
+      "linea": 13,
+      "columna": 23
+    },
+    {
+      "tipo": "UNICO",
+      "lexema": "UNICO",
+      "span": {
+        "inicio": 357,
+        "fin": 362,
+        "linea": 13,
+        "columna": 33,
+        "linea_fin": 13,
+        "columna_fin": 38
+      },
+      "linea": 13,
+      "columna": 33
+    },
+    {
+      "tipo": ";",
+      "lexema": ";",
+      "span": {
+        "inicio": 362,
+        "fin": 363,
+        "linea": 13,
+        "columna": 38,
+        "linea_fin": 13,
+        "columna_fin": 39
+      },
+      "linea": 13,
+      "columna": 38
+    },
+    {
+      "tipo": "}",
+      "lexema": "}",
+      "span": {
+        "inicio": 366,
+        "fin": 367,
+        "linea": 14,
+        "columna": 3,
+        "linea_fin": 14,
+        "columna_fin": 4
+      },
+      "linea": 14,
+      "columna": 3
+    },
+    {
+      "tipo": "RELACION",
+      "lexema": "RELACION",
+      "span": {
+        "inicio": 371,
+        "fin": 379,
+        "linea": 16,
+        "columna": 3,
+        "linea_fin": 16,
+        "columna_fin": 11
+      },
+      "linea": 16,
+      "columna": 3
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "Categoria",
+      "span": {
+        "inicio": 380,
+        "fin": 389,
+        "linea": 16,
+        "columna": 12,
+        "linea_fin": 16,
+        "columna_fin": 21
+      },
+      "linea": 16,
+      "columna": 12
+    },
+    {
+      "tipo": "INT",
+      "lexema": "1",
+      "span": {
+        "inicio": 390,
+        "fin": 391,
+        "linea": 16,
+        "columna": 22,
+        "linea_fin": 16,
+        "columna_fin": 23
+      },
+      "linea": 16,
+      "columna": 22
+    },
+    {
+      "tipo": ":",
+      "lexema": ":",
+      "span": {
+        "inicio": 391,
+        "fin": 392,
+        "linea": 16,
+        "columna": 23,
+        "linea_fin": 16,
+        "columna_fin": 24
+      },
+      "linea": 16,
+      "columna": 23
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "N",
+      "span": {
+        "inicio": 392,
+        "fin": 393,
+        "linea": 16,
+        "columna": 24,
+        "linea_fin": 16,
+        "columna_fin": 25
+      },
+      "linea": 16,
+      "columna": 24
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "Producto",
+      "span": {
+        "inicio": 394,
+        "fin": 402,
+        "linea": 16,
+        "columna": 26,
+        "linea_fin": 16,
+        "columna_fin": 34
+      },
+      "linea": 16,
+      "columna": 26
+    },
+    {
+      "tipo": "POR",
+      "lexema": "POR",
+      "span": {
+        "inicio": 403,
+        "fin": 406,
+        "linea": 16,
+        "columna": 35,
+        "linea_fin": 16,
+        "columna_fin": 38
+      },
+      "linea": 16,
+      "columna": 35
+    },
+    {
+      "tipo": "IDENT",
+      "lexema": "categoria_id",
+      "span": {
+        "inicio": 407,
+        "fin": 419,
+        "linea": 16,
+        "columna": 39,
+        "linea_fin": 16,
+        "columna_fin": 51
+      },
+      "linea": 16,
+      "columna": 39
+    },
+    {
+      "tipo": ";",
+      "lexema": ";",
+      "span": {
+        "inicio": 419,
+        "fin": 420,
+        "linea": 16,
+        "columna": 51,
+        "linea_fin": 16,
+        "columna_fin": 52
+      },
+      "linea": 16,
+      "columna": 51
+    },
+    {
+      "tipo": "}",
+      "lexema": "}",
+      "span": {
+        "inicio": 421,
+        "fin": 422,
+        "linea": 17,
+        "columna": 1,
+        "linea_fin": 17,
+        "columna_fin": 2
+      },
+      "linea": 17,
+      "columna": 1
+    },
+    {
+      "tipo": "EOF",
+      "lexema": "",
+      "span": {
+        "inicio": 423,
+        "fin": 423,
+        "linea": 18,
+        "columna": 1,
+        "linea_fin": 18,
+        "columna_fin": 1
+      },
+      "linea": 18,
+      "columna": 1
+    }
+  ],
+  "ast": {
+    "nodo": "ProyectoDecl",
+    "nombre": "inventario",
+    "declaraciones": [
+      {
+        "nodo": "EntidadDecl",
+        "nombre": "Producto",
+        "campos": [
+          {
+            "nodo": "CampoDecl",
+            "nombre": "id",
+            "tipo": {
+              "nodo": "TipoDecl",
+              "nombre": "ENTERO",
+              "argumentos": [],
+              "span": {
+                "inicio": 106,
+                "fin": 112,
+                "linea": 4,
+                "columna": 9,
+                "linea_fin": 4,
+                "columna_fin": 15
+              }
+            },
+            "modificadores": [
+              {
+                "nodo": "ModificadorDecl",
+                "nombre": "AUTO",
+                "referencia": null,
+                "span": {
+                  "inicio": 113,
+                  "fin": 117,
+                  "linea": 4,
+                  "columna": 16,
+                  "linea_fin": 4,
+                  "columna_fin": 20
+                }
+              },
+              {
+                "nodo": "ModificadorDecl",
+                "nombre": "PK",
+                "referencia": null,
+                "span": {
+                  "inicio": 118,
+                  "fin": 120,
+                  "linea": 4,
+                  "columna": 21,
+                  "linea_fin": 4,
+                  "columna_fin": 23
+                }
+              }
+            ],
+            "span_nombre": {
+              "inicio": 102,
+              "fin": 104,
+              "linea": 4,
+              "columna": 5,
+              "linea_fin": 4,
+              "columna_fin": 7
+            },
+            "span": {
+              "inicio": 102,
+              "fin": 121,
+              "linea": 4,
+              "columna": 5,
+              "linea_fin": 4,
+              "columna_fin": 24
+            }
+          },
+          {
+            "nodo": "CampoDecl",
+            "nombre": "sku",
+            "tipo": {
+              "nodo": "TipoDecl",
+              "nombre": "TEXTO",
+              "argumentos": [
+                "32"
+              ],
+              "span": {
+                "inicio": 131,
+                "fin": 140,
+                "linea": 5,
+                "columna": 10,
+                "linea_fin": 5,
+                "columna_fin": 19
+              }
+            },
+            "modificadores": [
+              {
+                "nodo": "ModificadorDecl",
+                "nombre": "REQUERIDO",
+                "referencia": null,
+                "span": {
+                  "inicio": 141,
+                  "fin": 150,
+                  "linea": 5,
+                  "columna": 20,
+                  "linea_fin": 5,
+                  "columna_fin": 29
+                }
+              },
+              {
+                "nodo": "ModificadorDecl",
+                "nombre": "UNICO",
+                "referencia": null,
+                "span": {
+                  "inicio": 151,
+                  "fin": 156,
+                  "linea": 5,
+                  "columna": 30,
+                  "linea_fin": 5,
+                  "columna_fin": 35
+                }
+              }
+            ],
+            "span_nombre": {
+              "inicio": 126,
+              "fin": 129,
+              "linea": 5,
+              "columna": 5,
+              "linea_fin": 5,
+              "columna_fin": 8
+            },
+            "span": {
+              "inicio": 126,
+              "fin": 157,
+              "linea": 5,
+              "columna": 5,
+              "linea_fin": 5,
+              "columna_fin": 36
+            }
+          },
+          {
+            "nodo": "CampoDecl",
+            "nombre": "descripcion",
+            "tipo": {
+              "nodo": "TipoDecl",
+              "nombre": "TEXTO",
+              "argumentos": [
+                "200"
+              ],
+              "span": {
+                "inicio": 175,
+                "fin": 185,
+                "linea": 6,
+                "columna": 18,
+                "linea_fin": 6,
+                "columna_fin": 28
+              }
+            },
+            "modificadores": [],
+            "span_nombre": {
+              "inicio": 162,
+              "fin": 173,
+              "linea": 6,
+              "columna": 5,
+              "linea_fin": 6,
+              "columna_fin": 16
+            },
+            "span": {
+              "inicio": 162,
+              "fin": 186,
+              "linea": 6,
+              "columna": 5,
+              "linea_fin": 6,
+              "columna_fin": 29
+            }
+          },
+          {
+            "nodo": "CampoDecl",
+            "nombre": "existencias",
+            "tipo": {
+              "nodo": "TipoDecl",
+              "nombre": "ENTERO",
+              "argumentos": [],
+              "span": {
+                "inicio": 204,
+                "fin": 210,
+                "linea": 7,
+                "columna": 18,
+                "linea_fin": 7,
+                "columna_fin": 24
+              }
+            },
+            "modificadores": [
+              {
+                "nodo": "ModificadorDecl",
+                "nombre": "REQUERIDO",
+                "referencia": null,
+                "span": {
+                  "inicio": 211,
+                  "fin": 220,
+                  "linea": 7,
+                  "columna": 25,
+                  "linea_fin": 7,
+                  "columna_fin": 34
+                }
+              }
+            ],
+            "span_nombre": {
+              "inicio": 191,
+              "fin": 202,
+              "linea": 7,
+              "columna": 5,
+              "linea_fin": 7,
+              "columna_fin": 16
+            },
+            "span": {
+              "inicio": 191,
+              "fin": 221,
+              "linea": 7,
+              "columna": 5,
+              "linea_fin": 7,
+              "columna_fin": 35
+            }
+          },
+          {
+            "nodo": "CampoDecl",
+            "nombre": "categoria_id",
+            "tipo": {
+              "nodo": "TipoDecl",
+              "nombre": "ENTERO",
+              "argumentos": [],
+              "span": {
+                "inicio": 240,
+                "fin": 246,
+                "linea": 8,
+                "columna": 19,
+                "linea_fin": 8,
+                "columna_fin": 25
+              }
+            },
+            "modificadores": [
+              {
+                "nodo": "ModificadorDecl",
+                "nombre": "FK",
+                "referencia": {
+                  "nodo": "ReferenciaDecl",
+                  "entidad": "Categoria",
+                  "campo": "id",
+                  "span": {
+                    "inicio": 250,
+                    "fin": 262,
+                    "linea": 8,
+                    "columna": 29,
+                    "linea_fin": 8,
+                    "columna_fin": 41
+                  }
+                },
+                "span": {
+                  "inicio": 247,
+                  "fin": 262,
+                  "linea": 8,
+                  "columna": 26,
+                  "linea_fin": 8,
+                  "columna_fin": 41
+                }
+              },
+              {
+                "nodo": "ModificadorDecl",
+                "nombre": "REQUERIDO",
+                "referencia": null,
+                "span": {
+                  "inicio": 263,
+                  "fin": 272,
+                  "linea": 8,
+                  "columna": 42,
+                  "linea_fin": 8,
+                  "columna_fin": 51
+                }
+              }
+            ],
+            "span_nombre": {
+              "inicio": 226,
+              "fin": 238,
+              "linea": 8,
+              "columna": 5,
+              "linea_fin": 8,
+              "columna_fin": 17
+            },
+            "span": {
+              "inicio": 226,
+              "fin": 273,
+              "linea": 8,
+              "columna": 5,
+              "linea_fin": 8,
+              "columna_fin": 52
+            }
+          }
+        ],
+        "span_nombre": {
+          "inicio": 87,
+          "fin": 95,
+          "linea": 3,
+          "columna": 11,
+          "linea_fin": 3,
+          "columna_fin": 19
+        },
+        "span": {
+          "inicio": 79,
+          "fin": 277,
+          "linea": 3,
+          "columna": 3,
+          "linea_fin": 9,
+          "columna_fin": 4
+        }
+      },
+      {
+        "nodo": "EntidadDecl",
+        "nombre": "Categoria",
+        "campos": [
+          {
+            "nodo": "CampoDecl",
+            "nombre": "id",
+            "tipo": {
+              "nodo": "TipoDecl",
+              "nombre": "ENTERO",
+              "argumentos": [],
+              "span": {
+                "inicio": 309,
+                "fin": 315,
+                "linea": 12,
+                "columna": 9,
+                "linea_fin": 12,
+                "columna_fin": 15
+              }
+            },
+            "modificadores": [
+              {
+                "nodo": "ModificadorDecl",
+                "nombre": "PK",
+                "referencia": null,
+                "span": {
+                  "inicio": 316,
+                  "fin": 318,
+                  "linea": 12,
+                  "columna": 16,
+                  "linea_fin": 12,
+                  "columna_fin": 18
+                }
+              },
+              {
+                "nodo": "ModificadorDecl",
+                "nombre": "AUTO",
+                "referencia": null,
+                "span": {
+                  "inicio": 319,
+                  "fin": 323,
+                  "linea": 12,
+                  "columna": 19,
+                  "linea_fin": 12,
+                  "columna_fin": 23
+                }
+              }
+            ],
+            "span_nombre": {
+              "inicio": 305,
+              "fin": 307,
+              "linea": 12,
+              "columna": 5,
+              "linea_fin": 12,
+              "columna_fin": 7
+            },
+            "span": {
+              "inicio": 305,
+              "fin": 324,
+              "linea": 12,
+              "columna": 5,
+              "linea_fin": 12,
+              "columna_fin": 24
+            }
+          },
+          {
+            "nodo": "CampoDecl",
+            "nombre": "nombre",
+            "tipo": {
+              "nodo": "TipoDecl",
+              "nombre": "TEXTO",
+              "argumentos": [
+                "80"
+              ],
+              "span": {
+                "inicio": 337,
+                "fin": 346,
+                "linea": 13,
+                "columna": 13,
+                "linea_fin": 13,
+                "columna_fin": 22
+              }
+            },
+            "modificadores": [
+              {
+                "nodo": "ModificadorDecl",
+                "nombre": "REQUERIDO",
+                "referencia": null,
+                "span": {
+                  "inicio": 347,
+                  "fin": 356,
+                  "linea": 13,
+                  "columna": 23,
+                  "linea_fin": 13,
+                  "columna_fin": 32
+                }
+              },
+              {
+                "nodo": "ModificadorDecl",
+                "nombre": "UNICO",
+                "referencia": null,
+                "span": {
+                  "inicio": 357,
+                  "fin": 362,
+                  "linea": 13,
+                  "columna": 33,
+                  "linea_fin": 13,
+                  "columna_fin": 38
+                }
+              }
+            ],
+            "span_nombre": {
+              "inicio": 329,
+              "fin": 335,
+              "linea": 13,
+              "columna": 5,
+              "linea_fin": 13,
+              "columna_fin": 11
+            },
+            "span": {
+              "inicio": 329,
+              "fin": 363,
+              "linea": 13,
+              "columna": 5,
+              "linea_fin": 13,
+              "columna_fin": 39
+            }
+          }
+        ],
+        "span_nombre": {
+          "inicio": 289,
+          "fin": 298,
+          "linea": 11,
+          "columna": 11,
+          "linea_fin": 11,
+          "columna_fin": 20
+        },
+        "span": {
+          "inicio": 281,
+          "fin": 367,
+          "linea": 11,
+          "columna": 3,
+          "linea_fin": 14,
+          "columna_fin": 4
+        }
+      },
+      {
+        "nodo": "RelacionDecl",
+        "padre": "Categoria",
+        "hija": "Producto",
+        "campo": "categoria_id",
+        "cardinalidad": [
+          "1",
+          "N"
+        ],
+        "span_padre": {
+          "inicio": 380,
+          "fin": 389,
+          "linea": 16,
+          "columna": 12,
+          "linea_fin": 16,
+          "columna_fin": 21
+        },
+        "span_hija": {
+          "inicio": 394,
+          "fin": 402,
+          "linea": 16,
+          "columna": 26,
+          "linea_fin": 16,
+          "columna_fin": 34
+        },
+        "span_campo": {
+          "inicio": 407,
+          "fin": 419,
+          "linea": 16,
+          "columna": 39,
+          "linea_fin": 16,
+          "columna_fin": 51
+        },
+        "span_cardinalidad": {
+          "inicio": 390,
+          "fin": 393,
+          "linea": 16,
+          "columna": 22,
+          "linea_fin": 16,
+          "columna_fin": 25
+        },
+        "span": {
+          "inicio": 371,
+          "fin": 420,
+          "linea": 16,
+          "columna": 3,
+          "linea_fin": 16,
+          "columna_fin": 52
+        }
+      }
+    ],
+    "span_nombre": {
+      "inicio": 9,
+      "fin": 19,
+      "linea": 1,
+      "columna": 10,
+      "linea_fin": 1,
+      "columna_fin": 20
+    },
+    "span": {
+      "inicio": 0,
+      "fin": 422,
+      "linea": 1,
+      "columna": 1,
+      "linea_fin": 17,
+      "columna_fin": 2
+    }
+  },
+  "simbolos": {
+    "entidades": [
+      {
+        "nombre": "Producto",
+        "slug": "producto",
+        "span": {
+          "inicio": 87,
+          "fin": 95,
+          "linea": 3,
+          "columna": 11,
+          "linea_fin": 3,
+          "columna_fin": 19
+        },
+        "campos": [
+          {
+            "nombre": "id",
+            "tipo": "ENTERO",
+            "span": {
+              "inicio": 102,
+              "fin": 104,
+              "linea": 4,
+              "columna": 5,
+              "linea_fin": 4,
+              "columna_fin": 7
+            }
+          },
+          {
+            "nombre": "sku",
+            "tipo": "TEXTO",
+            "span": {
+              "inicio": 126,
+              "fin": 129,
+              "linea": 5,
+              "columna": 5,
+              "linea_fin": 5,
+              "columna_fin": 8
+            }
+          },
+          {
+            "nombre": "descripcion",
+            "tipo": "TEXTO",
+            "span": {
+              "inicio": 162,
+              "fin": 173,
+              "linea": 6,
+              "columna": 5,
+              "linea_fin": 6,
+              "columna_fin": 16
+            }
+          },
+          {
+            "nombre": "existencias",
+            "tipo": "ENTERO",
+            "span": {
+              "inicio": 191,
+              "fin": 202,
+              "linea": 7,
+              "columna": 5,
+              "linea_fin": 7,
+              "columna_fin": 16
+            }
+          },
+          {
+            "nombre": "categoria_id",
+            "tipo": "ENTERO",
+            "span": {
+              "inicio": 226,
+              "fin": 238,
+              "linea": 8,
+              "columna": 5,
+              "linea_fin": 8,
+              "columna_fin": 17
+            }
+          }
+        ]
+      },
+      {
+        "nombre": "Categoria",
+        "slug": "categoria",
+        "span": {
+          "inicio": 289,
+          "fin": 298,
+          "linea": 11,
+          "columna": 11,
+          "linea_fin": 11,
+          "columna_fin": 20
+        },
+        "campos": [
+          {
+            "nombre": "id",
+            "tipo": "ENTERO",
+            "span": {
+              "inicio": 305,
+              "fin": 307,
+              "linea": 12,
+              "columna": 5,
+              "linea_fin": 12,
+              "columna_fin": 7
+            }
+          },
+          {
+            "nombre": "nombre",
+            "tipo": "TEXTO",
+            "span": {
+              "inicio": 329,
+              "fin": 335,
+              "linea": 13,
+              "columna": 5,
+              "linea_fin": 13,
+              "columna_fin": 11
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "ir": {
+    "nombre": "inventario",
+    "entidades": [
+      {
+        "nombre": "Producto",
+        "slug": "producto",
+        "tabla": "producto",
+        "ruta": "/producto",
+        "campos": [
+          {
+            "nombre": "id",
+            "tipo": {
+              "nombre": "ENTERO",
+              "argumentos": [],
+              "sql": "INT"
+            },
+            "pk": true,
+            "auto": true,
+            "requerido": true,
+            "unico": true,
+            "fk": null
+          },
+          {
+            "nombre": "sku",
+            "tipo": {
+              "nombre": "TEXTO",
+              "argumentos": [
+                32
+              ],
+              "sql": "NVARCHAR(32)"
+            },
+            "pk": false,
+            "auto": false,
+            "requerido": true,
+            "unico": true,
+            "fk": null
+          },
+          {
+            "nombre": "descripcion",
+            "tipo": {
+              "nombre": "TEXTO",
+              "argumentos": [
+                200
+              ],
+              "sql": "NVARCHAR(200)"
+            },
+            "pk": false,
+            "auto": false,
+            "requerido": false,
+            "unico": false,
+            "fk": null
+          },
+          {
+            "nombre": "existencias",
+            "tipo": {
+              "nombre": "ENTERO",
+              "argumentos": [],
+              "sql": "INT"
+            },
+            "pk": false,
+            "auto": false,
+            "requerido": true,
+            "unico": false,
+            "fk": null
+          },
+          {
+            "nombre": "categoria_id",
+            "tipo": {
+              "nombre": "ENTERO",
+              "argumentos": [],
+              "sql": "INT"
+            },
+            "pk": false,
+            "auto": false,
+            "requerido": true,
+            "unico": false,
+            "fk": {
+              "entidad": "Categoria",
+              "tabla": "categoria",
+              "campo": "id"
+            }
+          }
+        ]
+      },
+      {
+        "nombre": "Categoria",
+        "slug": "categoria",
+        "tabla": "categoria",
+        "ruta": "/categoria",
+        "campos": [
+          {
+            "nombre": "id",
+            "tipo": {
+              "nombre": "ENTERO",
+              "argumentos": [],
+              "sql": "INT"
+            },
+            "pk": true,
+            "auto": true,
+            "requerido": true,
+            "unico": true,
+            "fk": null
+          },
+          {
+            "nombre": "nombre",
+            "tipo": {
+              "nombre": "TEXTO",
+              "argumentos": [
+                80
+              ],
+              "sql": "NVARCHAR(80)"
+            },
+            "pk": false,
+            "auto": false,
+            "requerido": true,
+            "unico": true,
+            "fk": null
+          }
+        ]
+      }
+    ],
+    "relaciones": [
+      {
+        "padre": "Categoria",
+        "hija": "Producto",
+        "campo": "categoria_id",
+        "cardinalidad": "1:N"
+      }
+    ],
+    "orden_creacion": [
+      "Categoria",
+      "Producto"
+    ]
+  },
+  "diagnosticos": []
+}

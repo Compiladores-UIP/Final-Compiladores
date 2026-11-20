@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Fuente {{ version.numero }}{% endblock %}
+{% block contenido %}
+<p><a href="{{ url_for('web.proyecto', id=proyecto.id) }}">{{ proyecto.nombre }}</a></p>
+<h1>Fuente versión {{ version.numero }}</h1>
+<p>SHA-256 <code>{{ version.sha256 }}</code></p>
+<pre>{{ version.texto }}</pre>
+<form method="post" action="{{ url_for('web.compilar', id=version.id) }}">
+  {{ accion.hidden_tag() }}
+  <button type="submit">Compilar esta versión</button>
+</form>
+{% endblock %}

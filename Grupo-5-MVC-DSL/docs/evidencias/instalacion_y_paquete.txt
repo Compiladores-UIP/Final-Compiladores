@@ -1,0 +1,46 @@
+Verificaciones de instalación y empaque
+9 de noviembre de 2026
+
+Windows x64, Python 3.12.14, SQLite 3.53.1.
+ODBC Driver 17 for SQL Server detectado con pyodbc.drivers().
+Docker Desktop Linux Engine no disponible. No se detectó una instancia SQL Server local.
+
+Instalación del proyecto
+  python -m pip install --no-build-isolation --no-deps -e .
+  python -m pip check
+  Resultado: instalación editable correcta y "No broken requirements found".
+  Se usó build/temporales para TEMP y TMP al construir el editable en la terminal administrada.
+
+Aplicación generada desde cero
+  python -m mvc_dsl compilar ejemplos/entrada/biblioteca.mvcdsl --output build/limpia/final
+  Entorno limpio separado, Python 3.12, pip install -r requirements.txt y pip check.
+  Resultado: 38 archivos de aplicación más manifiesto. El manifiesto coincide con
+  ejemplos/salida/biblioteca (SHA-256 804BD7A3BAA791D78948F397D2D38F46E5D6A9B9ABE51A154F1340DF3AF5892C).
+  La importación de mvc_dsl se comprobó ausente en el entorno limpio.
+  Revisión Alembic 0001 (head) en SQLite. Recorrido HTTP en E06_recorrido_sqlite.txt.
+
+Distribución del compilador
+  python -m pip wheel --no-build-isolation --no-deps --wheel-dir build/distribucion2 .
+  Se instaló el wheel en un destino separado y se verificaron las importaciones desde ese destino.
+  python -m mvc_dsl compilar ejemplos/entrada/inventario.mvcdsl --output build/wheel_inv
+  Resultado: compilación exitosa desde el wheel con sus recursos de plantilla.
+  Su manifiesto coincide con ejemplos/salida/inventario
+  (SHA-256 15C00E2B9FBC885F94B1BA2ABEE0ACE739B92C00364CBA957C42E364E6FF69D5).
+
+Punto de inicio y formato de solución
+  MSBuild.exe Grupo5_MvcDsl.sln /t:ValidateSolutionConfiguration "/p:Configuration=Debug;Platform=Any CPU" /v:minimal /nologo
+  Resultado: código 0. Validación de configuración de la solución desde Build Tools 2022.
+  python -m alembic -c alembic_catalogo.ini upgrade head
+  python -m alembic -c alembic_catalogo.ini current
+  python iniciar_catalogo.py
+  Resultado: catalogo_0001 (head), GET /login HTTP 200 con SQLite.
+  Pendiente abrir el proyecto Python y ejecutar desde Visual Studio con su carga de trabajo.
+
+Migraciones SQL Server
+  CATALOGO_MIGRATION_DATABASE_URL=mssql+pyodbc://
+  python -m alembic -c alembic_catalogo.ini upgrade head --sql
+  MVC_MIGRATION_DATABASE_URL=mssql+pyodbc://
+  python -m alembic upgrade head --sql  (en cada salida generada)
+  Resultado: DDL emitido por el dialecto y conservado en db/ para los tres esquemas.
+  Perfil con instancia real pendiente. Ver E10_sqlserver.txt.
+
