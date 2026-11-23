@@ -1,0 +1,13 @@
+@model RegisterViewModel
+@{ ViewData["Title"] = "Registrarse"; }
+<div class="row justify-content-center"><div class="col-md-5">
+<h2>Crear cuenta</h2>
+<p class="text-muted">Las cuentas nuevas tienen el rol Operador. Solo un Administrador puede eliminar registros.</p>
+<form asp-action="Register" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" autocomplete="username" /></div>
+    <div class="mb-3"><label asp-for="Password" class="form-label"></label><input asp-for="Password" class="form-control" autocomplete="new-password" /><div class="form-text">Mínimo 8 caracteres, con mayúscula, minúscula y número.</div></div>
+    <div class="mb-3"><label asp-for="ConfirmPassword" class="form-label"></label><input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" /></div>
+    <button class="btn btn-primary">Registrarse</button>
+</form>
+</div></div>

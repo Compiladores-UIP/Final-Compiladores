@@ -1,0 +1,64 @@
+@model Device
+@{ ViewData["Title"] = Model.Name; }
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <div><h2 class="mb-0">@Model.Name</h2><span class="text-muted">Perfil: @Model.NetworkProfile?.Name</span></div>
+    <div class="d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Editar</a>
+        <form asp-action="Generate" asp-route-id="@Model.Id" method="post"><button class="btn btn-success">Generar configuración</button></form>
+        <a asp-action="Index" class="btn btn-link">Volver</a>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center"><h4>Interfaces</h4>
+    <a asp-controller="Interfaces" asp-action="Create" asp-route-deviceId="@Model.Id" class="btn btn-sm btn-primary">Agregar interfaz</a></div>
+@if (Model.Interfaces.Count == 0) { <p class="text-muted">Sin interfaces.</p> }
+else
+{
+<table class="table table-sm table-striped align-middle">
+    <thead><tr><th>Interfaz</th><th>IP / prefijo</th><th>Descripción</th><th>Estado</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var i in Model.Interfaces.OrderBy(x => x.Name))
+    {
+        <tr>
+            <td>@i.Name</td><td>@i.IpAddress/@i.PrefixLength</td><td>@i.Description</td><td>@(i.IsShutdown ? "Apagada" : "Activa")</td>
+            <td class="text-end">
+                <a asp-controller="Interfaces" asp-action="Edit" asp-route-id="@i.Id" class="btn btn-sm btn-outline-secondary">Editar</a>
+                @if (User.IsInRole("Administrador"))
+                {
+                    <form asp-controller="Interfaces" asp-action="Delete" asp-route-id="@i.Id" method="post" class="d-inline" onsubmit="return confirm('¿Seguro que deseas eliminar este registro? Esta acción queda en la auditoría.');">
+                        <button class="btn btn-sm btn-outline-danger">Eliminar</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+}
+
+<div class="d-flex justify-content-between align-items-center mt-4"><h4>Rutas estáticas</h4>
+    <a asp-controller="Routes" asp-action="Create" asp-route-deviceId="@Model.Id" class="btn btn-sm btn-primary">Agregar ruta</a></div>
+@if (Model.Routes.Count == 0) { <p class="text-muted">Sin rutas.</p> }
+else
+{
+<table class="table table-sm table-striped align-middle">
+    <thead><tr><th>Red destino</th><th>Gateway</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var r in Model.Routes.OrderBy(x => x.Network))
+    {
+        <tr>
+            <td>@r.Network/@r.PrefixLength</td><td>@r.NextHop</td>
+            <td class="text-end">
+                <a asp-controller="Routes" asp-action="Edit" asp-route-id="@r.Id" class="btn btn-sm btn-outline-secondary">Editar</a>
+                @if (User.IsInRole("Administrador"))
+                {
+                    <form asp-controller="Routes" asp-action="Delete" asp-route-id="@r.Id" method="post" class="d-inline" onsubmit="return confirm('¿Seguro que deseas eliminar este registro? Esta acción queda en la auditoría.');">
+                        <button class="btn btn-sm btn-outline-danger">Eliminar</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+}

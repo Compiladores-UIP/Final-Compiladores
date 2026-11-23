@@ -1,0 +1,18 @@
+@{ ViewData["Title"] = "Inicio"; }
+<h1>Compilador para configuración de redes</h1>
+<p class="lead">Describe una red con un lenguaje propio (DSL) y obtén la configuración Cisco IOS, validada y registrada en SQL Server.</p>
+
+<pre class="code">EQUIPO R1 {
+  PUERTO G0/0 IP 192.168.10.1/24
+  CAMINO 0.0.0.0/0 VIA 192.168.10.254
+}</pre>
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <a class="btn btn-primary" asp-controller="Compiler" asp-action="Index">Ir al compilador</a>
+}
+else
+{
+    <a class="btn btn-primary" asp-controller="Account" asp-action="Login">Ingresar</a>
+    <a class="btn btn-outline-secondary" asp-controller="Account" asp-action="Register">Crear cuenta</a>
+}
