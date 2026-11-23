@@ -1,0 +1,13 @@
+@model List<AuditLog>
+@{ ViewData["Title"] = "Auditoría"; }
+<h2>Auditoría</h2>
+<p class="text-muted">Últimas 200 operaciones de escritura (crear, editar, eliminar, importar, generar).</p>
+<table class="table table-sm table-striped">
+    <thead><tr><th>Fecha (UTC)</th><th>Usuario</th><th>Acción</th><th>Entidad</th><th>Id</th><th>Detalle</th></tr></thead>
+    <tbody>
+    @foreach (var a in Model)
+    {
+        <tr><td>@a.Timestamp.ToString("yyyy-MM-dd HH:mm:ss")</td><td>@a.UserName</td><td>@a.Action</td><td>@a.Entity</td><td>@a.EntityId</td><td>@a.Detail</td></tr>
+    }
+    </tbody>
+</table>

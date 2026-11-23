@@ -1,0 +1,9 @@
+@model InterfaceDefinition
+@{ ViewData["Title"] = "Nueva interfaz"; }
+<h2>Nueva interfaz en @ViewBag.DeviceName</h2>
+<form asp-action="Create" method="post" style="max-width:600px">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <partial name="_Form" model="Model" />
+    <button class="btn btn-primary">Guardar</button>
+    <a asp-controller="Devices" asp-action="Details" asp-route-id="@Model.DeviceId" class="btn btn-link">Cancelar</a>
+</form>

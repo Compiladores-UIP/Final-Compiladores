@@ -1,0 +1,74 @@
+@model CompilerViewModel
+@{ ViewData["Title"] = "Compilador"; var result = Model.Result; }
+<h2>Compilador de configuración de redes</h2>
+
+<form method="post" asp-action="Compile">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <label asp-for="Source" class="form-label"></label>
+    <textarea asp-for="Source" class="form-control font-monospace" rows="14" spellcheck="false"></textarea>
+    <span asp-validation-for="Source" class="text-danger"></span>
+
+    <div class="d-flex flex-wrap gap-2 align-items-center mt-2">
+        <button type="submit" class="btn btn-primary">Compilar</button>
+        <select asp-for="ProfileId" asp-items="Model.Profiles" class="form-select w-auto">
+            <option value="">Perfil para importar…</option>
+        </select>
+        <button type="submit" asp-action="Import" class="btn btn-outline-success">Importar al inventario</button>
+    </div>
+    <span asp-validation-for="ProfileId" class="text-danger"></span>
+</form>
+
+@if (result is not null)
+{
+    <hr />
+    @if (!result.Success)
+    {
+        <h4>@result.Errors.Count error(es)</h4>
+        <ul class="list-group mb-3">
+            @foreach (var e in result.Errors)
+            {
+                <li class="list-group-item list-group-item-danger">
+                    <strong>[@(e.Phase)]</strong> Línea @e.Line: @e.Message
+                </li>
+            }
+        </ul>
+        <p class="text-muted">No se generó configuración. Corrige los errores y vuelve a compilar.</p>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-lg-6">
+                <h4>Configuración Cisco</h4>
+                <pre class="code">@result.CiscoConfig</pre>
+            </div>
+            <div class="col-lg-6">
+                <h4>Salida JSON</h4>
+                <pre class="code">@result.JsonConfig</pre>
+            </div>
+        </div>
+    }
+
+    @if (Model.ConfigurationId is int cid)
+    {
+        <p><a asp-controller="Configurations" asp-action="Details" asp-route-id="@cid">Ver este registro en el historial</a></p>
+    }
+
+    <h4 class="mt-4">Etapa 1 · Tokens</h4>
+    <div class="table-responsive" style="max-height:320px;overflow:auto">
+        <table class="table table-sm table-striped">
+            <thead><tr><th>Tipo</th><th>Lexema</th><th>Línea</th><th>Columna</th></tr></thead>
+            <tbody>
+            @foreach (var t in result.Tokens)
+            {
+                <tr><td>@t.Type</td><td><code>@t.Lexeme</code></td><td>@t.Line</td><td>@t.Column</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+
+    @if (!string.IsNullOrEmpty(result.AstJson))
+    {
+        <h4 class="mt-4">Etapa 2 · Árbol sintáctico (AST)</h4>
+        <pre class="code">@result.AstJson</pre>
+    }
+}

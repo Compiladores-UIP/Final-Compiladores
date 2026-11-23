@@ -1,0 +1,3 @@
+@model Device
+<div class="mb-3"><label asp-for="NetworkProfileId" class="form-label"></label><select asp-for="NetworkProfileId" asp-items="ViewBag.Profiles" class="form-select"></select><span asp-validation-for="NetworkProfileId" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div>

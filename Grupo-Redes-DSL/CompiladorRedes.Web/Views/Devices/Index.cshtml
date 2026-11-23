@@ -1,0 +1,31 @@
+@model List<Device>
+@{ ViewData["Title"] = "Dispositivos"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Inventario de dispositivos</h2>
+    <a asp-action="Create" class="btn btn-primary">Nuevo dispositivo</a>
+</div>
+@if (Model.Count == 0) { <p class="text-muted">Sin dispositivos todavía. Créalos aquí o impórtalos desde el compilador.</p> }
+else
+{
+<table class="table table-sm table-striped align-middle">
+    <thead><tr><th>Perfil</th><th>Dispositivo</th><th>Interfaces</th><th>Rutas</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var d in Model)
+    {
+        <tr>
+            <td>@d.NetworkProfile?.Name</td><td>@d.Name</td><td>@d.Interfaces.Count</td><td>@d.Routes.Count</td>
+            <td class="text-end">
+                <a asp-action="Details" asp-route-id="@d.Id" class="btn btn-sm btn-outline-primary">Ver</a>
+                <a asp-action="Edit" asp-route-id="@d.Id" class="btn btn-sm btn-outline-secondary">Editar</a>
+                @if (User.IsInRole("Administrador"))
+                {
+                    <form asp-action="Delete" asp-route-id="@d.Id" method="post" class="d-inline" onsubmit="return confirm('¿Seguro que deseas eliminar este registro? Esta acción queda en la auditoría.');">
+                        <button class="btn btn-sm btn-outline-danger">Eliminar</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+}

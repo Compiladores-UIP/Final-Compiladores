@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="CompiladorRedes.Core/CompiladorRedes.Core.csproj" />
+  <Project Path="CompiladorRedes.Tests/CompiladorRedes.Tests.csproj" />
+  <Project Path="CompiladorRedes.Web/CompiladorRedes.Web.csproj" />
+</Solution>

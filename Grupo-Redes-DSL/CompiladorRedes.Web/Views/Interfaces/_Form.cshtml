@@ -1,0 +1,9 @@
+@model InterfaceDefinition
+<input type="hidden" asp-for="DeviceId" />
+<div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" placeholder="G0/0" /><span asp-validation-for="Name" class="text-danger"></span></div>
+<div class="row">
+    <div class="col-8 mb-3"><label asp-for="IpAddress" class="form-label"></label><input asp-for="IpAddress" class="form-control" placeholder="192.168.10.1" /><span asp-validation-for="IpAddress" class="text-danger"></span></div>
+    <div class="col-4 mb-3"><label asp-for="PrefixLength" class="form-label"></label><input asp-for="PrefixLength" class="form-control" /><span asp-validation-for="PrefixLength" class="text-danger"></span></div>
+</div>
+<div class="mb-3"><label asp-for="Description" class="form-label"></label><input asp-for="Description" class="form-control" /><span asp-validation-for="Description" class="text-danger"></span></div>
+<div class="form-check mb-3"><input asp-for="IsShutdown" class="form-check-input" /><label asp-for="IsShutdown" class="form-check-label"></label></div>
