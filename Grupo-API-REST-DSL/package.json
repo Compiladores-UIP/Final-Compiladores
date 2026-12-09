@@ -1,0 +1,30 @@
+{
+  "name": "forja-rest",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "next build",
+    "build:mail": "esbuild backend/edge/mail-smtp.mjs --bundle --format=esm --external:cloudflare:sockets --legal-comments=inline --outfile=backend/edge/.local/mail-smtp.mjs",
+    "start": "next start --hostname 0.0.0.0",
+    "test": "dotnet test backend/Forja.Tests --nologo",
+    "dev:web": "next dev --hostname 0.0.0.0",
+    "dev:all": "node scripts/dev.mjs",
+    "backend": "dotnet run --project backend/Forja.Api --no-launch-profile --urls http://127.0.0.1:5090",
+    "test:integration": "node scripts/integration.mjs"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "@workermailer/smtp": "0.2.1",
+    "next": "^16.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "esbuild": "0.28.2",
+    "typescript": "^5.7.0"
+  }
+}
