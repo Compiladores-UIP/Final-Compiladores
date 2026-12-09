@@ -1,0 +1,17 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Design;
+using Generated.Models;
+
+namespace Generated;
+public class AppDbContext(DbContextOptions<AppDbContext> options):DbContext(options)
+{
+    public DbSet<__RESOURCE__> Items => Set<__RESOURCE__>();
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<__RESOURCE__>().ToTable("__TABLE__");
+    }
+}
+public class ContextFactory:IDesignTimeDbContextFactory<AppDbContext>
+{
+    public AppDbContext CreateDbContext(string[] args)=>new(new DbContextOptionsBuilder<AppDbContext>().UseSqlServer(Environment.GetEnvironmentVariable("ConnectionStrings__Sql") ?? "Server=.\\SQLEXPRESS;Database=ForjaGenerated;Integrated Security=true;TrustServerCertificate=true").Options);
+}

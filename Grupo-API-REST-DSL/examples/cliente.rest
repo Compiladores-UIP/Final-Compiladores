@@ -1,0 +1,7 @@
+RECURSO Cliente {
+  id: entero
+  nombre: texto
+  email: texto
+  creado: fecha
+}
+OPERACIONES { GET POST PUT DELETE }

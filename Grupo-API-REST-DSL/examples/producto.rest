@@ -1,0 +1,8 @@
+RECURSO Producto {
+  id: entero
+  nombre: texto
+  precio: decimal
+  stock: entero
+  activo: booleano
+}
+OPERACIONES { GET POST PUT DELETE }

@@ -1,0 +1,5 @@
+RECURSO Producto {
+  id: entero
+  precio: moneda
+}
+OPERACIONES { GET POST }

@@ -1,0 +1,31 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi.Models;
+using Forja.Api.Infrastructure;
+using Generated;
+
+var builder=WebApplication.CreateBuilder(args);
+builder.WebHost.ConfigureKestrel(o=>o.Limits.MaxRequestBodySize=65536);
+if(string.IsNullOrWhiteSpace(builder.Configuration["WriteKey"]) || builder.Configuration["WriteKey"]!.Length<32)throw new InvalidOperationException("Configura WriteKey con al menos 32 caracteres antes de ejecutar la API.");
+builder.Services.AddDbContext<AppDbContext>(o=>o.UseSqlServer(builder.Configuration.GetConnectionString("Sql") ?? throw new InvalidOperationException("Configura ConnectionStrings__Sql.")));
+builder.Services.AddControllers().AddJsonOptions(o=>o.JsonSerializerOptions.UnmappedMemberHandling=System.Text.Json.Serialization.JsonUnmappedMemberHandling.Disallow);
+builder.Services.AddProblemDetails();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(o=>{
+    o.SwaggerDoc("v1",new OpenApiInfo{Title="API generada · __RESOURCE__",Version="v1"});
+    o.AddSecurityDefinition("ApiKey",new OpenApiSecurityScheme{Type=SecuritySchemeType.ApiKey,In=ParameterLocation.Header,Name="X-Api-Key",Description="Credencial de escritura; las lecturas son públicas."});
+    o.AddSecurityRequirement(new OpenApiSecurityRequirement{{new OpenApiSecurityScheme{Reference=new OpenApiReference{Type=ReferenceType.SecurityScheme,Id="ApiKey"}},Array.Empty<string>()}});
+});
+ApiKeySecurity.Register(builder.Services);
+var app=builder.Build();
+app.UseExceptionHandler(error=>error.Run(async context=>{
+    var exception=context.Features.Get<Microsoft.AspNetCore.Diagnostics.IExceptionHandlerFeature>()?.Error;
+    app.Logger.LogError(exception,"Error de API generada");
+    context.Response.StatusCode=exception is Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException?409:exception is Microsoft.EntityFrameworkCore.DbUpdateException?409:500;
+    await Results.Problem(statusCode:context.Response.StatusCode,title:"No se pudo completar la operación",detail:"Consulta los registros del servidor. No se aplicó una escritura parcial.").ExecuteAsync(context);
+}));
+app.UseAuthentication();app.UseAuthorization();
+app.UseSwagger();app.UseSwaggerUI(o=>o.SwaggerEndpoint("v1/swagger.json","__RESOURCE__ v1"));
+app.MapControllers();
+app.MapGet("/health",(AppDbContext db)=>DatabaseHealth.Check(db,"__RESOURCE__"));
+await using(var scope=app.Services.CreateAsyncScope())await scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.MigrateAsync();
+app.Run();
