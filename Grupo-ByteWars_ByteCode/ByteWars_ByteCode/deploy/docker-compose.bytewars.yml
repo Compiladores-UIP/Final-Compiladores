@@ -1,0 +1,51 @@
+# Servicio nuevo para BYTE WARS (Tema 6).
+# No modifica el contenedor "compiladores" de Temas 11 y 4.
+services:
+  bytewars-tema6:
+    build: ./app
+    container_name: bytewars-tema6
+    restart: unless-stopped
+    networks: [traefik_net]
+    tmpfs:
+      - /app/builds:size=64m,uid=1000,gid=1000
+      - /tmp:size=64m
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    mem_limit: 256m
+    cpus: 1
+    pids_limit: 128
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - BYTEWARS_ONLY=1
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik_net
+
+      # HTTPS: bytewars.zachrissondev.com
+      - traefik.http.routers.bytewars-tema6.rule=Host(`bytewars.zachrissondev.com`)
+      - traefik.http.routers.bytewars-tema6.entrypoints=websecure
+      - traefik.http.routers.bytewars-tema6.tls=true
+      - traefik.http.routers.bytewars-tema6.tls.certresolver=letsencrypt
+      - traefik.http.routers.bytewars-tema6.service=bytewars-tema6
+      - traefik.http.routers.bytewars-tema6.middlewares=sec-headers@file,bytewars-tema6-limit@docker
+
+      # HTTP -> HTTPS
+      - traefik.http.routers.bytewars-tema6-http.rule=Host(`bytewars.zachrissondev.com`)
+      - traefik.http.routers.bytewars-tema6-http.entrypoints=web
+      - traefik.http.routers.bytewars-tema6-http.service=bytewars-tema6
+      - traefik.http.routers.bytewars-tema6-http.middlewares=https-redirect@file
+
+      # Servicio interno
+      - traefik.http.services.bytewars-tema6.loadbalancer.server.port=3000
+
+      # Límite de peticiones
+      - traefik.http.middlewares.bytewars-tema6-limit.ratelimit.average=1200
+      - traefik.http.middlewares.bytewars-tema6-limit.ratelimit.period=1m
+      - traefik.http.middlewares.bytewars-tema6-limit.ratelimit.burst=2000
+
+networks:
+  traefik_net:
+    external: true
+    name: traefik_net

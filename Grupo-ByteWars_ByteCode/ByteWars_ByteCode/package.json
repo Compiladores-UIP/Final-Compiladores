@@ -1,0 +1,16 @@
+{
+  "name": "byte-wars-tema6",
+  "version": "1.0.0",
+  "description": "BYTE WARS — Tema 6: compilador, bytecode y máquina virtual en C, ejecutados en el navegador con WebAssembly",
+  "scripts": {
+    "start": "node server/index.js",
+    "prestart": "node scripts/ensure-bytewars.js",
+    "build:bytewars": "bash scripts/build-bytewars.sh",
+    "build:wasm": "bash scripts/build-bytewars.sh --wasm-only",
+    "build:native": "bash scripts/build-bytewars.sh --native-only",
+    "test": "npm run test:bytewars",
+    "test:bytewars": "make -C bytewars test cli && node scripts/test-bytewars.js",
+    "test:legacy": "node server/test.js"
+  },
+  "license": "MIT"
+}

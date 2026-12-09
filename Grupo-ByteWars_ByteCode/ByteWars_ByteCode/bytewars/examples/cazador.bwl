@@ -1,0 +1,18 @@
+// BYTE WARS — cazador
+// Persigue al enemigo más cercano y dispara cuando lo tiene delante.
+START
+WHILE health > 0 {
+  IF enemy_ahead() {
+    SHOOT
+  } ELSE {
+    IF enemy_left() {
+      MOVE LEFT
+    } ELSE {
+      IF enemy_right() {
+        MOVE RIGHT
+      }
+    }
+  }
+  WAIT 4
+}
+END
