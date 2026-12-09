@@ -7,14 +7,43 @@
 <p align="center">Define un recurso, compila su API REST y prueba sus operaciones desde el estudio.</p>
 
 <p align="center">
+  <a href="package.json"><img src="https://img.shields.io/badge/Forja-1.0.0-E77950?style=flat-square" alt="Forja 1.0.0" /></a>
+  <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-16-20262D?style=flat-square&amp;logo=nextdotjs&amp;logoColor=white" alt="Next.js 16" /></a>
+  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19-20262D?style=flat-square&amp;logo=react&amp;logoColor=61DAFB" alt="React 19" /></a>
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5-20262D?style=flat-square&amp;logo=typescript&amp;logoColor=3178C6" alt="TypeScript 5" /></a>
+</p>
+<p align="center">
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-24-20262D?style=flat-square&amp;logo=nodedotjs&amp;logoColor=5FA04E" alt="Node.js 24" /></a>
+  <a href="https://dotnet.microsoft.com/"><img src="https://img.shields.io/badge/.NET-10-20262D?style=flat-square&amp;logo=dotnet&amp;logoColor=white" alt=".NET 10" /></a>
+  <a href="https://www.microsoft.com/sql-server/"><img src="https://img.shields.io/badge/SQL%20Server-Persistencia-20262D?style=flat-square" alt="Persistencia con SQL Server" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-Apache%202.0-E77950?style=flat-square" alt="Licencia Apache 2.0" /></a>
+</p>
+
+<p align="center">
+  <a href="https://forja-eight-mu.vercel.app/estudio"><img src="https://img.shields.io/badge/Abrir%20Forja-Estudio%20REST-E77950?style=for-the-badge&amp;logo=vercel&amp;logoColor=white" alt="Abrir el estudio de Forja" /></a>
+</p>
+
+<p align="center">
   <a href="https://forja-eight-mu.vercel.app/">Inicio</a> ·
   <a href="https://forja-eight-mu.vercel.app/estudio">Estudio</a> ·
   <a href="https://forja-eight-mu.vercel.app/manual">Manual interactivo</a> ·
   <a href="https://forja-eight-mu.vercel.app/ejemplos">Ejemplos</a> ·
   <a href="https://forja-eight-mu.vercel.app/cuenta">Cuenta</a> ·
-  <a href="#requisitos-del-proyecto">Requisitos del proyecto</a> ·
   <a href="docs/ARQUITECTURA.md">Gramática</a>
 </p>
+
+## Sobre Forja
+
+Forja es un estudio de compilación que transforma un lenguaje específico de dominio (DSL) en una API REST ejecutable. Su objetivo es mostrar el proceso completo, desde el análisis del código fuente hasta la publicación y prueba de los endpoints.
+
+| Etapa | Resultado |
+| --- | --- |
+| **01 · Fuente** | Definición de recursos, campos y operaciones HTTP. |
+| **02 · Análisis** | Tokens, árbol de sintaxis abstracta (AST) y diagnósticos. |
+| **03 · Generación** | Modelos, rutas, documentación OpenAPI y artefactos. |
+| **04 · API REST** | Publicación, pruebas desde Swagger y operaciones CRUD. |
+
+**En este README:** [Demostración](#el-compilador-en-acción) · [Ejemplo DSL](#ejemplo-de-recurso) · [Requisitos](#requisitos-del-proyecto) · [Uso](#usa-el-estudio) · [Estructura](#estructura-del-proyecto) · [Desarrollo local](#desarrollo-local) · [Integrantes](#integrantes-del-grupo)
 
 ## El compilador en acción
 
@@ -100,6 +129,19 @@ Si acabas de solicitar un código, usa ese mismo código mientras siga vigente. 
 
 Si tu espacio alcanza su capacidad, revisa tus borradores y registros desde el Estudio. Guarda tu clave personal en las variables o secretos de tu aplicación y revócala desde **Cuenta** si deja de ser privada.
 
+## Estructura del proyecto
+
+| Ruta | Contenido |
+| --- | --- |
+| [`app/`](app/) | Interfaz web, estudio, manual, ejemplos y cuenta. |
+| [`lib/`](lib/) | Cliente API, estado y utilidades del estudio. |
+| [`backend/Forja.Api/`](backend/Forja.Api/) | Compilador, generación de proyectos y persistencia local en .NET. |
+| [`backend/edge/`](backend/edge/) | Backend de la versión web y gestión de cuentas. |
+| [`backend/Forja.Tests/`](backend/Forja.Tests/) | Pruebas automatizadas del backend local. |
+| [`examples/`](examples/) | Recursos DSL de ejemplo y casos inválidos. |
+| [`docs/`](docs/) | Gramática, arquitectura y recursos visuales. |
+| [`scripts/`](scripts/) | Arranque local y pruebas de integración. |
+
 ## Desarrollo local
 
 Requiere Node.js 24, el SDK de .NET 10 y una instancia de SQL Server. Configura la conexión de tu entorno antes de arrancar.
@@ -118,10 +160,12 @@ node --test backend/edge/accounts.test.mjs
 npm run build
 ```
 
+## Licencia
+
+Forja se distribuye bajo la [licencia Apache 2.0](LICENSE).
+
 ## Integrantes del grupo
 
 <p align="center">
   <img src="docs/assets/integrantes.png" width="800" alt="Integrantes del grupo Forja: Franklin Leon, Diego Herrera y Gil Ortiz." />
 </p>
-
-[Licencia](LICENSE)
