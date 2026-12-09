@@ -16,12 +16,6 @@
   <a href="docs/ARQUITECTURA.md">Gramática</a>
 </p>
 
-## Integrantes del grupo
-
-<p align="center">
-  <img src="docs/assets/integrantes.png" width="800" alt="Integrantes del grupo Forja: Franklin Leon, Diego Herrera y Gil Ortiz." />
-</p>
-
 ## El compilador en acción
 
 <p align="center">
@@ -125,3 +119,9 @@ npm run build
 ```
 
 [Licencia](LICENSE)
+
+## Integrantes del grupo
+
+<p align="center">
+  <img src="docs/assets/integrantes.png" width="800" alt="Integrantes del grupo Forja: Franklin Leon, Diego Herrera y Gil Ortiz." />
+</p>
