@@ -118,10 +118,10 @@ node --test backend/edge/accounts.test.mjs
 npm run build
 ```
 
-[Licencia](LICENSE)
-
 ## Integrantes del grupo
 
 <p align="center">
   <img src="docs/assets/integrantes.png" width="800" alt="Integrantes del grupo Forja: Franklin Leon, Diego Herrera y Gil Ortiz." />
 </p>
+
+[Licencia](LICENSE)
