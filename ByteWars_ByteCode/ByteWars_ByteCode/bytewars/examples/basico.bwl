@@ -1,0 +1,18 @@
+// BYTE WARS — ejemplo básico
+// Mueve la nave, dispara y espera entre acciones.
+START
+SET speed 3
+REPEAT 5 {
+  MOVE RIGHT
+  SHOOT
+  WAIT 10
+}
+WHILE health > 0 {
+  IF enemy_ahead() {
+    SHOOT
+  } ELSE {
+    WAIT 3
+  }
+  WAIT 2
+}
+END

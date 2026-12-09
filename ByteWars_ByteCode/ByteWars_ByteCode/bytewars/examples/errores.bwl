@@ -1,0 +1,7 @@
+// BYTE WARS — ejemplo con errores
+// Sirve para demostrar los diagnósticos del compilador.
+START
+SET x 3
+IF x < 5 {
+  SHOOT
+END

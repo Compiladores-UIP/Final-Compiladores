@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 11 · Compilador de configuración</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="in">
+  <a class="brand" href="index.html"><img src="img/logo-uip.png" alt="Universidad Interamericana de Panamá"><span>Materia: Compiladores</span></a>
+  <a href="index.html">Inicio</a><a href="documentacion.html">Documentación</a><a class="on" href="tema11.html">Tema 11</a><a href="tema4.html">Tema 4</a>
+</div></header>
+<main>
+  <h1><span class="n">11.</span>Mini-Compilador de configuración</h1>
+  <p class="lead">Este compilador procesa un lenguaje de texto que describe una calculadora y genera su archivo de configuración en <b>XML</b> y <b>JSON</b>. El XML es la entrada del compilador del Tema 4.</p>
+
+  <div class="tabs" role="tablist">
+    <button data-tab="t-desc">Descripción</button><button data-tab="t-leng">Lenguaje</button><button data-tab="t-tok">Tokens</button>
+    <button data-tab="t-ana">Análisis</button><button data-tab="t-cod">Código</button><button data-tab="t-res">Resultado</button>
+  </div>
+
+  <section class="panel" id="t-desc">
+    <div class="grid2">
+      <div>
+        <label class="cap" for="src">Código fuente (lenguaje creado)</label>
+        <textarea id="src" spellcheck="false"></textarea>
+        <div class="row"><button class="btn" id="go">Compilar</button><span class="hint">Se recompila mientras escribes. Ctrl+Enter también compila.</span></div>
+      </div>
+      <div>
+        <label class="cap">Código generado (XML)</label>
+        <pre class="code" id="xml-mini" style="min-height:330px">Compilando…</pre>
+      </div>
+    </div>
+    <div id="diag-main"></div>
+    <h2>Etapas del compilador</h2>
+    <p>Fuente → <b>análisis léxico</b> (tokens) → <b>análisis sintáctico</b> (árbol) → <b>validación semántica</b> (valores, rangos y reglas entre propiedades) → <b>generación de XML/JSON</b>.</p>
+  </section>
+
+  <section class="panel" id="t-leng">
+    <h2>Estructura</h2>
+<pre class="code">calculadora "Nombre" {
+  propiedad: valor
+  ...
+}
+
+// comentarios con doble barra</pre>
+    <h2>Propiedades</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Propiedad</th><th>Valor</th><th>Por defecto</th></tr></thead>
+      <tbody>
+        <tr><td><code>titulo</code></td><td>texto entre comillas (1–40 caracteres)</td><td>el nombre</td></tr>
+        <tr><td><code>modo</code></td><td><code>basica</code> | <code>cientifica</code></td><td>basica</td></tr>
+        <tr><td><code>tema</code></td><td><code>claro</code> | <code>oscuro</code></td><td>claro</td></tr>
+        <tr><td><code>funciones</code></td><td>lista: <code>suma resta multiplicacion division porcentaje</code> y, solo en modo cientifica, <code>potencia raiz sin cos tan log ln pi</code></td><td>las 4 operaciones</td></tr>
+        <tr><td><code>decimales</code></td><td>entero 0–10</td><td>2</td></tr>
+        <tr><td><code>ancho</code> / <code>alto</code></td><td>píxeles (280–800 / 360–900)</td><td>360 / 520 (640 científica)</td></tr>
+        <tr><td><code>color_fondo</code> <code>color_pantalla</code> <code>color_texto</code> <code>color_botones</code> <code>color_operadores</code> <code>color_igual</code></td><td>color <code>#rrggbb</code> o <code>#rgb</code></td><td>según el tema</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Gramática</h2>
+<pre class="code">programa   := 'calculadora' CADENA '{' propiedad* '}'
+propiedad  := IDENTIFICADOR ':' valor
+valor      := IDENTIFICADOR | NUMERO | COLOR | CADENA | lista
+lista      := '[' IDENTIFICADOR ( ',' IDENTIFICADOR )* ']'</pre>
+    <h2>Reglas semánticas</h2>
+    <ul>
+      <li>Las propiedades no se pueden repetir y deben existir (si te equivocas, sugiere la correcta).</li>
+      <li>Las funciones científicas requieren <code>modo: cientifica</code>.</li>
+      <li>Avisa si el contraste entre texto y pantalla es muy bajo.</li>
+    </ul>
+  </section>
+
+  <section class="panel" id="t-tok"><div id="tokens">Aún no hay tokens.</div></section>
+
+  <section class="panel" id="t-ana">
+    <div id="steps"></div>
+    <h2>Árbol sintáctico (AST)</h2>
+    <pre class="code" id="ast"></pre>
+    <div id="diag-ana"></div>
+  </section>
+
+  <section class="panel" id="t-cod">
+    <div class="grid2">
+      <div><label class="cap">XML — entrada del Tema 4</label><pre class="code" id="xml"></pre>
+        <div class="row"><button class="btn ghost" id="dl-xml">Descargar XML</button></div></div>
+      <div><label class="cap">JSON equivalente</label><pre class="code" id="json"></pre>
+        <div class="row"><button class="btn ghost" id="dl-json">Descargar JSON</button></div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="t-res">
+    <div id="res-body"></div>
+  </section>
+</main>
+<script src="js/common.js"></script>
+<script>
+const EJEMPLO = `// Calculadora científica con tema oscuro
+calculadora "MiCalc" {
+  titulo: "Mi Calculadora UIP"
+  modo: cientifica
+  tema: oscuro
+  funciones: [suma, resta, multiplicacion, division, porcentaje, potencia, raiz, sin, cos, pi]
+  decimales: 4
+  color_operadores: #ff8800
+  color_igual: #00aa55
+}
+`;
+const src = $('#src'); src.value = EJEMPLO;
+let last = null, timer = null;
+
+async function compile() {
+  const r = last = await post('/api/config/compile', { source: src.value });
+  const fase = r.faseFallida;
+  $('#steps').innerHTML = steps([['Análisis léxico', fase === 'lexico' ? 'bad' : 'ok'], ['Análisis sintáctico', fase === 'lexico' ? '' : fase === 'sintactico' ? 'bad' : 'ok'],
+    ['Validación semántica', fase === 'semantico' ? 'bad' : fase ? '' : 'ok'], ['Generación XML/JSON', r.ok ? 'ok' : '']]);
+  $('#tokens').innerHTML = tokensTable(r.tokens);
+  $('#ast').textContent = r.astText;
+  const d = diagList(r.errors, r.warnings, r.ok ? 'Compilación exitosa: sin errores.' : '');
+  $('#diag-main').innerHTML = d; $('#diag-ana').innerHTML = d;
+  $('#xml-mini').textContent = r.xml || '— corrige los errores para generar el XML —';
+  $('#xml').textContent = r.xml || '—'; $('#json').textContent = r.json || '—';
+  if (r.ok) {
+    const c = r.config, sw = (h) => `<span class="sw" style="background:${h}"></span>${h}`;
+    $('#res-body').innerHTML = `<div class="grid2"><div><label class="cap">Vista previa de la configuración</label>${calcPreview(c)}</div>
+      <div><label class="cap">Configuración generada</label><dl class="kv">
+        <dt>Nombre</dt><dd>${esc(c.nombre)}</dd><dt>Modo</dt><dd>${c.modo}</dd><dt>Tema</dt><dd>${c.tema}</dd>
+        <dt>Ventana</dt><dd>${c.ancho} × ${c.alto}</dd><dt>Decimales</dt><dd>${c.decimales}</dd>
+        <dt>Funciones</dt><dd>${c.funciones.join(', ')}</dd>
+        <dt>Fondo</dt><dd>${sw(c.colores.fondo)}</dd><dt>Botones</dt><dd>${sw(c.colores.botones)}</dd>
+        <dt>Operadores</dt><dd>${sw(c.colores.operadores)}</dd><dt>Igual</dt><dd>${sw(c.colores.igual)}</dd></dl></div></div>
+      <div class="row"><button class="btn go" id="send">Compilar esta calculadora en el Tema 4 →</button><button class="btn ghost" id="dl2">Descargar XML</button></div>`;
+    $('#send').onclick = () => { try { localStorage.setItem('calc.xml', r.xml); } catch {} location.href = 'tema4.html'; };
+    $('#dl2').onclick = () => download(c.nombre.replace(/\s+/g, '_') + '.xml', r.xml);
+  } else {
+    $('#res-body').innerHTML = '<p>Corrige los errores del código fuente para ver el resultado.</p>' + diagList(r.errors, r.warnings);
+  }
+}
+const run = () => compile().catch((e) => { $('#diag-main').innerHTML = diagList([e.message]); });
+src.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 350); });
+src.addEventListener('keydown', (e) => { if (e.ctrlKey && e.key === 'Enter') run(); });
+$('#go').onclick = run;
+$('#dl-xml').onclick = () => last?.xml && download('calculadora.xml', last.xml);
+$('#dl-json').onclick = () => last?.json && download('calculadora.json', last.json);
+initTabs(); run();
+</script>
+</body>
+</html>

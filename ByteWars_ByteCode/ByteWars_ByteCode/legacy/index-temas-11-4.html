@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal de Mini-Compiladores</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="in">
+  <a class="brand" href="index.html"><img src="img/logo-uip.png" alt="Universidad Interamericana de Panamá"><span>Materia: Compiladores</span></a>
+  <a class="on" href="index.html">Inicio</a><a href="documentacion.html">Documentación</a><a href="tema11.html">Tema 11</a><a href="tema4.html">Tema 4</a><a href="#integrantes">Integrantes</a>
+</div></header>
+<section class="hero"><div class="in">
+  <span class="eyebrow">Universidad Interamericana de Panamá</span>
+  <div class="course">Materia: Compiladores · Taller práctico colaborativo</div>
+  <h1>Escribe una config. <em>Obtén una calculadora real.</em></h1>
+  <p>Dos mini-compiladores que trabajan juntos: el Tema 11 convierte texto en un XML de configuración y el Tema 4 lo compila en una calculadora que puedes descargar como <b>.exe</b> o ejecutar en el navegador con Emscripten.</p>
+  <div class="cta"><a class="btn light" href="tema11.html">Empezar por el Tema 11</a><a class="btn outline" href="tema4.html">Ir al Tema 4</a></div>
+</div></section>
+
+<section class="section">
+  <h2>Cómo funciona</h2>
+  <p class="sub">De un archivo de texto a una aplicación, en cinco pasos.</p>
+  <ol class="pipeline">
+    <li><h3>Escribes la configuración</h3><p>Modo, tema, colores y funciones en un lenguaje sencillo.</p><div class="chips"><span class="chip">texto .calc</span></div></li>
+    <li class="t11"><h3>Tema 11 la compila</h3><p>Revisa que todo sea válido y avisa de los errores.</p><div class="chips"><span class="chip">léxico</span><span class="chip">sintáctico</span><span class="chip">semántico</span></div></li>
+    <li class="t11"><h3>Sale un XML</h3><p>El contrato que une los dos compiladores.</p><div class="chips"><span class="chip">XML</span><span class="chip">JSON</span></div></li>
+    <li class="t4"><h3>Tema 4 la compila</h3><p>Lee el XML, arma los botones y genera código C.</p><div class="chips"><span class="chip g">validación</span><span class="chip g">layout</span><span class="chip g">código C</span></div></li>
+    <li class="end"><h3>Ya tienes tu calculadora</h3><p>Descárgala o pruébala al instante.</p><div class="chips"><span class="chip p">calc.exe</span><span class="chip p">Emscripten</span></div></li>
+  </ol>
+</section>
+
+<section class="section">
+  <h2>Los dos temas</h2>
+  <p class="sub">Cada uno tiene su propia página con el código, los tokens y el resultado.</p>
+  <div class="topics">
+    <a class="topic" href="tema11.html"><span class="num">11</span><span class="tag">Tema 11 · Intermedio</span><h3>Compilador de lenguaje de configuración</h3>
+      <p>Describe la calculadora en texto y obtén el XML y JSON de configuración, con errores claros y sugerencias.</p><span class="go">Abrir Tema 11 →</span></a>
+    <a class="topic t4" href="tema4.html"><span class="num">04</span><span class="tag">Tema 4 · Básico</span><h3>Compilador de calculadora</h3>
+      <p>Carga el XML, compila la calculadora a un ejecutable sin dependencias y pruébala. Incluye el compilador de <code>10 + 5 * 2</code>.</p><span class="go">Abrir Tema 4 →</span></a>
+  </div>
+</section>
+
+<section class="section" id="integrantes">
+  <h2>Integrantes</h2>
+  <p class="sub">Equipo responsable de los Temas 11 y 4.</p>
+  <div class="team">
+    <div class="member"><span class="avatar">CZ</span><b>Carlos Zachrisson</b></div>
+    <div class="member"><span class="avatar">KA</span><b>Karen Arauz</b></div>
+  </div>
+</section>
+
+<section class="section"><div class="facts">
+  <div class="fact"><b>Sin dependencias</b><span>El .exe solo usa DLL que ya trae Windows.</span></div>
+  <div class="fact"><b>Un solo motor en C</b><span>El mismo código corre en el .exe y en el navegador.</span></div>
+  <div class="fact"><b>Errores con sugerencias</b><span>Si escribes “cientifca”, te dice “¿quiso decir cientifica?”.</span></div>
+</div></section>
+</body>
+</html>

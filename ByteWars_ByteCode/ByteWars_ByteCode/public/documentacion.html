@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050d1b">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('bytewars.theme.v1');
+    if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
+    if (t) document.documentElement.dataset.theme = t;
+  } catch (e) { /* almacenamiento no disponible */ }
+})();
+</script>
+<title>Documentación · BYTE WARS · Tema 6</title>
+<meta name="description" content="Documentación completa de BYTE WARS: lenguaje BWL, compilador en C, bytecode, máquina virtual, juego, proceso, resultados y equipo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071126'/%3E%3Cpath d='M32 8 44 34 32 56 20 34Z' fill='%234fe3ff'/%3E%3Ccircle cx='32' cy='30' r='5' fill='%23071126'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/bytewars.css">
+</head>
+<body class="bw-page">
+
+<header class="topbar bw-topbar"><div class="in">
+  <a class="brand" href="index.html"><img src="img/logo-uip.png" alt="Universidad Interamericana de Panamá"><span>Materia: Compiladores</span></a>
+  <a href="index.html">Inicio</a>
+  <a class="on" href="documentacion.html">Documentación</a>
+  <a href="tema6.html">Tema 6 · BYTE WARS</a>
+  <button class="bw-theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar a modo claro" title="Cambiar a modo claro">☀</button>
+</div></header>
+
+<main class="bw-main">
+  <div class="bw-section-head" style="margin-bottom:8px">
+    <span class="bw-kicker">Documentación del Tema 6</span>
+    <h2 style="font-size:clamp(1.9rem,4vw,2.8rem)">BYTE WARS</h2>
+    <p>Mini máquina virtual y bytecode · Universidad Interamericana de Panamá · Materia: Compiladores. Aquí se explica el lenguaje, el compilador, la máquina virtual, el juego, el proceso de trabajo y los resultados.</p>
+  </div>
+
+  <div class="bw-doc-actions">
+    <a class="bw-btn primary" href="downloads/README-BYTE-WARS.md" download="README-BYTE-WARS.md">⬇ Descargar README completo</a>
+    <span class="bw-muted">Incluye lenguaje, compilador, bytecode, VM, juego, proceso y resultados.</span>
+  </div>
+
+  <div class="doc-layout">
+    <nav class="toc" aria-label="Contenido">
+      <b>Contenido</b>
+      <a href="#resumen">1. Resumen</a>
+      <a href="#equipo">2. Equipo</a>
+      <a href="#proceso">3. Proceso</a>
+      <a href="#resultados">4. Resultados</a>
+      <a href="#lenguaje">5. Lenguaje BWL</a>
+      <a href="#compilador">6. Compilador</a>
+      <a href="#bytecode">7. Bytecode e ISA</a>
+      <a href="#vm">8. Máquina virtual</a>
+      <a href="#juego">9. Juego</a>
+      <a href="#arquitectura">10. Arquitectura</a>
+      <a href="#ejecutar">11. Cómo ejecutar</a>
+      <a href="#pruebas">12. Pruebas</a>
+      <a href="#descargas">13. Descargas</a>
+      <a href="#conclusiones">14. Conclusiones</a>
+    </nav>
+
+    <article class="doc">
+      <h2 id="resumen">1. Resumen</h2>
+      <p><b>BYTE WARS</b> es un juego 2D en el que el jugador no controla la nave con el teclado: escribe una estrategia en <b>BWL</b> (Byte Wars Language), el compilador la traduce a <b>bytecode</b> y una <b>máquina virtual</b> ejecuta cada instrucción para mover, disparar y activar el escudo.</p>
+      <p>El núcleo completo está escrito en <b>C99</b> y se compila con <b>Emscripten</b> a <b>WebAssembly</b>, por lo que corre directamente en el navegador. El mismo núcleo se compila también a un ejecutable nativo de consola para pruebas y demostración.</p>
+      <pre class="bw-pre">código BWL
+   │
+   ▼
+lexer → parser → AST → análisis semántico → bytecode
+   │
+   ▼
+máquina virtual (PC, pila, variables, saltos)
+   │
+   ▼
+juego 2D (naves, balas, escudo, salud, puntuación)</pre>
+      <div class="bw-note">El objetivo académico es demostrar el ciclo completo de un compilador y una VM reales: no un bytecode decorativo, sino el mecanismo que controla el juego.</div>
+
+      <h2 id="equipo">2. Equipo</h2>
+      <div class="bw-team">
+        <div class="bw-member"><span class="bw-avatar">CZ</span><b>Carlos Zachrisson</b></div>
+        <div class="bw-member"><span class="bw-avatar">KA</span><b>Karen Arauz</b></div>
+      </div>
+
+      <h2 id="proceso">3. Proceso</h2>
+      <p>El trabajo se organizó en fases con entregables verificables. Cada fase terminó con compilación y pruebas antes de pasar a la siguiente.</p>
+      <div class="bw-table-scroll"><table class="bw-table">
+        <thead><tr><th>Fase</th><th>Actividad</th><th>Resultado</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>Análisis del portal existente, copia de seguridad y commit inicial</td><td>Línea base protegida; Temas 11 y 4 conservados en <code>legacy/</code></td></tr>
+          <tr><td>1</td><td>Especificación de BWL, lexer y parser</td><td>Tokens, AST, errores léxicos y sintácticos con línea/columna</td></tr>
+          <tr><td>2</td><td>Análisis semántico, tabla de símbolos y generación de bytecode</td><td>Variables, builtins, validaciones, desensamblador</td></tr>
+          <tr><td>3</td><td>VM de pila, juego determinista y CLI nativo</td><td>Ejecución paso a paso, bucles, WAIT, colisiones y oleadas</td></tr>
+          <tr><td>4</td><td>Puente WebAssembly con Emscripten</td><td><code>bytewars.wasm</code> de 87 KB y <code>bytewars.js</code></td></tr>
+          <tr><td>5</td><td>Interfaz web: editor, paneles, canvas y controles</td><td>Tablero de cuatro paneles y análisis del compilador</td></tr>
+          <tr><td>6</td><td>Documentación, capturas y resultados</td><td>Esta página, README y documentos de equipo/proceso/resultados</td></tr>
+          <tr><td>7</td><td>QA final, responsive, accesibilidad y Docker</td><td>Completada: Chromium headless, móvil 390 px, Docker build y contenedor verificados</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Decisiones técnicas</h3>
+      <ul>
+        <li><b>Núcleo en C99:</b> es el requisito del tema y permite el mismo código en WASM y en nativo.</li>
+        <li><b>Ejecución en el cliente:</b> el navegador compila y ejecuta; el servidor no ejecuta código del usuario.</li>
+        <li><b>VM de pila:</b> las operaciones y comparaciones son sencillas de explicar y de visualizar.</li>
+        <li><b>Arenas estáticas y límites:</b> evitan fugas de memoria y hacen el comportamiento predecible.</li>
+        <li><b>PRNG xorshift con semilla fija:</b> las partidas y las pruebas son reproducibles.</li>
+        <li><b>Sin assets externos:</b> naves, balas y fondo se dibujan con Canvas 2D.</li>
+        <li><b>Juego a pantalla completa (PC y móvil):</b> al ejecutar, el juego se abre sobre la página con HUD, PC/ticks y controles, y una cuenta regresiva <b>3 · 2 · 1</b> antes de empezar. En móvil, un botón flotante permite reabrirlo sin hacer scroll.</li>
+        <li><b>Tema claro/oscuro:</b> variables CSS, detección de <code>prefers-color-scheme</code>, botón sol/luna y persistencia. El canvas del juego se mantiene oscuro para conservar el contraste.</li>
+      </ul>
+      <h3>Dificultades y soluciones</h3>
+      <ul>
+        <li>Las constantes decimales no caben en un operando entero: se añadió un campo <code>double num</code> a la instrucción <code>PUSH</code>.</li>
+        <li>Un bucle infinito podía congelar la página: la VM tiene un presupuesto de 200 instrucciones por tick y cede el turno.</li>
+        <li>La VM y el juego no debían quedar acoplados: la VM recibe un <code>BwHost</code> con callbacks, lo que permite probarla con un host falso.</li>
+        <li>El portal existente no debía romperse: los Temas 11 y 4 se conservaron y se ocultaron del menú principal para la entrega del Tema 6.</li>
+      </ul>
+
+      <h2 id="resultados">4. Resultados</h2>
+      <p>La aplicación permite escribir, compilar, inspeccionar y ejecutar un programa completo. El tablero muestra los cuatro paneles conectados en tiempo real.</p>
+      <img class="bw-doc-shot" src="img/bytewars-tablero.png" alt="Tablero de BYTE WARS con editor, bytecode, VM y juego">
+      <h3>Qué funciona</h3>
+      <ul>
+        <li>Compilación con errores de léxico, sintáctico y semántico, con línea y columna.</li>
+        <li>Bytecode visible, instrucción actual resaltada y desensamblador con direcciones.</li>
+        <li>VM con PC, pila, variables reservadas y de usuario, ticks y estado.</li>
+        <li>Modo tiempo real y modo paso a paso.</li>
+        <li>Movimiento, disparo, escudo, espera, bucles, condicionales y builtins.</li>
+        <li>Juego con salud, puntuación, oleadas, enemigos que disparan y victoria/derrota.</li>
+        <li>Protección contra bucles infinitos y errores de ejecución.</li>
+        <li>Descarga de <code>bytewars.exe</code> y <code>bytewars_cli</code>.</li>
+      </ul>
+      <div class="bw-two-col" style="margin-top:14px">
+        <figure class="bw-figure"><img src="img/bytewars-vm.png" alt="Panel de la VM"><figcaption>PC, pila, variables y estado de la VM.</figcaption></figure>
+        <figure class="bw-figure"><img src="img/bytewars-juego.png" alt="Juego 2D"><figcaption>Nave, enemigos, escudo y HUD.</figcaption></figure>
+      </div>
+      <figure class="bw-figure" style="margin-top:16px"><img src="img/bytewars-victoria.png" alt="Pantalla de victoria de BYTE WARS"><figcaption>Victoria: la VM y el juego comparten el estado; la puntuación y la salud finales son las del frame real.</figcaption></figure>
+      <figure class="bw-figure" style="margin-top:16px"><img src="img/bytewars-mobile.png" alt="BYTE WARS en un móvil de 390 px"><figcaption>Vista móvil a 390 px: una columna, controles apilados y sin overflow horizontal.</figcaption></figure>
+      <figure class="bw-figure" style="margin-top:16px"><img src="img/bytewars-mobile-focus.png" alt="Juego a pantalla completa en móvil"><figcaption>Al ejecutar, el juego se abre a pantalla completa con HUD, PC/ticks y controles. No hace falta hacer scroll.</figcaption></figure>
+      <figure class="bw-figure" style="margin-top:16px"><img src="img/bytewars-countdown.png" alt="Cuenta regresiva 3 2 1"><figcaption>Cuenta regresiva 3 · 2 · 1 antes de iniciar la partida, tanto en PC como en móvil.</figcaption></figure>
+      <div class="bw-two-col" style="margin-top:16px">
+        <figure class="bw-figure"><img src="img/bytewars-light.png" alt="Tablero de BYTE WARS en modo claro"><figcaption>Tema claro en escritorio: paneles, editor y tablas legibles; el canvas conserva el espacio oscuro.</figcaption></figure>
+        <figure class="bw-figure"><img src="img/bytewars-light-mobile.png" alt="Juego a pantalla completa en modo claro en móvil"><figcaption>Pantalla completa en móvil con tema claro; el botón sol/luna cambia de tema y la preferencia se guarda.</figcaption></figure>
+      </div>
+      <h3>Métricas medidas</h3>
+      <div class="bw-table-scroll"><table class="bw-table">
+        <thead><tr><th>Métrica</th><th>Resultado</th></tr></thead>
+        <tbody>
+          <tr><td>Tiempo de compilación del ejemplo (21 instrucciones)</td><td>≈ 0.2 ms en el navegador</td></tr>
+          <tr><td>Serialización de un frame de juego</td><td>≈ 0.03 ms</td></tr>
+          <tr><td>Tamaño de <code>bytewars.wasm</code></td><td>87 KB</td></tr>
+          <tr><td>Tamaño de <code>bytewars_cli</code> / <code>bytewars.exe</code></td><td>69 KB / 98 KB</td></tr>
+          <tr><td>Pruebas unitarias en C</td><td>16 grupos, todos pasando</td></tr>
+          <tr><td>Límite de instrucciones por tick</td><td>200, con cesión de turno</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Limitaciones conocidas</h3>
+      <ul>
+        <li>Un nivel de tres oleadas; el selector de nivel ajusta la dificultad, no añade mapas nuevos.</li>
+        <li>Sin sonido ni multijugador.</li>
+        <li><code>bytewars.exe</code> es un runner de consola, no una ventana gráfica nativa.</li>
+        <li>La VM es didáctica; no emula hardware real.</li>
+      </ul>
+
+      <h2 id="lenguaje">5. Lenguaje BWL</h2>
+      <p>BWL es un lenguaje imperativo pequeño, con bloques, expresiones aritméticas y lógicas, variables y llamadas a funciones integradas.</p>
+      <pre class="bw-pre">// Estrategia básica
+START
+SET speed 3
+REPEAT 5 {
+  MOVE RIGHT
+  SHOOT
+  WAIT 10
+}
+WHILE enemy_ahead() {
+  IF health &lt; 30 {
+    SHIELD
+  } ELSE {
+    SHOOT
+    MOVE UP
+  }
+}
+END</pre>
+      <h3>Gramática</h3>
+      <pre class="bw-pre">programa       := sentencia*
+sentencia      := 'START' | 'END'
+                | 'SET' IDENT expresion
+                | 'MOVE' ('UP'|'DOWN'|'LEFT'|'RIGHT')
+                | 'SHOOT' | 'SHIELD'
+                | 'WAIT' expresion
+                | 'REPEAT' expresion bloque
+                | 'WHILE' expresion bloque
+                | 'IF' expresion bloque ('ELSE' bloque)?
+bloque         := '{' sentencia* '}'
+expresion      := or
+or             := and ('||' and)*
+and            := igualdad ('&&' igualdad)*
+igualdad       := comparacion (('=='|'!=') comparacion)*
+comparacion    := suma (('&lt;'|'&gt;'|'&lt;='|'&gt;=') suma)*
+suma           := multiplicacion (('+'|'-') multiplicacion)*
+multiplicacion := unario (('*'|'/'|'%') unario)*
+unario         := ('-'|'!') unario | primario
+primario       := NUMERO | IDENT | IDENT '(' argumentos? ')'
+                | '(' expresion ')' | 'TRUE' | 'FALSE'</pre>
+      <h3>Variables reservadas</h3>
+      <div class="bw-table-scroll"><table class="bw-table">
+        <thead><tr><th>Nombre</th><th>Tipo</th><th>Significado</th></tr></thead>
+        <tbody>
+          <tr><td><code>health</code></td><td>0–100</td><td>Salud de la nave</td></tr>
+          <tr><td><code>score</code></td><td>número</td><td>Puntuación</td></tr>
+          <tr><td><code>enemies_left</code></td><td>número</td><td>Enemigos vivos</td></tr>
+          <tr><td><code>level</code></td><td>número</td><td>Nivel actual</td></tr>
+          <tr><td><code>shield</code></td><td>0/1</td><td>Escudo activo</td></tr>
+          <tr><td><code>ticks</code></td><td>número</td><td>Ticks de juego</td></tr>
+        </tbody>
+      </table></div>
+      <p>Las variables del usuario se crean con <code>SET</code> y deben existir antes de leerse. Los nombres reservados son de solo lectura.</p>
+      <h3>Funciones integradas</h3>
+      <div class="bw-table-scroll"><table class="bw-table">
+        <thead><tr><th>Función</th><th>Argumentos</th><th>Devuelve</th></tr></thead>
+        <tbody>
+          <tr><td><code>enemy_ahead()</code></td><td>0</td><td>1 si hay un enemigo delante</td></tr>
+          <tr><td><code>enemy_left()</code></td><td>0</td><td>1 si hay un enemigo a la izquierda</td></tr>
+          <tr><td><code>enemy_right()</code></td><td>0</td><td>1 si hay un enemigo a la derecha</td></tr>
+          <tr><td><code>random(n)</code></td><td>1</td><td>Entero pseudoaleatorio entre 0 y n-1</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Límites</h3>
+      <ul>
+        <li>Fuente: 16 KB; tokens: 2048; nodos del AST: 2048; instrucciones: 2048; variables: 64; pila: 256.</li>
+        <li>Profundidad de bloques/expresiones: 64.</li>
+        <li><code>WAIT</code>: 0–600 ticks. <code>REPEAT</code>: hasta 10 000 iteraciones por entrada.</li>
+        <li>200 instrucciones de VM por tick de juego para evitar bloqueos.</li>
+      </ul>
+
+      <h2 id="compilador">6. Compilador</h2>
+      <p>El compilador está en <code>bytewars/src/</code> y se organiza en fases separadas.</p>
+      <div class="bw-table-scroll"><table class="bw-table">
+        <thead><tr><th>Archivo</th><th>Responsabilidad</th></tr></thead>
+        <tbody>
+          <tr><td><code>lexer.c</code></td><td>Convierte el texto en tokens con línea y columna; ignora comentarios <code>//</code>.</td></tr>
+          <tr><td><code>parser.c</code></td><td>Descenso recursivo; construye el AST y reporta errores sintácticos.</td></tr>
+          <tr><td><code>sema.c</code></td><td>Tabla de símbolos, variables reservadas, builtins, aridad y división entre cero literal.</td></tr>
+          <tr><td><code>codegen.c</code></td><td>AST → bytecode, parcheo de saltos y desensamblador.</td></tr>
+          <tr><td><code>compiler.c</code></td><td>Orquesta las fases y conserva los diagnósticos.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Ejemplo de AST</h3>
+      <pre class="bw-pre">Programa
+  START
+  SET speed
+    NUM 3
+  REPEAT
+    NUM 5
+    BLOQUE
+      MOVE RIGHT
+      SHOOT
+      WAIT
+        NUM 10
+  WHILE
+    BINARIO &gt;
+      VAR health
+      NUM 0
+    BLOQUE
+      IF
+        CALL enemy_ahead (0 args)
+        BLOQUE
+          SHOOT
+      ELSE
+        BLOQUE
+          WAIT
+            NUM 3
+  END</pre>
+      <h3>Errores por fase</h3>
+      <div class="bw-table-scroll"><table class="bw-table">
+        <thead><tr><th>Fase</th><th>Ejemplo</th></tr></thead>
+        <tbody>
+          <tr><td>Léxico</td><td><code>SET x @</code> → «Carácter no reconocido»</td></tr>
+          <tr><td>Sintáctico</td><td>Falta <code>}</code> → «Se esperaba '}'…»</td></tr>
+          <tr><td>Semántico</td><td><code>SET x y</code> → «Variable no definida 'y'»; <code>SET health 5</code> → variable reservada</td></tr>
+          <tr><td>Ejecución</td><td>División entre cero dinámica, pila vacía, salto inválido</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="bytecode">7. Bytecode e ISA</h2>
+      <p>Cada instrucción tiene un opcode, un operando entero, la línea del fuente y, para <code>PUSH</code>, una constante decimal.</p>
+      <pre class="bw-pre">typedef struct {
+    uint8_t op;
+    int32_t arg;      // variable, dirección o builtin
+    int16_t line;     // línea del fuente
+    double  num;      // constante de PUSH
+} BwInstr;</pre>
+      <div class="bw-table-scroll bw-isa"><table class="bw-table">
+        <thead><tr><th>Opcode</th><th>Operando</th><th>Pila</th><th>Descripción</th></tr></thead>
+        <tbody>
+          <tr><td><code>PUSH</code></td><td>número</td><td>+1</td><td>Empuja una constante</td></tr>
+          <tr><td><code>LOAD / STORE</code></td><td>variable</td><td>+1 / −1</td><td>Lee o escribe una variable</td></tr>
+          <tr><td><code>ADD SUB MUL DIV MOD</code></td><td>—</td><td>−1</td><td>Aritmética</td></tr>
+          <tr><td><code>NEG NOT</code></td><td>—</td><td>0</td><td>Negación aritmética o lógica</td></tr>
+          <tr><td><code>LT GT LE GE EQ NE</code></td><td>—</td><td>−1</td><td>Comparaciones (1 o 0)</td></tr>
+          <tr><td><code>AND OR</code></td><td>—</td><td>−1</td><td>Lógica (evaluación no cortocircuitada)</td></tr>
+          <tr><td><code>JMP JZ JNZ</code></td><td>dirección</td><td>0 / −1</td><td>Saltos</td></tr>
+          <tr><td><code>CALL</code></td><td>builtin</td><td>variable</td><td>Llama a una función integrada</td></tr>
+          <tr><td><code>MOVE_UP/DOWN/LEFT/RIGHT</code></td><td>—</td><td>0</td><td>Mueve la nave</td></tr>
+          <tr><td><code>SHOOT SHIELD</code></td><td>—</td><td>0</td><td>Acciones de combate</td></tr>
+          <tr><td><code>WAIT</code></td><td>—</td><td>−1</td><td>Espera n ticks</td></tr>
+          <tr><td><code>REPEAT_START / REPEAT_END</code></td><td>dirección</td><td>−1 / 0</td><td>Bucle contado con pila de bucles</td></tr>
+          <tr><td><code>HALT</code></td><td>—</td><td>0</td><td>Detiene la VM</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Desensamblado del ejemplo</h3>
+      <pre class="bw-pre">0000  PUSH           3
+0001  STORE          speed
+0002  PUSH           5
+0003  REPEAT_START   0009
+0004  MOVE_RIGHT
+0005  SHOOT
+0006  PUSH           10
+0007  WAIT
+0008  REPEAT_END
+0009  LOAD           health
+0010  PUSH           0
+0011  GT
+0012  JZ             0020
+0013  CALL           enemy_ahead
+0014  JZ             0017
+0015  SHOOT
+0016  JMP            0019
+0017  PUSH           3
+0018  WAIT
+0019  JMP            0009
+0020  HALT</pre>
+
+      <h2 id="vm">8. Máquina virtual</h2>
+      <p>La VM es de pila y mantiene todo el estado visible en la interfaz.</p>
+      <pre class="bw-pre">typedef struct {
+    BwInstr code[2048]; int code_len;
+    BwVar   vars[64];   int var_count;
+    double  stack[256]; int sp;
+    int pc;
+    BwLoopFrame loops[32]; int loop_sp;
+    int wait_ticks, halt_ticks, status;
+    long steps, ticks;
+    int budget_hits, has_error;
+    BwDiag error;
+    BwHost host;
+} BwVM;</pre>
+      <ul>
+        <li><b>Ejecución:</b> cada tick de juego ejecuta hasta 200 instrucciones o hasta <code>WAIT</code>/<code>HALT</code>.</li>
+        <li><b>Espera:</b> <code>WAIT n</code> deja la VM esperando n ticks.</li>
+        <li><b>Bucles:</b> <code>REPEAT_START</code> guarda el contador en una pila de bucles; <code>REPEAT_END</code> lo decrementa.</li>
+        <li><b>Saltos:</b> <code>JZ</code>/<code>JNZ</code> validan que la dirección exista.</li>
+        <li><b>Errores:</b> pila vacía, división entre cero, variable inválida, salto inválido, opcode desconocido, presupuesto excedido.</li>
+        <li><b>Reinicio:</b> al llegar a <code>HALT</code>/<code>END</code>, el programa se reinicia tras 30 ticks para seguir controlando la nave.</li>
+      </ul>
+      <div class="bw-note">La VM no conoce el juego directamente: recibe un <code>BwHost</code> con callbacks para mover, disparar, activar el escudo y consultar builtins. Eso permite probarla con un host falso.</div>
+
+      <h2 id="juego">9. Juego</h2>
+      <div class="bw-two-col">
+        <div class="bw-card">
+          <h3>Reglas</h3>
+          <ul>
+            <li>Área lógica de 480 × 640.</li>
+            <li>La nave se mueve en la parte inferior; los límites se respetan.</li>
+            <li>Disparo con recarga; escudo temporal con recarga.</li>
+            <li>Enemigos exploradores, cazadores y tanques.</li>
+            <li>Salud 100; daño por impactos y por enemigos que cruzan la línea.</li>
+            <li>Victoria al limpiar tres oleadas; derrota si la salud llega a 0.</li>
+          </ul>
+        </div>
+        <div class="bw-card">
+          <h3>Determinismo</h3>
+          <p>Todo el azar usa un PRNG <b>xorshift32</b> con semilla fija. El mismo programa, nivel y semilla producen el mismo resultado, lo que permite pruebas automáticas de colisiones, victoria y derrota sin depender del tiempo real.</p>
+          <p class="bw-muted">El selector de nivel 1–3 ajusta velocidad, tipos de enemigo y frecuencia de disparo.</p>
+        </div>
+      </div>
+
+      <h2 id="arquitectura">10. Arquitectura y tecnologías</h2>
+      <pre class="bw-pre">Navegador
+  tema6.html + bytewars.js
+    ├── editor, paneles, canvas
+    └── ByteWarsModule (WebAssembly)
+          ├── lexer.c → parser.c → sema.c → codegen.c
+          ├── vm.c
+          └── game.c → json.c
+Servidor Node
+  ├── sirve public/
+  ├── /builds/ (proyecto anterior, intacto)
+  └── scripts/build-bytewars.sh → public/wasm
+Nativo
+  ├── bytewars_cli (Linux)
+  └── bytewars.exe (Windows, consola)</pre>
+      <div class="bw-tech">
+        <div><b>C99</b><span>Compilador, VM y juego</span></div>
+        <div><b>Emscripten</b><span>C → WebAssembly</span></div>
+        <div><b>WebAssembly</b><span>Ejecución en el navegador</span></div>
+        <div><b>HTML/CSS/JS</b><span>Editor, paneles y controles</span></div>
+        <div><b>Canvas 2D</b><span>Naves, balas y fondo procedural</span></div>
+        <div><b>mingw-w64</b><span>Runner .exe de consola</span></div>
+      </div>
+
+      <h2 id="ejecutar">11. Cómo ejecutar</h2>
+      <p>Requisitos: <b>Node 18+</b>, <b>gcc</b>, <b>Emscripten</b> y, opcionalmente, <b>mingw-w64</b> para el <code>.exe</code>.</p>
+      <pre class="bw-pre"># 1. Construir el núcleo (WASM + binarios nativos)
+npm run build:bytewars
+
+# 2. Arrancar el portal
+npm start
+#    http://localhost:3000
+
+# 3. Pruebas
+npm test
+
+# 4. Solo el núcleo C
+make -C bytewars test
+make -C bytewars cli</pre>
+      <p>Si falta el WASM, <code>npm start</code> intenta construirlo automáticamente. La página debe servirse por HTTP, no abrirse con <code>file://</code>, porque el navegador bloquea la carga del módulo WebAssembly.</p>
+      <h3>Docker</h3>
+      <pre class="bw-pre">docker compose up -d --build</pre>
+      <p>La imagen instala Node, gcc, mingw-w64 y Emscripten, y compila el WASM durante el build. El contenedor escucha en el puerto 3000 y se publica con Traefik.</p>
+
+      <h2 id="pruebas">12. Pruebas</h2>
+      <p>El proyecto incluye pruebas unitarias en C y pruebas de integración con el CLI.</p>
+      <pre class="bw-pre">== Pruebas de BYTE WARS ==
+lexer
+parser
+errores por fase
+codegen
+vm aritmética
+vm if/else
+vm repeat/while
+vm error de ejecución
+vm wait
+vm acciones y builtins
+vm límite por tick
+juego límites
+juego disparo/escudo
+juego determinista
+programa de ejemplo
+json
+
+Todas las pruebas pasaron.</pre>
+      <div class="bw-table-scroll"><table class="bw-table">
+        <thead><tr><th>Nivel</th><th>Qué comprueba</th></tr></thead>
+        <tbody>
+          <tr><td>Lexer</td><td>Palabras clave, identificadores, números, comentarios y errores.</td></tr>
+          <tr><td>Parser</td><td>Bloques, precedencia, IF/ELSE, REPEAT/WHILE y errores.</td></tr>
+          <tr><td>Semántica</td><td>Variables no definidas, reservadas, builtins, aridad y división literal.</td></tr>
+          <tr><td>Codegen</td><td>Instrucciones, saltos parcheados, desensamblador y límites.</td></tr>
+          <tr><td>VM</td><td>Aritmética, ramas, bucles, WAIT, builtins, errores y presupuesto.</td></tr>
+          <tr><td>Juego</td><td>Límites, disparo, escudo, determinismo y colisiones.</td></tr>
+          <tr><td>Integración</td><td>Los cuatro ejemplos compilan; el ejemplo con errores falla en sintáctico; el frame contiene VM y juego.</td></tr>
+          <tr><td>Navegador</td><td>Carga del WASM, compilación, ejecución, pausa, paso a paso y variables en vivo.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="descargas">13. Descargas</h2>
+      <div class="bw-download">
+        <div>
+          <h3>Runner nativo</h3>
+          <p>Ejecuta programas BWL desde la consola con el mismo núcleo C. Si se abre con doble clic, corre una demo incluida; desde la consola: <code>bytewars.exe programa.bwl</code>.</p>
+        </div>
+        <div class="bw-download-actions">
+          <a class="bw-btn primary" href="downloads/README-BYTE-WARS.md" download="README-BYTE-WARS.md">⬇ README completo</a>
+          <a class="bw-btn" href="downloads/bytewars.exe" download>⬇ bytewars.exe</a>
+          <a class="bw-btn" href="downloads/bytewars_cli" download>⬇ bytewars_cli</a>
+        </div>
+      </div>
+      <p class="bw-muted">El código fuente completo está en <code>bytewars/</code>. Los Temas 11 y 4 se conservan en <code>legacy/</code> y en sus páginas originales, fuera del menú principal.</p>
+
+      <h2 id="conclusiones">14. Conclusiones</h2>
+      <p>BYTE WARS demuestra que un compilador y una máquina virtual escritos en C pueden ser el centro de un juego real y ejecutarse en el navegador sin instalar nada. El jugador ve el ciclo completo: escribe una estrategia, observa los tokens y el AST, revisa el bytecode, sigue la ejecución de la VM y comprueba el efecto en la nave.</p>
+      <p>El proyecto separa claramente las responsabilidades: el compilador no dibuja, la VM no conoce el juego y la interfaz solo consume snapshots JSON. Esa separación permitió probar cada parte por separado y mantener el juego determinista.</p>
+      <h3>Referencias</h3>
+      <ul>
+        <li>Notas de la materia de Compiladores: análisis léxico, sintáctico, semántico y generación de código.</li>
+        <li>Documentación de Emscripten: <code>emcc</code>, <code>MODULARIZE</code> y <code>EXPORTED_FUNCTIONS</code>.</li>
+        <li>Especificación de WebAssembly y Canvas 2D del W3C.</li>
+        <li>Documentación de Node.js para el servidor HTTP.</li>
+      </ul>
+    </article>
+  </div>
+</main>
+
+<footer class="bw-footer">
+  <div class="bw-footer-in">
+    <span>BYTE WARS · Tema 6 · Mini máquina virtual y bytecode</span>
+    <span>Universidad Interamericana de Panamá · Materia: Compiladores</span>
+    <a href="tema6.html">Volver al juego →</a>
+  </div>
+</footer>
+<script src="js/theme.js"></script>
+</body>
+</html>

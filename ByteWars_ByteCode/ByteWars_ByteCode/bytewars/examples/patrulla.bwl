@@ -1,0 +1,16 @@
+// BYTE WARS — patrulla
+// Patrón repetido: barre la pantalla disparando de un lado al otro.
+START
+WHILE health > 0 {
+  REPEAT 8 {
+    SHOOT
+    WAIT 6
+    MOVE RIGHT
+  }
+  REPEAT 8 {
+    SHOOT
+    WAIT 6
+    MOVE LEFT
+  }
+}
+END
