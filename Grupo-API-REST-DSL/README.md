@@ -1,10 +1,14 @@
 <p align="center">
-  <img src="docs/assets/banner.png" width="100%" alt="Forja · De tu lenguaje a tu API" />
+  <a href="https://forja-eight-mu.vercel.app/"><img src="docs/assets/banner.png" width="100%" alt="Forja · De tu lenguaje a tu API" /></a>
 </p>
 
 <h1 align="center">Forja</h1>
 
 <p align="center">Define un recurso, compila su API REST y prueba sus operaciones desde el estudio.</p>
+
+<p align="center">
+  <a href="https://forja-eight-mu.vercel.app/"><img src="https://img.shields.io/badge/Abrir%20Forja-E77950?style=for-the-badge&amp;logo=vercel&amp;logoColor=white" alt="Abrir Forja" /></a>
+</p>
 
 <p align="center">
   <a href="package.json"><img src="https://img.shields.io/badge/Forja-1.0.0-E77950?style=flat-square" alt="Forja 1.0.0" /></a>
@@ -20,10 +24,6 @@
 </p>
 
 <p align="center">
-  <a href="https://forja-eight-mu.vercel.app/estudio"><img src="https://img.shields.io/badge/Abrir%20Forja-Estudio%20REST-E77950?style=for-the-badge&amp;logo=vercel&amp;logoColor=white" alt="Abrir el estudio de Forja" /></a>
-</p>
-
-<p align="center">
   <a href="https://forja-eight-mu.vercel.app/">Inicio</a> ·
   <a href="https://forja-eight-mu.vercel.app/estudio">Estudio</a> ·
   <a href="https://forja-eight-mu.vercel.app/manual">Manual interactivo</a> ·
@@ -31,19 +31,6 @@
   <a href="https://forja-eight-mu.vercel.app/cuenta">Cuenta</a> ·
   <a href="docs/ARQUITECTURA.md">Gramática</a>
 </p>
-
-## Sobre Forja
-
-Forja es un estudio de compilación que transforma un lenguaje específico de dominio (DSL) en una API REST ejecutable. Su objetivo es mostrar el proceso completo, desde el análisis del código fuente hasta la publicación y prueba de los endpoints.
-
-| Etapa | Resultado |
-| --- | --- |
-| **01 · Fuente** | Definición de recursos, campos y operaciones HTTP. |
-| **02 · Análisis** | Tokens, árbol de sintaxis abstracta (AST) y diagnósticos. |
-| **03 · Generación** | Modelos, rutas, documentación OpenAPI y artefactos. |
-| **04 · API REST** | Publicación, pruebas desde Swagger y operaciones CRUD. |
-
-**En este README:** [Demostración](#el-compilador-en-acción) · [Ejemplo DSL](#ejemplo-de-recurso) · [Requisitos](#requisitos-del-proyecto) · [Uso](#usa-el-estudio) · [Estructura](#estructura-del-proyecto) · [Desarrollo local](#desarrollo-local) · [Integrantes](#integrantes-del-grupo)
 
 ## El compilador en acción
 
