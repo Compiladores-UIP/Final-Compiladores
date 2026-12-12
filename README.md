@@ -21,5 +21,5 @@ Cinco grupos aplicaron técnicas de compilación a problemas distintos. Un lengu
 
 ## Demos en línea
 
-- **Forja.** Define un recurso y sigue el recorrido desde su compilación hasta las operaciones de la API. [Abrir el estudio de Forja](https://forja-eight-mu.vercel.app/estudio)
+- **Forja.** Define un recurso y sigue el recorrido desde su compilación hasta las operaciones de la API. [Abrir el estudio de Forja](https://forja-eight-mu.vercel.app/)
 - **Byte Wars.** Edita un programa BWL y observa cómo sus instrucciones controlan la nave. [Abrir Byte Wars](https://bytewars.zachrissondev.com/)
