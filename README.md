@@ -28,14 +28,3 @@ Cinco grupos aplicaron técnicas de compilación a problemas distintos. Un lengu
 
 - **Forja.** Define un recurso y sigue el recorrido desde su compilación hasta las operaciones de la API. [Abrir el estudio de Forja](https://forja-eight-mu.vercel.app/estudio)
 - **Byte Wars.** Edita un programa BWL y observa cómo sus instrucciones controlan la nave. [Abrir Byte Wars](https://bytewars.zachrissondev.com/)
-
-## Abrir la web
-
-Clona el repositorio y abre `index.html` en tu navegador. La portada usa HTML y CSS y se puede abrir directamente desde el disco.
-
-```sh
-git clone https://github.com/Compiladores-UIP/Final-Compiladores.git
-cd Final-Compiladores
-```
-
-Para ejecutar un compilador por separado, abre el README de su grupo y sigue sus instrucciones.
