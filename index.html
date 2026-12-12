@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101613">
+  <meta name="description" content="Proyectos del examen final de Compiladores de la Universidad Interamericana de Panamá.">
+  <title>Proyectos finales · Compiladores UIP</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="inicio">
+  <a class="skip-link" href="#proyectos">Saltar a los proyectos</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Compiladores UIP, inicio">
+        <span class="brand-mark" aria-hidden="true">{ }</span>
+        <span>compiladores<b>.</b></span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a class="nav-projects" href="#proyectos">Proyectos</a>
+        <a class="repo-link" href="https://github.com/Compiladores-UIP/Final-Compiladores">
+          Repositorio <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="titulo">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <h1 id="titulo">Proyectos de<br><em>Compiladores.</em></h1>
+          <p class="hero-description">Cinco grupos presentan sus compiladores, desde lenguajes para configurar redes hasta un juego que se controla con código.</p>
+          <a class="primary-button" href="#proyectos">Explorar proyectos <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-grid"></div>
+          <span class="art-plus art-plus-top">+</span>
+          <span class="art-plus art-plus-bottom">+</span>
+          <div class="editor">
+            <div class="editor-top">
+              <span class="editor-dots"><i></i><i></i><i></i></span>
+              <span>producto.dsl</span>
+              <span class="editor-glyph">&lt;/&gt;</span>
+            </div>
+            <div class="editor-lines">
+              <div><span>01</span><code><b>RECURSO</b> Producto {</code></div>
+              <div><span>02</span><code>  id: <i>entero</i></code></div>
+              <div><span>03</span><code>  nombre: <i>texto</i></code></div>
+              <div><span>04</span><code>  precio: <i>decimal</i></code></div>
+              <div><span>05</span><code>}</code></div>
+            </div>
+            <div class="editor-status"><b>✓</b> Compilación correcta</div>
+          </div>
+          <div class="art-token"><span>[ ]</span><small>TOKENS</small></div>
+          <div class="art-output"><small>SALIDA GENERADA</small><strong><span>GET</span> /api/productos</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos" class="container projects" aria-labelledby="proyectos-titulo" tabindex="-1">
+      <div class="section-heading">
+        <h2 id="proyectos-titulo">Los proyectos<span>.</span></h2>
+        <p>05 GRUPOS <span aria-hidden="true">/</span> UNIVERSIDAD INTERAMERICANA DE PANAMÁ</p>
+      </div>
+
+      <div class="project-grid">
+        <article class="project networks">
+          <div class="project-art">
+            <span class="group">GRUPO 01</span>
+            <div class="project-icon" aria-hidden="true">⌘</div>
+            <span class="art-caption">DSL → CISCO IOS</span>
+          </div>
+          <div class="project-body">
+            <h3>Configuración de redes</h3>
+            <p>Traduce un lenguaje de redes a configuraciones Cisco IOS y JSON.</p>
+            <p class="members">Aaron Fehrenbach, Daniela Insturaín y Eurys Rodriguez</p>
+            <div class="project-links">
+              <a href="https://github.com/Compiladores-UIP/Final-Compiladores/tree/main/Grupo-Redes-DSL" aria-label="Ver proyecto de configuración de redes en GitHub">Ver proyecto <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project api">
+          <div class="project-art">
+            <span class="group">GRUPO 02</span>
+            <div class="project-icon" aria-hidden="true">{ }</div>
+            <span class="art-caption">DSL → API REST</span>
+          </div>
+          <div class="project-body">
+            <h3>Forja · API REST</h3>
+            <p>Compila recursos definidos en un DSL y permite probar sus operaciones en el estudio web.</p>
+            <p class="members">Gil Ortiz, Franklin Leon y Diego Herrera</p>
+            <div class="project-links">
+              <a href="https://github.com/Compiladores-UIP/Final-Compiladores/tree/main/Grupo-API-REST-DSL" aria-label="Ver proyecto Forja en GitHub">Ver proyecto <span aria-hidden="true">↗</span></a>
+              <a class="demo-link" href="https://forja-eight-mu.vercel.app/" aria-label="Abrir demo de Forja">Demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project database">
+          <div class="project-art">
+            <span class="group">GRUPO 03</span>
+            <div class="project-icon" aria-hidden="true"><span class="database-icon"></span></div>
+            <span class="art-caption">ESQUEMAS DE DATOS</span>
+          </div>
+          <div class="project-body">
+            <h3>Compilador de esquemas de bases de datos</h3>
+            <p class="members">Ana Vallarino y Josimar</p>
+            <div class="project-links">
+              <span class="pending"><span aria-hidden="true"></span>Pendiente de publicación</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project bytewars">
+          <div class="project-art">
+            <span class="group">GRUPO 04</span>
+            <div class="project-icon" aria-hidden="true">▶</div>
+            <span class="art-caption">BWL → BYTECODE</span>
+          </div>
+          <div class="project-body">
+            <h3>Byte Wars · Mini máquina virtual</h3>
+            <p>Compila programas a bytecode y los ejecuta en una máquina virtual que controla una nave en un juego 2D.</p>
+            <p class="members">Karen Arauz y Carlos Zachrisson</p>
+            <div class="project-links">
+              <a href="https://github.com/Compiladores-UIP/Final-Compiladores/tree/main/Grupo-ByteWars_ByteCode/ByteWars_ByteCode" aria-label="Ver proyecto Byte Wars en GitHub">Ver proyecto <span aria-hidden="true">↗</span></a>
+              <a class="demo-link" href="https://bytewars.zachrissondev.com/" aria-label="Abrir demo de Byte Wars">Demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project mvc">
+          <div class="project-art">
+            <span class="group">GRUPO 05</span>
+            <div class="project-icon" aria-hidden="true">&lt;/&gt;</div>
+            <span class="art-caption">DSL → FLASK</span>
+          </div>
+          <div class="project-body">
+            <h3>Generador MVC desde DSL</h3>
+            <p>Genera modelos, controladores y vistas para una aplicación Flask a partir de un esquema.</p>
+            <p class="members">Alonso Pinzón, Miguel Mes y Carlos Contreras</p>
+            <div class="project-links">
+              <a href="https://github.com/Compiladores-UIP/Final-Compiladores/tree/main/Grupo-5-MVC-DSL" aria-label="Ver proyecto Generador MVC en GitHub">Ver proyecto <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <small>© 2026 Compiladores UIP</small>
+      <a href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
