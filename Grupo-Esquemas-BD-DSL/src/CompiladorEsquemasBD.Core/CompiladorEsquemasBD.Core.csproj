@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Núcleo del compilador EsquemaDSL → scripts SQL (SQL Server, MySQL, PostgreSQL, SQLite).
+    No depende de paquetes NuGet: contiene las fases léxica, sintáctica,
+    semántica y de generación de código.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>CompiladorEsquemasBD.Core</RootNamespace>
+    <AssemblyName>CompiladorEsquemasBD.Core</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+
+  <!-- Los ejemplos válidos se incrustan para que la app web y la consola los ofrezcan. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\ejemplos\validos\*.esq" LogicalName="Ejemplos/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

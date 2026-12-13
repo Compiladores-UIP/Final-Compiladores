@@ -1,0 +1,47 @@
+// Ejemplo 3: Universidad con llave compuesta, autorreferencia y UUID
+BASEDATOS Universidad {
+    DESCRIPCION "Facultades, profesores, cursos, estudiantes y matrículas"
+    MOTOR POSTGRESQL
+}
+
+TABLA Facultad {
+    Codigo: CARACTER(4) PK
+    Nombre: TEXTO(100) NO_NULO UNICO
+}
+
+TABLA Profesor {
+    Id: ENTERO PK AUTOINCREMENTO
+    Nombre: TEXTO(100) NO_NULO
+    Correo: TEXTO(150) NO_NULO UNICO
+    FacultadCodigo: CARACTER(4) NO_NULO FK(Facultad.Codigo)
+}
+
+TABLA Curso {
+    Id: ENTERO PK AUTOINCREMENTO
+    Codigo: TEXTO(10) NO_NULO UNICO
+    Nombre: TEXTO(120) NO_NULO
+    Creditos: ENTERO NO_NULO VERIFICAR(ENTRE 1 Y 6)
+    Descripcion: TEXTO_LARGO
+    ProfesorId: ENTERO FK(Profesor) EN_BORRAR NULO
+    PrerrequisitoId: ENTERO FK(Curso)
+}
+
+TABLA Estudiante {
+    Id: UUID PK
+    Carnet: TEXTO(12) NO_NULO UNICO
+    Nombre: TEXTO(100) NO_NULO
+    FechaNacimiento: FECHA NO_NULO
+    Promedio: REAL VERIFICAR(ENTRE 0 Y 100)
+}
+
+// Tabla intermedia N:M entre Estudiante y Curso, con llave primaria compuesta
+TABLA Matricula {
+    EstudianteId: UUID NO_NULO FK(Estudiante) EN_BORRAR CASCADA
+    CursoId: ENTERO NO_NULO FK(Curso) EN_BORRAR CASCADA
+    Periodo: TEXTO(10) NO_NULO
+    Nota: DECIMAL(5, 2) VERIFICAR(ENTRE 0 Y 100)
+    FechaMatricula: FECHAHORA NO_NULO DEFECTO AHORA
+    PK(EstudianteId, CursoId, Periodo)
+}
+
+INDICE IX_Matricula_Periodo EN Matricula(Periodo)

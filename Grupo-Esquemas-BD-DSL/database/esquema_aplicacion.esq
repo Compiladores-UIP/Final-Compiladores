@@ -1,0 +1,60 @@
+// =====================================================================
+// Base de datos de la aplicación web CompiladorEsquemasBD
+// Escrita en EsquemaDSL y compilada con el propio compilador (esqc).
+// Tablas: EsquemasBD 1──N Compilaciones 1──N TablasGeneradas
+// =====================================================================
+BASEDATOS CompiladorEsquemasBD {
+    DESCRIPCION "Esquemas EsquemaDSL, historial de compilaciones y tablas generadas"
+    MOTOR SQLSERVER
+}
+
+// Entidad principal del CRUD: un esquema escrito en EsquemaDSL
+TABLA EsquemasBD {
+    Id: ENTERO PK AUTOINCREMENTO
+    Nombre: TEXTO(100) NO_NULO UNICO
+    Descripcion: TEXTO(500)
+    Autor: TEXTO(100)
+    CodigoFuente: TEXTO_LARGO NO_NULO
+    Estado: TEXTO(20) NO_NULO DEFECTO "Sin compilar"
+        VERIFICAR(EN ("Sin compilar", "Exitosa", "Con advertencias", "Con errores"))
+    FechaCreacion: FECHAHORA NO_NULO DEFECTO AHORA
+    FechaModificacion: FECHAHORA NO_NULO DEFECTO AHORA
+    UltimaCompilacion: FECHAHORA
+}
+
+// Cada compilación de un esquema, con sus métricas y el script generado
+TABLA Compilaciones {
+    Id: ENTERO PK AUTOINCREMENTO
+    EsquemaBDId: ENTERO NO_NULO FK(EsquemasBD) EN_BORRAR CASCADA
+    Fecha: FECHAHORA NO_NULO DEFECTO AHORA
+    Exitosa: BOOLEANO NO_NULO
+    NombreBaseDatos: TEXTO(100) NO_NULO
+    CantidadTokens: ENTERO NO_NULO VERIFICAR(>= 0)
+    CantidadErrores: ENTERO NO_NULO VERIFICAR(>= 0)
+    CantidadAdvertencias: ENTERO NO_NULO VERIFICAR(>= 0)
+    CantidadTablas: ENTERO NO_NULO VERIFICAR(>= 0)
+    CantidadRelaciones: ENTERO NO_NULO VERIFICAR(>= 0)
+    CantidadRestricciones: ENTERO NO_NULO VERIFICAR(>= 0)
+    CantidadIndices: ENTERO NO_NULO VERIFICAR(>= 0)
+    DuracionMs: REAL NO_NULO
+    EjecucionValidada: BOOLEANO
+    CodigoFuente: TEXTO_LARGO NO_NULO
+    ScriptGenerado: TEXTO_LARGO
+    MotorScript: TEXTO(20)
+    Mensajes: TEXTO_LARGO
+}
+
+// Tablas producidas por una compilación exitosa
+TABLA TablasGeneradas {
+    Id: ENTERO PK AUTOINCREMENTO
+    CompilacionId: ENTERO NO_NULO FK(Compilaciones) EN_BORRAR CASCADA
+    Nombre: TEXTO(100) NO_NULO
+    Columnas: ENTERO NO_NULO VERIFICAR(> 0)
+    LlavePrimaria: TEXTO(300) NO_NULO
+    LlavesForaneas: ENTERO NO_NULO VERIFICAR(>= 0)
+    Restricciones: ENTERO NO_NULO VERIFICAR(>= 0)
+    Referencias: TEXTO(500)
+}
+
+INDICE IX_Compilaciones_EsquemaBDId EN Compilaciones(EsquemaBDId)
+INDICE IX_TablasGeneradas_CompilacionId EN TablasGeneradas(CompilacionId)

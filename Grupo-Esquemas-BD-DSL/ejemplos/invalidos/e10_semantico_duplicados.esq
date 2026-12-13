@@ -1,0 +1,11 @@
+// Error semántico: columna duplicada, restricción duplicada y tabla duplicada
+// ESPERADO: SEM002, SEM013, SEM001
+TABLA Usuario {
+    Id: ENTERO PK
+    Correo: TEXTO(100) UNICO UNICO
+    correo: TEXTO(100)
+}
+
+TABLA Usuario {
+    Id: ENTERO PK
+}

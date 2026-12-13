@@ -1,0 +1,10 @@
+// Error semántico: DEFECTO incompatible, VERIFICAR incoherente, NULO con NO_NULO, acción sin FK y UNICO en TEXTO_LARGO
+// ESPERADO: SEM015, SEM016, SEM014, SEM017, SEM018
+TABLA Producto {
+    Id: ENTERO PK
+    Stock: ENTERO DEFECTO "diez"
+    Descuento: DECIMAL(5, 2) VERIFICAR(ENTRE 50 Y 10)
+    Codigo: TEXTO(20) NULO NO_NULO
+    CategoriaId: ENTERO EN_BORRAR CASCADA
+    Detalle: TEXTO_LARGO UNICO
+}

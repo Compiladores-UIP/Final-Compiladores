@@ -1,0 +1,147 @@
+@using CompiladorEsquemasBD.Core.Lexico
+@using CompiladorEsquemasBD.Core.Semantico
+@using CompiladorEsquemasBD.Core.Modelo
+@using CompiladorEsquemasBD.Core.Generacion
+@{
+    ViewData["Title"] = "Lenguaje EsquemaDSL";
+    var palabras = PalabrasReservadas.Tabla
+        .Select(p => new Token(p.Value, p.Key, null, 0, 0))
+        .GroupBy(t => t.Categoria)
+        .ToList();
+    ColumnaModelo Ejemplo(InfoTipo t) => new()
+    {
+        Nombre = "c",
+        Tipo = t,
+        Longitud = t.Dsl == "TEXTO" ? 100 : t.Dsl == "CARACTER" ? 4 : null,
+        Precision = t.Dsl == "DECIMAL" ? 10 : null,
+        Escala = t.Dsl == "DECIMAL" ? 2 : null
+    };
+}
+
+<h1 class="h3 mb-1">Referencia del lenguaje EsquemaDSL</h1>
+<p class="text-muted">Archivos con extensión <code>.esq</code>. Las palabras reservadas, los tipos y las restricciones se escriben en MAYÚSCULAS; los nombres de tablas y columnas distinguen mayúsculas solo al mostrarse (la búsqueda de símbolos no las distingue). Comentarios: <code>// línea</code> y <code>/* bloque */</code>.</p>
+
+<div class="row g-4">
+    <div class="col-xl-6">
+        <div class="card h-100">
+            <div class="card-header fw-semibold">Gramática (EBNF)</div>
+<pre class="m-0 p-3 gramatica">programa      = [ basedatos ] { tabla | indice } EOF ;
+
+basedatos     = "BASEDATOS" IDENT [ "{" { opcionBd } "}" ] ;
+opcionBd      = "DESCRIPCION" CADENA
+              | "MOTOR" ( "SQLSERVER" | "MYSQL" | "POSTGRESQL" | "SQLITE" ) ;
+
+tabla         = "TABLA" IDENT "{" { columna | restriccionTabla } "}" ;
+columna       = IDENT ":" tipo { restriccion } ;
+tipo          = ( TIPO_DATO | IDENT ) [ "(" NUMERO [ "," NUMERO ] ")" ] ;
+
+restriccion   = "PK" | "UNICO" | "NO_NULO" | "NULO" | "AUTOINCREMENTO"
+              | "FK" [ "(" IDENT [ "." IDENT ] ")" ]
+              | ( "EN_BORRAR" | "EN_ACTUALIZAR" )
+                ( "CASCADA" | "RESTRINGIR" | "NULO" )
+              | "DEFECTO" valor
+              | "VERIFICAR" "(" condicion ")" ;
+
+valor         = NUMERO | CADENA | "VERDADERO" | "FALSO"
+              | "AHORA" | "NULO" ;
+condicion     = operador valor
+              | "ENTRE" valor "Y" valor
+              | "EN" "(" valor { "," valor } ")" ;
+operador      = "&gt;" | "&gt;=" | "&lt;" | "&lt;=" | "=" | "&lt;&gt;" | "!=" ;
+
+restriccionTabla = ( "PK" | "UNICO" ) "(" IDENT { "," IDENT } ")" ;
+indice        = "INDICE" IDENT "EN" IDENT
+                "(" IDENT { "," IDENT } ")" [ "UNICO" ] ;</pre>
+        </div>
+    </div>
+    <div class="col-xl-6">
+        <div class="card h-100">
+            <div class="card-header fw-semibold">Tokens (análisis léxico)</div>
+            <table class="table table-sm mb-0">
+                <thead><tr><th>Categoría</th><th>Lexemas / patrón</th></tr></thead>
+                <tbody>
+                    @foreach (var grupo in palabras)
+                    {
+                        <tr><td>@grupo.Key</td><td>@foreach (var t in grupo) { <code class="me-2">@t.Lexema</code> }</td></tr>
+                    }
+                    <tr><td>Tipo de dato</td><td>@foreach (var t in PalabrasReservadas.Tipos) { <code class="me-2">@t</code> }</td></tr>
+                    <tr><td>Identificador</td><td><code>[A-Za-z_][A-Za-z0-9_]*</code> (máx. 128, solo ASCII)</td></tr>
+                    <tr><td>Número</td><td><code>-?[0-9]+(\.[0-9]+)?</code></td></tr>
+                    <tr><td>Cadena</td><td><code>"..."</code> con escapes <code>\" \\ \n \t</code></td></tr>
+                    <tr><td>Operadores</td><td><code>&gt; &gt;= &lt; &lt;= = &lt;&gt; !=</code></td></tr>
+                    <tr><td>Símbolos</td><td><code>{ } ( ) : , .</code></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-xl-7">
+        <div class="card h-100">
+            <div class="card-header fw-semibold">Tipos de dato y su traducción a cada motor</div>
+            <div class="table-responsive">
+                <table class="table table-sm mb-0">
+                    <thead>
+                        <tr>
+                            <th>EsquemaDSL</th>
+                            @foreach (var g in GeneradorCodigo.Generadores) { <th>@g.NombreMotor</th> }
+                            <th>PK</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var t in TiposDsl.Tabla.Values)
+                        {
+                            var c = Ejemplo(t);
+                            <tr>
+                                <td><code>@c.TipoDsl</code></td>
+                                @foreach (var g in GeneradorCodigo.Generadores) { <td><code>@g.TipoSql(c)</code></td> }
+                                <td>@(t.AdmiteLlavePrimaria ? "✔" : "")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-5">
+        <div class="card h-100">
+            <div class="card-header fw-semibold">Restricciones</div>
+            <table class="table table-sm mb-0">
+                <thead><tr><th>Restricción</th><th>Genera</th></tr></thead>
+                <tbody>
+                    <tr><td><code>PK</code> / <code>PK(a, b)</code></td><td>PRIMARY KEY simple o compuesta (CONSTRAINT PK_Tabla)</td></tr>
+                    <tr><td><code>FK</code>, <code>FK(Tabla)</code>, <code>FK(Tabla.Col)</code></td><td>FOREIGN KEY … REFERENCES (se infiere de <code>&lt;Tabla&gt;Id</code>)</td></tr>
+                    <tr><td><code>EN_BORRAR</code> / <code>EN_ACTUALIZAR</code></td><td>ON DELETE / ON UPDATE CASCADE, RESTRICT o SET NULL</td></tr>
+                    <tr><td><code>UNICO</code> / <code>UNICO(a, b)</code></td><td>CONSTRAINT UQ_… UNIQUE</td></tr>
+                    <tr><td><code>NO_NULO</code> / <code>NULO</code></td><td>NOT NULL / NULL</td></tr>
+                    <tr><td><code>AUTOINCREMENTO</code></td><td>IDENTITY, AUTO_INCREMENT, GENERATED AS IDENTITY o AUTOINCREMENT</td></tr>
+                    <tr><td><code>DEFECTO valor</code></td><td>DEFAULT (AHORA → fecha/hora actual)</td></tr>
+                    <tr><td><code>VERIFICAR(…)</code></td><td>CONSTRAINT CK_… CHECK (comparación, BETWEEN o IN)</td></tr>
+                    <tr><td><code>INDICE n EN T(c) [UNICO]</code></td><td>CREATE [UNIQUE] INDEX</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header fw-semibold">Catálogo de errores y advertencias (@CatalogoErrores.Entradas.Count códigos)</div>
+            <div class="table-responsive">
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>Código</th><th>Fase</th><th>Tipo</th><th>Descripción</th></tr></thead>
+                    <tbody>
+                        @foreach (var e in CatalogoErrores.Entradas)
+                        {
+                            var clase = e.Severidad == Severidad.Error ? "danger" : "warning";
+                            <tr>
+                                <td><code>@e.Codigo</code></td>
+                                <td>@(new Diagnostico(e.Codigo, e.Severidad, e.Fase, "", 0, 0).FaseTexto)</td>
+                                <td><span class="badge text-bg-@clase">@(e.Severidad == Severidad.Error ? "Error" : "Advertencia")</span></td>
+                                <td>@e.Descripcion</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

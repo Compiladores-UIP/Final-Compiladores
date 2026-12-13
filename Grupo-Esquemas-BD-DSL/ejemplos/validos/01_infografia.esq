@@ -1,0 +1,12 @@
+// Ejemplo 1: Usuarios y roles (sintaxis de la infografía del curso)
+TABLA Usuario {
+    Id: ENTERO PK
+    Nombre: TEXTO
+    Email: TEXTO UNICO
+    RolId: ENTERO FK
+}
+
+TABLA Rol {
+    Id: ENTERO PK
+    Nombre: TEXTO
+}

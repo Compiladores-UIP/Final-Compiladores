@@ -1,0 +1,17 @@
+// Error semántico: opción repetida, PK compuesta con columna inexistente, tabla vacía e índice sobre tabla inexistente
+// ESPERADO: SEM024, SEM019, SEM022, SEM020
+BASEDATOS Inventario {
+    DESCRIPCION "Inventario"
+    DESCRIPCION "Inventario general"
+}
+
+TABLA Movimiento {
+    ProductoId: ENTERO
+    Fecha: FECHA
+    PK(ProductoId, Bodega)
+}
+
+TABLA Vacia {
+}
+
+INDICE IX_Producto_Nombre EN Producto(Nombre)

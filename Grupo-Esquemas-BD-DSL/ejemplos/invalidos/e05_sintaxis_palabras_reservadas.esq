@@ -1,0 +1,10 @@
+// Error sintáctico: palabra reservada en minúscula y palabra reservada como nombre de columna
+// ESPERADO: SIN006, SIN010
+tabla Producto {
+    Id: ENTERO PK
+}
+
+TABLA Punto {
+    Id: ENTERO PK
+    Y: ENTERO
+}

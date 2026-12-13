@@ -1,0 +1,33 @@
+erDiagram
+    Empleado |o--o{ Departamento : "JefeId"
+    Departamento ||--o{ Empleado : "DepartamentoId"
+    Empleado |o--o{ Empleado : "SupervisorId"
+    Departamento ||--o{ Proyecto : "DepartamentoId"
+    Empleado ||--o{ Asignacion : "EmpleadoId"
+    Proyecto ||--o{ Asignacion : "ProyectoId"
+    Departamento {
+        ENTERO Id PK
+        TEXTO Nombre UK "NO NULO"
+        DECIMAL Presupuesto
+        ENTERO JefeId FK
+    }
+    Empleado {
+        ENTERO Id PK
+        TEXTO Cedula UK "NO NULO"
+        TEXTO Nombre "NO NULO"
+        DECIMAL Salario "NO NULO"
+        FECHA FechaIngreso "NO NULO"
+        ENTERO DepartamentoId FK "NO NULO"
+        ENTERO SupervisorId FK
+    }
+    Proyecto {
+        ENTERO_LARGO Id PK
+        TEXTO Nombre "NO NULO"
+        TEXTO Estado "NO NULO"
+        ENTERO DepartamentoId FK "NO NULO"
+    }
+    Asignacion {
+        ENTERO EmpleadoId PK, FK
+        ENTERO_LARGO ProyectoId PK, FK
+        ENTERO Horas "NO NULO"
+    }

@@ -1,0 +1,38 @@
+// Ejemplo 4: Empresa con dependencia circular entre departamento y empleado
+BASEDATOS Empresa {
+    DESCRIPCION "Departamentos, empleados, proyectos y asignaciones"
+    MOTOR MYSQL
+}
+
+TABLA Departamento {
+    Id: ENTERO PK AUTOINCREMENTO
+    Nombre: TEXTO(80) NO_NULO UNICO
+    Presupuesto: DECIMAL(14, 2) DEFECTO 0 VERIFICAR(>= 0)
+    JefeId: ENTERO FK(Empleado) EN_BORRAR NULO
+}
+
+TABLA Empleado {
+    Id: ENTERO PK AUTOINCREMENTO
+    Cedula: TEXTO(20) NO_NULO UNICO
+    Nombre: TEXTO(100) NO_NULO
+    Salario: DECIMAL(10, 2) NO_NULO VERIFICAR(> 0)
+    FechaIngreso: FECHA NO_NULO
+    DepartamentoId: ENTERO NO_NULO FK(Departamento) EN_BORRAR RESTRINGIR
+    SupervisorId: ENTERO FK(Empleado)
+}
+
+TABLA Proyecto {
+    Id: ENTERO_LARGO PK AUTOINCREMENTO
+    Nombre: TEXTO(120) NO_NULO
+    Estado: TEXTO(12) NO_NULO DEFECTO "PLANIFICADO" VERIFICAR(EN ("PLANIFICADO", "EN_CURSO", "CERRADO"))
+    DepartamentoId: ENTERO NO_NULO FK(Departamento)
+}
+
+TABLA Asignacion {
+    EmpleadoId: ENTERO FK(Empleado) EN_BORRAR CASCADA
+    ProyectoId: ENTERO_LARGO FK(Proyecto) EN_BORRAR CASCADA
+    Horas: ENTERO NO_NULO DEFECTO 0 VERIFICAR(ENTRE 0 Y 60)
+    PK(EmpleadoId, ProyectoId)
+}
+
+INDICE IX_Empleado_Nombre EN Empleado(Nombre)

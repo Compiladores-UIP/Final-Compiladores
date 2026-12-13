@@ -1,0 +1,58 @@
+@model DetalleCompilacionViewModel
+@{
+    var c = Model.Compilacion;
+    ViewData["Title"] = $"Compilación #{c.Id}";
+    ViewData["UrlDescarga"] = Url.Action("Descargar", new { id = c.Id });
+    var lineasError = string.Join(",", Model.Resultado.Compilacion.Diagnosticos.Where(d => d.Severidad == Severidad.Error).Select(d => d.Linea).Distinct());
+}
+
+<nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a asp-action="Index">Historial</a></li><li class="breadcrumb-item active">Compilación #@c.Id</li></ol></nav>
+
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+    <div>
+        <h1 class="h3 mb-1">Compilación #@c.Id · @(c.EsquemaBD?.Nombre)</h1>
+        <p class="text-muted mb-0">@c.Fecha.ToString("dd/MM/yyyy HH:mm:ss") @if (c.Exitosa)
+            {
+                <text>· base de datos <code>@c.NombreBaseDatos</code> · registrada con @c.Tablas.Count tablas, @c.CantidadRelaciones relaciones y @c.CantidadRestricciones restricciones</text>
+            }
+            else
+            {
+                <text>· compilación con errores: no se generaron scripts</text>
+            }</p>
+    </div>
+    <div class="d-flex gap-2">
+        @if (c.EsquemaBD is not null)
+        {
+            <a class="btn btn-outline-secondary" asp-controller="Esquemas" asp-action="Editar" asp-route-id="@c.EsquemaBDId">Editar esquema</a>
+        }
+        <a class="btn btn-outline-danger" asp-action="Eliminar" asp-route-id="@c.Id">Eliminar</a>
+    </div>
+</div>
+
+<details class="mb-2" @(c.Exitosa ? "" : "open")>
+    <summary class="fw-semibold">Código fuente compilado</summary>
+    <div class="mt-2">
+        <div class="editor-codigo solo-lectura" data-errores="@lineasError">
+            <pre class="editor-lineas" aria-hidden="true"></pre>
+            <textarea class="editor-texto" id="CodigoFuente" readonly spellcheck="false" wrap="off">@c.CodigoFuente</textarea>
+        </div>
+    </div>
+</details>
+
+@if (c.Tablas.Count > 0)
+{
+    <details class="mb-2">
+        <summary class="fw-semibold">Tablas registradas en la base de datos (TablasGeneradas)</summary>
+        <table class="table table-sm mt-2">
+            <thead><tr><th>Tabla</th><th class="text-end">Columnas</th><th>Llave primaria</th><th class="text-end">FK</th><th class="text-end">Restricciones</th><th>Referencias</th></tr></thead>
+            <tbody>
+                @foreach (var t in c.Tablas)
+                {
+                    <tr><td><code>@t.Nombre</code></td><td class="text-end">@t.Columnas</td><td>@t.LlavePrimaria</td><td class="text-end">@t.LlavesForaneas</td><td class="text-end">@t.Restricciones</td><td class="small">@t.Referencias</td></tr>
+                }
+            </tbody>
+        </table>
+    </details>
+}
+
+<partial name="_ResultadoCompilacion" model="Model.Resultado" />

@@ -1,0 +1,10 @@
+// Error sintáctico: falta ':' en una columna y falta la llave de cierre de la tabla
+// ESPERADO: SIN001, SIN003
+TABLA Cliente {
+    Id: ENTERO PK
+    Nombre TEXTO(100)
+    Correo: TEXTO(150)
+
+TABLA Pedido {
+    Id: ENTERO PK
+}

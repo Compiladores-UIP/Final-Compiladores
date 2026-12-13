@@ -1,0 +1,9 @@
+// Error léxico: cadena sin cerrar y símbolo @
+// ESPERADO: LEX002, LEX001
+BASEDATOS Ventas {
+    DESCRIPCION "Sistema de ventas
+}
+
+TABLA Cliente {
+    Id: ENTERO PK @
+}

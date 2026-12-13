@@ -1,0 +1,8 @@
+// Error léxico: carácter no válido, número mal formado e identificador con ñ
+// ESPERADO: LEX001, LEX004, LEX007
+TABLA Producto {
+    Id: ENTERO PK
+    Nombre: TEXTO(50);
+    Precio: DECIMAL(10, 2) DEFECTO 12.
+    Año: ENTERO
+}

@@ -1,0 +1,12 @@
+// Error sintáctico: restricción mal escrita, acción referencial inválida y VERIFICAR sin valor
+// ESPERADO: SIN004, SIN011, SIN008
+TABLA Pedido {
+    Id: ENTERO PK
+    Codigo: TEXTO(20) UNIQUE
+    ClienteId: ENTERO FK(Cliente) EN_BORRAR BORRAR
+    Total: DECIMAL(10, 2) VERIFICAR(>)
+}
+
+TABLA Cliente {
+    Id: ENTERO PK
+}

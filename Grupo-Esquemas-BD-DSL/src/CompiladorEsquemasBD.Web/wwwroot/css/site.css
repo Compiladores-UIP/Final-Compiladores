@@ -1,0 +1,134 @@
+/* =====================================================================
+   Compilador EsquemaDSL — estilos de la aplicación web
+   ===================================================================== */
+
+:root {
+    --azul-oscuro: #13294b;
+    --azul: #1f4e96;
+    --acento: #2563eb;
+    --fondo: #f4f6fb;
+    --borde: #dfe4ee;
+    --texto-suave: #5b6476;
+    --ok: #15803d;
+    --adv: #b45309;
+    --err: #b91c1c;
+    --mono: "Cascadia Code", "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace;
+}
+
+html { font-size: 15px; }
+body { background: var(--fondo); color: #1c2433; display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; }
+code, pre, kbd { font-family: var(--mono); }
+a { color: var(--acento); }
+
+/* ---------- Barra superior y pie ---------- */
+.barra { background: linear-gradient(90deg, var(--azul-oscuro), var(--azul)); box-shadow: 0 2px 8px rgba(0, 0, 0, .15); }
+.barra .nav-link { color: rgba(255, 255, 255, .8); font-weight: 500; border-radius: 6px; padding: .45rem .8rem !important; }
+.barra .nav-link:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.barra .nav-link.active { color: #fff; background: rgba(255, 255, 255, .16); }
+.logo { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 9px; background: #fff; color: var(--azul); font-family: var(--mono); font-weight: 700; }
+.marca { font-weight: 700; line-height: 1.1; }
+.submarca { font-size: .72rem; opacity: .75; line-height: 1.1; }
+.pie { background: #fff; border-top: 1px solid var(--borde); color: var(--texto-suave); font-size: .82rem; padding: .9rem 0; margin-top: 2rem; }
+
+/* ---------- Tarjetas y tablas ---------- */
+.card { border: 1px solid var(--borde); border-radius: 10px; box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }
+.card-header { background: #fafbfe; border-bottom: 1px solid var(--borde); }
+.table > :not(caption) > * > * { padding-top: .5rem; padding-bottom: .5rem; }
+.table thead th { font-size: .78rem; text-transform: uppercase; letter-spacing: .03em; color: var(--texto-suave); font-weight: 600; }
+
+/* ---------- Portada ---------- */
+.portada { background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 2rem; }
+.portada h1 { font-weight: 800; color: var(--azul-oscuro); }
+.etiqueta-curso { text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; font-weight: 700; color: var(--acento); margin-bottom: .4rem; }
+.codigo-portada { background: #0f172a; border-radius: 12px; padding: 1.2rem 1.4rem; margin: 0; font-size: .86rem; }
+.codigo-portada code.hljs { background: transparent; color: #e2e8f0; padding: 0; }
+.codigo-portada .hljs-keyword { color: #93c5fd; }
+.codigo-portada .hljs-built_in { color: #f9a8d4; }
+.codigo-portada .hljs-type { color: #86efac; }
+.codigo-portada .hljs-literal { color: #fcd34d; }
+.codigo-portada .hljs-string { color: #fdba74; }
+.codigo-portada .hljs-number { color: #c4b5fd; }
+
+.tarjeta-metrica { background: #fff; border: 1px solid var(--borde); border-radius: 12px; padding: 1rem 1.2rem; display: flex; flex-direction: column; }
+.tarjeta-metrica .valor { font-size: 2rem; font-weight: 800; color: var(--azul-oscuro); line-height: 1.1; }
+.tarjeta-metrica .nombre { color: var(--texto-suave); font-size: .85rem; }
+
+/* ---------- Tubería de fases ---------- */
+.tuberia { display: flex; gap: .9rem; flex-wrap: wrap; }
+.fase { flex: 1 1 180px; position: relative; background: #fff; border: 1px solid var(--borde); border-left: 5px solid #94a3b8; border-radius: 10px; padding: .75rem .9rem; }
+.fase:not(:last-child)::after { content: "➜"; position: absolute; right: -.85rem; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: .9rem; z-index: 1; }
+.fase-titulo { font-weight: 700; font-size: .92rem; }
+.fase-num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--azul-oscuro); color: #fff; font-size: .72rem; margin-right: .25rem; }
+.fase-estado { font-size: .82rem; font-weight: 600; margin-top: .15rem; }
+.fase-detalle { font-size: .78rem; color: var(--texto-suave); margin-top: .15rem; }
+.fase-ok { border-left-color: var(--ok); } .fase-ok .fase-estado { color: var(--ok); }
+.fase-adv { border-left-color: #f59e0b; } .fase-adv .fase-estado { color: var(--adv); }
+.fase-err { border-left-color: var(--err); } .fase-err .fase-estado { color: var(--err); }
+.fase-omitida { opacity: .6; border-left-style: dashed; }
+.tuberia-inicio .fase { border-left-color: var(--acento); }
+
+/* ---------- Resultado ---------- */
+.estado { font-weight: 700; padding: .35rem .8rem; border-radius: 999px; font-size: .95rem; }
+.estado-ok { background: #dcfce7; color: var(--ok); }
+.estado-err { background: #fee2e2; color: var(--err); }
+.metrica { background: #fff; border: 1px solid var(--borde); border-radius: 10px; padding: .5rem .75rem; font-size: .8rem; color: var(--texto-suave); text-align: center; }
+.metrica span { display: block; font-size: 1.35rem; font-weight: 800; color: var(--azul-oscuro); }
+.panel-pestanas { background: #fff; border: 1px solid var(--borde); border-top: 0; border-radius: 0 0 10px 10px; padding: 1rem; }
+.nav-tabs .nav-link { font-weight: 600; color: var(--texto-suave); }
+.nav-tabs .nav-link.active { color: var(--azul-oscuro); }
+.tabla-scroll { max-height: 520px; overflow: auto; }
+.fila-diagnostico { cursor: pointer; }
+.fila-diagnostico:hover { background: #f1f5ff; }
+.sugerencia { font-size: .82rem; color: #1e40af; margin-top: .15rem; }
+code.token { color: #7c3aed; font-weight: 600; }
+
+/* ---------- AST ---------- */
+.arbol, .arbol ul { list-style: none; padding-left: 1.1rem; margin: 0; }
+.arbol { padding-left: 0; }
+.arbol li { position: relative; padding: .12rem 0 .12rem .9rem; border-left: 1px dashed #c3cad8; }
+.arbol li::before { content: ""; position: absolute; left: 0; top: .9rem; width: .75rem; border-top: 1px dashed #c3cad8; }
+.arbol > li { border-left: 0; }
+.arbol summary { cursor: pointer; list-style-position: outside; }
+.nodo { display: inline-block; padding: .05rem .45rem; border-radius: 5px; font-family: var(--mono); font-size: .82rem; background: #eef2f7; }
+.nodo-programa { background: var(--azul-oscuro); color: #fff; }
+.nodo-basedatos { background: #ede9fe; color: #5b21b6; }
+.nodo-opcionbd { background: #f3e8ff; color: #6b21a8; }
+.nodo-tabla { background: #dbeafe; color: #1e40af; font-weight: 700; }
+.nodo-columna { background: #e0f2fe; color: #075985; }
+.nodo-tipo { background: #dcfce7; color: #166534; }
+.nodo-restriccion { background: #fef3c7; color: #92400e; }
+.nodo-restricciontabla, .nodo-indice { background: #fce7f3; color: #9d174d; }
+.pos { color: #94a3b8; font-size: .72rem; }
+.ast-texto { background: #f8fafc; border: 1px solid var(--borde); border-radius: 8px; padding: .8rem; font-size: .78rem; max-height: 560px; overflow: auto; }
+
+/* ---------- Tabla de símbolos ---------- */
+.ambito { margin-top: .5rem; color: var(--azul-oscuro); font-weight: 700; }
+.cat-basedatos { background: #ede9fe; color: #5b21b6; }
+.cat-tabla { background: #dbeafe; color: #1e40af; }
+.cat-columna { background: #e0f2fe; color: #075985; }
+.cat-indice { background: #fce7f3; color: #9d174d; }
+
+/* ---------- Código generado ---------- */
+.lista-archivos .list-group-item { font-family: var(--mono); font-size: .8rem; padding: .45rem .7rem; }
+.lista-archivos .list-group-item.active { background: var(--azul); border-color: var(--azul); }
+.cabecera-archivo { display: flex; justify-content: space-between; align-items: center; background: #1e293b; color: #e2e8f0; font-family: var(--mono); font-size: .8rem; padding: .4rem .7rem; border-radius: 8px 8px 0 0; }
+pre.codigo { background: #fbfcfe; border: 1px solid var(--borde); border-radius: 0 0 8px 8px; max-height: 620px; overflow: auto; font-size: .8rem; margin: 0; }
+pre.codigo code.hljs { background: transparent; padding: .8rem 1rem; }
+.card pre.codigo { border: 0; border-top: 1px solid var(--borde); }
+
+/* ---------- Diagrama entidad-relación ---------- */
+.diagrama-er { background: #fff; border: 1px solid var(--borde); border-radius: 8px; padding: .8rem; overflow: auto; max-height: 720px; }
+.diagrama-er svg { max-width: 100%; height: auto; }
+
+/* ---------- Editor de código ---------- */
+.editor-codigo { display: flex; background: #0f172a; border-radius: 10px; overflow: hidden; border: 1px solid #1e293b; height: 440px; }
+.editor-codigo.solo-lectura { height: 320px; }
+.editor-lineas, .editor-texto { font-family: var(--mono); font-size: 13.5px; line-height: 21px; padding: 12px 0; margin: 0; }
+.editor-lineas { width: 52px; flex: 0 0 52px; text-align: right; padding-right: 10px; color: #64748b; background: #0b1222; overflow: hidden; user-select: none; border-right: 1px solid #1e293b; }
+.editor-lineas .error { color: #fff; background: #b91c1c; display: inline-block; width: 100%; padding-right: 2px; border-radius: 3px; }
+.editor-texto { flex: 1; border: 0; outline: none; resize: none; background: transparent; color: #e2e8f0; padding-left: 14px; padding-right: 14px; white-space: pre; overflow: auto; tab-size: 4; caret-color: #fbbf24; }
+.editor-texto::selection { background: #334155; }
+
+/* ---------- Referencia del lenguaje ---------- */
+.gramatica { background: #0f172a; color: #e2e8f0; font-size: .82rem; border-radius: 0 0 10px 10px; }

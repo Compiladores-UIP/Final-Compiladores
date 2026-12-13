@@ -1,0 +1,293 @@
+@using System.Text.Json
+@using CompiladorEsquemasBD.Web.Services
+@model ResultadoCompleto
+@*
+    Muestra el resultado completo: estado, fases, diagnósticos, tokens, AST,
+    tabla de símbolos, scripts SQL, diagrama ER, ejecución en SQLite y relaciones.
+    ViewData["UrlDescarga"] (opcional): enlace para descargar el .zip.
+*@
+@{
+    var r = Model.Compilacion;
+    var ejecucion = Model.Ejecucion;
+    var errores = r.Diagnosticos.Ordenados();
+    var tokens = r.TokensSinFin.ToList();
+    var nodos = r.Ast is null ? 0 : CompiladorEsquemasBD.Core.AST.ImpresorAst.ContarNodos(r.Ast);
+    var urlDescarga = ViewData["UrlDescarga"] as string;
+    var scripts = r.Archivos.Where(a => a.Lenguaje == "sql").ToList();
+    var otros = r.Archivos.Where(a => a.Lenguaje != "sql").ToList();
+    var diagrama = r.Archivos.FirstOrDefault(a => a.Ruta == "diagrama_er.mmd")?.Contenido;
+    string N(int n, string s, string p) => $"{n} {(n == 1 ? s : p)}";
+    string ClaseFase(EstadoFase e) => e switch
+    {
+        EstadoFase.Exitosa => "ok",
+        EstadoFase.ConAdvertencias => "adv",
+        EstadoFase.ConErrores => "err",
+        _ => "omitida"
+    };
+}
+
+<section class="resultado mt-4">
+    <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+        @if (r.Exitosa)
+        {
+            <span class="estado estado-ok">✔ Compilación exitosa</span>
+        }
+        else
+        {
+            <span class="estado estado-err">✖ Compilación fallida</span>
+        }
+        <span class="text-muted small">@N(r.CantidadErrores, "error", "errores") · @N(r.CantidadAdvertencias, "advertencia", "advertencias") · @r.DuracionTotalMs.ToString("0.0") ms</span>
+        @if (r.Exitosa && urlDescarga is not null)
+        {
+            <a class="btn btn-success btn-sm ms-auto" href="@urlDescarga">⬇ Descargar scripts (@(r.NombreProyecto).zip)</a>
+        }
+    </div>
+
+    <div class="row g-2 mb-3 metricas">
+        <div class="col-6 col-md-2"><div class="metrica"><span>@tokens.Count</span>tokens</div></div>
+        <div class="col-6 col-md-2"><div class="metrica"><span>@nodos</span>nodos AST</div></div>
+        <div class="col-6 col-md-2"><div class="metrica"><span>@(r.TablaSimbolos?.Cantidad ?? 0)</span>símbolos</div></div>
+        <div class="col-6 col-md-2"><div class="metrica"><span>@(r.Ast?.Tablas.Count ?? 0)</span>tablas</div></div>
+        <div class="col-6 col-md-2"><div class="metrica"><span>@r.Relaciones.Count</span>relaciones</div></div>
+        <div class="col-6 col-md-2"><div class="metrica"><span>@(r.Modelo?.CantidadRestricciones ?? 0)</span>restricciones</div></div>
+    </div>
+
+    <div class="tuberia mb-4">
+        @{ var paso = 1; }
+        @foreach (var fase in r.Fases)
+        {
+            <div class="fase fase-@ClaseFase(fase.Estado)">
+                <div class="fase-titulo"><span class="fase-num">@(paso++)</span> @fase.Nombre</div>
+                <div class="fase-estado">@fase.EstadoTexto @if (fase.Estado != EstadoFase.Omitida) { <small>· @fase.DuracionMs.ToString("0.00") ms</small> }</div>
+                <div class="fase-detalle">@fase.Detalle</div>
+            </div>
+        }
+        @if (ejecucion is null)
+        {
+            <div class="fase fase-omitida">
+                <div class="fase-titulo"><span class="fase-num">5</span> Ejecución en SQLite</div>
+                <div class="fase-estado">Omitida</div>
+                <div class="fase-detalle">Solo se ejecuta si no hay errores</div>
+            </div>
+        }
+        else
+        {
+            <div class="fase fase-@(ejecucion.Exitosa ? "ok" : "err")">
+                <div class="fase-titulo"><span class="fase-num">5</span> Ejecución en SQLite</div>
+                <div class="fase-estado">@(ejecucion.Exitosa ? "Exitosa" : "Con errores") <small>· @ejecucion.DuracionMs.ToString("0.00") ms</small></div>
+                <div class="fase-detalle">@N(ejecucion.Tablas.Count, "tabla", "tablas") y @N(ejecucion.TotalLlavesForaneas, "llave foránea creada", "llaves foráneas creadas")</div>
+            </div>
+        }
+    </div>
+
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-diagnosticos" type="button">Diagnósticos <span class="badge @(r.CantidadErrores > 0 ? "text-bg-danger" : "text-bg-secondary")">@errores.Count</span></button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-tokens" type="button">Tokens <span class="badge text-bg-secondary">@tokens.Count</span></button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-ast" type="button">AST</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-simbolos" type="button" @(r.TablaSimbolos is null ? "disabled" : "")>Tabla de símbolos</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-codigo" type="button" @(r.Archivos.Count == 0 ? "disabled" : "")>Scripts SQL <span class="badge text-bg-secondary">@scripts.Count</span></button></li>
+        <li class="nav-item"><button class="nav-link" id="boton-er" data-bs-toggle="tab" data-bs-target="#tab-er" type="button" @(diagrama is null ? "disabled" : "")>Diagrama ER</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-ejecucion" type="button" @(ejecucion is null ? "disabled" : "")>Ejecución</button></li>
+    </ul>
+
+    <div class="tab-content panel-pestanas">
+        @* ---------------- Diagnósticos ---------------- *@
+        <div class="tab-pane fade show active" id="tab-diagnosticos" role="tabpanel">
+            @if (errores.Count == 0)
+            {
+                <p class="text-success mb-0">Sin errores ni advertencias: el esquema es léxica, sintáctica y semánticamente correcto.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle tabla-diagnosticos mb-0">
+                        <thead><tr><th>Código</th><th>Tipo</th><th>Fase</th><th>Posición</th><th>Mensaje</th></tr></thead>
+                        <tbody>
+                            @foreach (var d in errores)
+                            {
+                                var clase = d.Severidad == Severidad.Error ? "danger" : d.Severidad == Severidad.Advertencia ? "warning" : "info";
+                                <tr class="fila-diagnostico" data-linea="@d.Linea" title="Clic para ir a la línea en el editor">
+                                    <td><code>@d.Codigo</code></td>
+                                    <td><span class="badge text-bg-@clase">@d.SeveridadTexto</span></td>
+                                    <td>@d.FaseTexto</td>
+                                    <td class="text-nowrap">L@(d.Linea):C@(d.Columna)</td>
+                                    <td>
+                                        @d.Mensaje
+                                        @if (d.Sugerencia is not null)
+                                        {
+                                            <div class="sugerencia">💡 @d.Sugerencia</div>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+
+        @* ---------------- Tokens ---------------- *@
+        <div class="tab-pane fade" id="tab-tokens" role="tabpanel">
+            <div class="table-responsive tabla-scroll">
+                <table class="table table-sm table-striped mb-0">
+                    <thead><tr><th>#</th><th>Token</th><th>Lexema</th><th>Categoría</th><th>Línea</th><th>Columna</th></tr></thead>
+                    <tbody>
+                        @{ var i = 1; }
+                        @foreach (var t in tokens)
+                        {
+                            <tr>
+                                <td class="text-muted">@(i++)</td>
+                                <td><code class="token">@t.NombreToken</code></td>
+                                <td><code>@t.Lexema</code></td>
+                                <td>@t.Categoria</td>
+                                <td>@t.Linea</td>
+                                <td>@t.Columna</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        @* ---------------- AST ---------------- *@
+        <div class="tab-pane fade" id="tab-ast" role="tabpanel">
+            @if (r.Ast is not null)
+            {
+                <div class="row">
+                    <div class="col-lg-7">
+                        <ul class="arbol">
+                            <partial name="_NodoAst" model="r.Ast" />
+                        </ul>
+                    </div>
+                    <div class="col-lg-5">
+                        <p class="text-muted small mb-1">Representación en texto:</p>
+                        <pre class="ast-texto">@r.AstTexto</pre>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @* ---------------- Tabla de símbolos ---------------- *@
+        <div class="tab-pane fade" id="tab-simbolos" role="tabpanel">
+            @if (r.TablaSimbolos is not null)
+            {
+                @foreach (var ambito in r.TablaSimbolos.Ambitos)
+                {
+                    <h6 class="ambito">Ámbito: @ambito.Nombre <small class="text-muted">(nivel @ambito.Nivel@(ambito.Padre is null ? "" : $", padre: {ambito.Padre.Nombre}"))</small></h6>
+                    <div class="table-responsive">
+                        <table class="table table-sm mb-3">
+                            <thead><tr><th>Nombre</th><th>Categoría</th><th>Tipo</th><th>Posición</th><th>Atributos</th></tr></thead>
+                            <tbody>
+                                @foreach (var s in ambito.Simbolos)
+                                {
+                                    <tr>
+                                        <td><code>@s.Nombre</code></td>
+                                        <td><span class="badge cat-@s.Categoria.ToString().ToLowerInvariant()">@s.CategoriaTexto</span></td>
+                                        <td>@s.Tipo</td>
+                                        <td>@s.Linea:@s.Columna</td>
+                                        <td class="small">@s.AtributosTexto</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            }
+        </div>
+
+        @* ---------------- Scripts SQL y documentos ---------------- *@
+        <div class="tab-pane fade" id="tab-codigo" role="tabpanel">
+            @if (r.Archivos.Count > 0)
+            {
+                <div class="row g-3">
+                    <div class="col-lg-3">
+                        <div class="list-group lista-archivos" role="tablist">
+                            @for (var k = 0; k < r.Archivos.Count; k++)
+                            {
+                                var a = r.Archivos[k];
+                                <a class="list-group-item list-group-item-action @(k == 0 ? "active" : "")" data-bs-toggle="list" href="#archivo-@k" role="tab">
+                                    <span class="d-block fw-semibold">@a.Titulo</span>
+                                    <span class="small opacity-75">@a.Ruta · @a.Lineas líneas</span>
+                                </a>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-lg-9">
+                        <div class="tab-content">
+                            @for (var k = 0; k < r.Archivos.Count; k++)
+                            {
+                                var a = r.Archivos[k];
+                                <div class="tab-pane fade @(k == 0 ? "show active" : "")" id="archivo-@k" role="tabpanel">
+                                    <div class="cabecera-archivo"><span>@r.NombreProyecto/@a.Ruta</span><button type="button" class="btn btn-sm btn-outline-light btn-copiar" data-copiar="#codigo-@k">Copiar</button></div>
+                                    <pre class="codigo"><code id="codigo-@k" class="language-@a.Lenguaje">@a.Contenido</code></pre>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @* ---------------- Diagrama entidad-relación ---------------- *@
+        <div class="tab-pane fade" id="tab-er" role="tabpanel">
+            @if (diagrama is not null && r.Modelo is not null)
+            {
+                <div class="row g-3">
+                    <div class="col-xl-8">
+                        <div id="diagrama-er" class="diagrama-er"><p class="text-muted small">Dibujando el diagrama…</p></div>
+                    </div>
+                    <div class="col-xl-4">
+                        <h6 class="ambito">Relaciones</h6>
+                        <table class="table table-sm">
+                            <thead><tr><th>Tabla padre</th><th>Tabla hija (FK)</th><th>Tipo</th><th>Al borrar</th></tr></thead>
+                            <tbody>
+                                @foreach (var fk in r.Relaciones)
+                                {
+                                    <tr>
+                                        <td>@fk.TablaDestino.Nombre.@fk.ColumnaDestino.Nombre</td>
+                                        <td>@fk.Tabla.Nombre.@fk.Columna.Nombre</td>
+                                        <td><span class="badge text-bg-light border">@fk.Cardinalidad</span></td>
+                                        <td class="small">@(fk.EnBorrar?.ToString().ToUpperInvariant() ?? "—")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                        <p class="small text-muted mb-1">Orden de creación:</p>
+                        <p class="small">@string.Join(" → ", r.Modelo.OrdenCreacion.Select(t => t.Nombre))</p>
+                    </div>
+                </div>
+                <script>window.diagramaEr = @Html.Raw(JsonSerializer.Serialize(diagrama));</script>
+            }
+        </div>
+
+        @* ---------------- Ejecución ---------------- *@
+        <div class="tab-pane fade" id="tab-ejecucion" role="tabpanel">
+            @if (ejecucion is not null)
+            {
+                @if (ejecucion.Exitosa)
+                {
+                    <p class="text-success">✔ El script <code>sqlite.sql</code> se ejecutó sin errores en una base SQLite en memoria. Estas son las tablas que quedaron creadas, leídas del catálogo de la base de datos:</p>
+                }
+                else
+                {
+                    <p class="text-danger">✖ Error al ejecutar el script: @ejecucion.Error</p>
+                }
+                <table class="table table-sm align-middle mb-0">
+                    <thead><tr><th>Tabla creada</th><th class="text-end">Columnas</th><th class="text-end">Índices</th><th class="text-end">FK</th><th>Llaves foráneas</th></tr></thead>
+                    <tbody>
+                        @foreach (var t in ejecucion.Tablas)
+                        {
+                            <tr>
+                                <td><code>@t.Nombre</code></td>
+                                <td class="text-end">@t.Columnas</td>
+                                <td class="text-end">@t.Indices</td>
+                                <td class="text-end">@t.LlavesForaneas</td>
+                                <td class="small">@t.Referencias</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</section>

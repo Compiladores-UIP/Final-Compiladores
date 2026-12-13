@@ -1,0 +1,6 @@
+@model (string Nombre, string Valor, string LineasError)
+@* Editor de código con números de línea. Model: (nombre del campo, contenido, líneas con error "3,7"). *@
+<div class="editor-codigo" data-errores="@Model.LineasError">
+    <pre class="editor-lineas" aria-hidden="true"></pre>
+    <textarea name="@Model.Nombre" id="@Model.Nombre" class="editor-texto" spellcheck="false" autocomplete="off" wrap="off">@Model.Valor</textarea>
+</div>

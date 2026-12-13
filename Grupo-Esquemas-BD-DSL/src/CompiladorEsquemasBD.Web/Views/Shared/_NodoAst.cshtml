@@ -1,0 +1,24 @@
+@model CompiladorEsquemasBD.Core.AST.NodoAst
+@* Nodo del AST, dibujado de forma recursiva. *@
+@{
+    var hijos = Model.Hijos.ToList();
+    var tipo = Model.GetType().Name.Replace("Nodo", "").ToLowerInvariant();
+}
+<li>
+    @if (hijos.Count > 0)
+    {
+        <details open>
+            <summary><span class="nodo nodo-@tipo">@Model.Etiqueta</span> <small class="pos">@Model.Linea:@Model.Columna</small></summary>
+            <ul>
+                @foreach (var hijo in hijos)
+                {
+                    <partial name="_NodoAst" model="hijo" />
+                }
+            </ul>
+        </details>
+    }
+    else
+    {
+        <span class="nodo nodo-@tipo">@Model.Etiqueta</span> <small class="pos">@Model.Linea:@Model.Columna</small>
+    }
+</li>

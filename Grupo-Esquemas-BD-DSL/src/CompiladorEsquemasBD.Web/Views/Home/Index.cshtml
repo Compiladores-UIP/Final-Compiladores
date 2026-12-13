@@ -1,0 +1,82 @@
+@model InicioViewModel
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<section class="portada mb-4">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <p class="etiqueta-curso">Compiladores · Proyecto Final · Proyecto 3</p>
+            <h1>Compilador de esquemas de base de datos</h1>
+            <p class="lead">
+                <strong>EsquemaDSL</strong> es un lenguaje de dominio específico para describir tablas, columnas,
+                llaves primarias y foráneas, relaciones y restricciones. El compilador lo analiza en cuatro fases y genera
+                <strong>scripts SQL</strong> para SQL Server, MySQL, PostgreSQL y SQLite, además del diagrama entidad-relación
+                y el diccionario de datos. Al final ejecuta el script en SQLite para comprobar que funciona.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-primary" asp-controller="Compilador" asp-action="Index">Abrir el editor</a>
+                <a class="btn btn-outline-primary" asp-controller="Esquemas" asp-action="Crear">Nuevo esquema</a>
+                <a class="btn btn-outline-secondary" asp-controller="Home" asp-action="Lenguaje">Ver la gramática</a>
+            </div>
+        </div>
+        <div class="col-lg-5">
+<pre class="codigo-portada"><code class="language-esquemadsl">BASEDATOS Tienda { MOTOR POSTGRESQL }
+
+TABLA Cliente {
+    Id: ENTERO PK AUTOINCREMENTO
+    Email: TEXTO(150) NO_NULO UNICO
+}
+
+TABLA Pedido {
+    Id: ENTERO PK AUTOINCREMENTO
+    ClienteId: ENTERO NO_NULO FK(Cliente) EN_BORRAR CASCADA
+    Total: DECIMAL(10, 2) DEFECTO 0 VERIFICAR(>= 0)
+}</code></pre>
+        </div>
+    </div>
+</section>
+
+<div class="tuberia tuberia-inicio mb-4">
+    <div class="fase"><div class="fase-titulo"><span class="fase-num">0</span> Código fuente</div><div class="fase-detalle">Archivo .esq escrito en EsquemaDSL</div></div>
+    <div class="fase"><div class="fase-titulo"><span class="fase-num">1</span> Análisis léxico</div><div class="fase-detalle">Autómata que produce tokens con línea y columna</div></div>
+    <div class="fase"><div class="fase-titulo"><span class="fase-num">2</span> Análisis sintáctico</div><div class="fase-detalle">Parser descendente recursivo LL(1) → AST</div></div>
+    <div class="fase"><div class="fase-titulo"><span class="fase-num">3</span> Análisis semántico</div><div class="fase-detalle">Tabla de símbolos, tipos, llaves y relaciones → modelo intermedio</div></div>
+    <div class="fase"><div class="fase-titulo"><span class="fase-num">4</span> Generación</div><div class="fase-detalle">Scripts SQL para 4 motores, diagrama ER y diccionario</div></div>
+    <div class="fase"><div class="fase-titulo"><span class="fase-num">5</span> Ejecución</div><div class="fase-detalle">El script SQLite se ejecuta y se lee el catálogo</div></div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3"><div class="tarjeta-metrica"><span class="valor">@Model.TotalEsquemas</span><span class="nombre">Esquemas guardados</span></div></div>
+    <div class="col-6 col-lg-3"><div class="tarjeta-metrica"><span class="valor">@Model.TotalCompilaciones</span><span class="nombre">Compilaciones registradas</span></div></div>
+    <div class="col-6 col-lg-3"><div class="tarjeta-metrica"><span class="valor">@Model.PorcentajeExito.ToString("0")%</span><span class="nombre">Compilaciones exitosas</span></div></div>
+    <div class="col-6 col-lg-3"><div class="tarjeta-metrica"><span class="valor">@Model.TotalTablas</span><span class="nombre">Tablas generadas</span></div></div>
+</div>
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span class="fw-semibold">Últimas compilaciones</span>
+        <a class="small" asp-controller="Compilaciones" asp-action="Index">Ver historial completo →</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>#</th><th>Esquema</th><th>Fecha</th><th>Resultado</th><th class="text-end">Tokens</th><th class="text-end">Errores</th><th class="text-end">Tablas</th><th class="text-end">Relaciones</th><th></th></tr></thead>
+            <tbody>
+                @foreach (var c in Model.UltimasCompilaciones)
+                {
+                    <tr>
+                        <td class="text-muted">@c.Id</td>
+                        <td>@(c.EsquemaBD?.Nombre ?? "—")</td>
+                        <td class="small">@c.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@if (c.Exitosa) { <span class="badge text-bg-success">Exitosa</span> } else { <span class="badge text-bg-danger">Con errores</span> }</td>
+                        <td class="text-end">@c.CantidadTokens</td>
+                        <td class="text-end">@c.CantidadErrores</td>
+                        <td class="text-end">@c.CantidadTablas</td>
+                        <td class="text-end">@c.CantidadRelaciones</td>
+                        <td class="text-end"><a class="btn btn-sm btn-outline-primary" asp-controller="Compilaciones" asp-action="Detalle" asp-route-id="@c.Id">Ver fases</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
