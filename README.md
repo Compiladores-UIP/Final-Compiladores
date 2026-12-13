@@ -31,5 +31,5 @@ Cinco grupos aplicaron técnicas de compilación a problemas distintos. Un lengu
 - **Forja.** Define un recurso y sigue el recorrido desde su compilación hasta las operaciones de la API. [Abrir el estudio de Forja](https://forja-eight-mu.vercel.app/estudio)
 - **Byte Wars.** Edita un programa BWL y observa cómo sus instrucciones controlan la nave. [Abrir Byte Wars](https://bytewars.zachrissondev.com/)
 - **MVC DSL.** Generador MVC desde DSL. [Abri MVC DSL](https://grupo-5-mvc-dsl.vercel.app/)
-- **BD DSL.** Transforma un lenguaje DSL en código SQL para generar automáticamente tablas, relaciones y restricciones de bases de datos. [Abri BD DSL](https://grupo-5-mvc-dsl.vercel.app/)
+- **BD DSL.** Transforma un lenguaje DSL en código SQL para generar automáticamente tablas, relaciones y restricciones de bases de datos. [Abri BD DSL](https://esquema-bd.vercel.app/)
 - **Redes DSL.** Traduce un DSL de redes a configuración Cisco IOS y JSON. [Abri Redes DSL](https://dj6qhxkl-5170.use2.devtunnels.ms/)
