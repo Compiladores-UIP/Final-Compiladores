@@ -5,7 +5,7 @@
 <p align="center">
   <a href="#los-proyectos">Los proyectos</a> ·
   <a href="#demos-en-línea">Demos en línea</a> ·
-  <a href="#abrir-la-web">Abrir la web</a>
+  <a href="https://compiladores-uip.github.io/Final-Compiladores/">Abrir la web</a>
 </p>
 
 <p align="center">
@@ -23,6 +23,8 @@ Cinco grupos aplicaron técnicas de compilación a problemas distintos. Un lengu
 | **03** | [Generador BD desde DSL](https://github.com/Compiladores-UIP/Final-Compiladores/blob/main/Grupo-Esquemas-BD-DSL/README.md) | Transforma un lenguaje DSL en código SQL para generar automáticamente tablas, relaciones y restricciones de bases de datos. | Ana Vallarino y Josimar |
 | **04** | [Byte Wars · Mini máquina virtual](Grupo-ByteWars_ByteCode/ByteWars_ByteCode/README.md) | Compila programas BWL a bytecode. Una máquina virtual ejecuta las instrucciones que controlan una nave en un juego 2D. | Karen Arauz y Carlos Zachrisson |
 | **05** | [Generador MVC desde DSL](Grupo-5-MVC-DSL/README.md) | Genera modelos, controladores y vistas de una aplicación Flask a partir de un esquema. | Alonso Pinzón, Miguel Mes y Carlos Contreras |
+| **06** | Landing | Landing Page. | Franklin Leon |
+| **07** | Administrador | Administrador de los proyectos. | Jose Gutierrez |
 
 ## Demos en línea
 
