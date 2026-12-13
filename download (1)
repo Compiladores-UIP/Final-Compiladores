@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+**/.vs/
+**/*.db
+docs/
+ejemplos/salidas/
+tests/
+database/
