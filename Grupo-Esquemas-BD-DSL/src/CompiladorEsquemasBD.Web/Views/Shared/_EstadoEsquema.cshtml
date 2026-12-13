@@ -1,0 +1,11 @@
+@model string
+@{
+    var clase = Model switch
+    {
+        EstadosEsquema.Exitosa => "text-bg-success",
+        EstadosEsquema.ConAdvertencias => "text-bg-warning",
+        EstadosEsquema.ConErrores => "text-bg-danger",
+        _ => "text-bg-secondary"
+    };
+}
+<span class="badge @clase">@Model</span>

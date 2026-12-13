@@ -1,0 +1,67 @@
+@model List<Compilacion>
+@{
+    ViewData["Title"] = "Historial de compilaciones";
+    var filtro = ViewData["Resultado"] as string;
+    string Activo(string? f) => filtro == f ? "active" : "";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div>
+        <h1 class="h3 mb-1">Historial de compilaciones</h1>
+        <p class="text-muted mb-0">Cada compilación guarda una copia del código, sus métricas, diagnósticos, el script SQL y las tablas generadas.</p>
+    </div>
+    <div class="btn-group">
+        <a class="btn btn-outline-secondary @Activo(null)" asp-action="Index">Todas</a>
+        <a class="btn btn-outline-success @Activo("exitosas")" asp-action="Index" asp-route-resultado="exitosas">Exitosas</a>
+        <a class="btn btn-outline-danger @Activo("fallidas")" asp-action="Index" asp-route-resultado="fallidas">Con errores</a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>#</th><th>Esquema</th><th>Fecha</th><th>Resultado</th>
+                    <th class="text-end">Tokens</th><th class="text-end">Errores</th><th class="text-end">Advert.</th>
+                    <th class="text-end">Tablas</th><th class="text-end">Relac.</th><th class="text-center">Ejecución</th><th class="text-end">Tiempo</th><th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr><td colspan="12" class="text-center text-muted py-4">No hay compilaciones registradas.</td></tr>
+                }
+                @foreach (var c in Model)
+                {
+                    <tr>
+                        <td class="text-muted">@c.Id</td>
+                        <td>
+                            @if (c.EsquemaBD is not null)
+                            {
+                                <a asp-controller="Esquemas" asp-action="Detalle" asp-route-id="@c.EsquemaBDId">@c.EsquemaBD.Nombre</a>
+                            }
+                        </td>
+                        <td class="small text-nowrap">@c.Fecha.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                        <td>@if (c.Exitosa) { <span class="badge text-bg-success">Exitosa</span> } else { <span class="badge text-bg-danger">Con errores</span> }</td>
+                        <td class="text-end">@c.CantidadTokens</td>
+                        <td class="text-end">@c.CantidadErrores</td>
+                        <td class="text-end">@c.CantidadAdvertencias</td>
+                        <td class="text-end">@c.CantidadTablas</td>
+                        <td class="text-end">@c.CantidadRelaciones</td>
+                        <td class="text-center">@(c.EjecucionValidada switch { true => "✔", false => "✖", _ => "—" })</td>
+                        <td class="text-end small">@c.DuracionMs.ToString("0.0") ms</td>
+                        <td class="text-end text-nowrap">
+                            <a class="btn btn-sm btn-outline-primary" asp-action="Detalle" asp-route-id="@c.Id">Ver fases</a>
+                            @if (c.Exitosa)
+                            {
+                                <a class="btn btn-sm btn-outline-success" asp-action="Descargar" asp-route-id="@c.Id">.zip</a>
+                            }
+                            <a class="btn btn-sm btn-outline-danger" asp-action="Eliminar" asp-route-id="@c.Id">Eliminar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

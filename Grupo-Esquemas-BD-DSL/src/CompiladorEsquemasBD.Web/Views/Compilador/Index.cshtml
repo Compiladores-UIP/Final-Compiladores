@@ -1,0 +1,47 @@
+@model EditorViewModel
+@{
+    ViewData["Title"] = "Editor";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div>
+        <h1 class="h3 mb-1">Editor del compilador</h1>
+        <p class="text-muted mb-0">Escriba un esquema en EsquemaDSL y compílelo para ver cada fase, los scripts SQL y el diagrama entidad-relación.</p>
+    </div>
+    <form method="get" asp-action="Index" class="d-flex gap-2 align-items-center">
+        <label for="ejemplo" class="small text-muted text-nowrap">Cargar ejemplo</label>
+        <select id="ejemplo" name="ejemplo" class="form-select form-select-sm" onchange="this.form.submit()">
+            @foreach (var e in Model.Ejemplos)
+            {
+                if (e.Nombre == Model.Ejemplo)
+                {
+                    <option value="@e.Nombre" selected>@e.Titulo</option>
+                }
+                else
+                {
+                    <option value="@e.Nombre">@e.Titulo</option>
+                }
+            }
+        </select>
+    </form>
+</div>
+
+<form method="post" asp-action="Index" id="form-editor">
+    <input type="hidden" asp-for="Ejemplo" />
+    @await Html.PartialAsync("_Editor", ("Codigo", Model.Codigo, Model.LineasConError))
+
+    <div class="d-flex flex-wrap gap-2 mt-3 align-items-center">
+        <button type="submit" class="btn btn-primary">▶ Compilar</button>
+        <button type="submit" class="btn btn-outline-success" formaction="@Url.Action("Descargar")">⬇ Compilar y descargar .zip</button>
+        <div class="input-group input-group-sm ms-lg-auto" style="max-width: 420px">
+            <input asp-for="NombreGuardar" class="form-control" placeholder="Nombre para guardar (opcional)" />
+            <button type="submit" class="btn btn-outline-primary" formaction="@Url.Action("Guardar")">Guardar como esquema</button>
+        </div>
+    </div>
+    <p class="small text-muted mt-2 mb-0">Atajos: <kbd>Ctrl</kbd>+<kbd>Enter</kbd> compila · <kbd>Tab</kbd> inserta 4 espacios · clic en un error para ir a su línea.</p>
+</form>
+
+@if (Model.Resultado is not null)
+{
+    <partial name="_ResultadoCompilacion" model="Model.Resultado" />
+}

@@ -1,0 +1,32 @@
+@model EsquemaBD
+@* Campos comunes de Crear y Editar. *@
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="Nombre" class="form-label"></label>
+        <input asp-for="Nombre" class="form-control" placeholder="Ej.: Biblioteca" />
+        <span asp-validation-for="Nombre" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Autor" class="form-label"></label>
+        <input asp-for="Autor" class="form-control" placeholder="Ej.: Ana Vallarino" />
+        <span asp-validation-for="Autor" class="text-danger small"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Descripcion" class="form-label"></label>
+        <input asp-for="Descripcion" class="form-control" placeholder="¿Qué información guarda esta base de datos?" />
+        <span asp-validation-for="Descripcion" class="text-danger small"></span>
+    </div>
+    <div class="col-12">
+        <label for="CodigoFuente" class="form-label">Código fuente (EsquemaDSL)</label>
+        @await Html.PartialAsync("_Editor", ("CodigoFuente", Model.CodigoFuente, ""))
+        <span asp-validation-for="CodigoFuente" class="text-danger small"></span>
+    </div>
+</div>
+
+<div class="d-flex flex-wrap gap-2 mt-3">
+    <button type="submit" name="accion" value="guardar" class="btn btn-primary">Guardar</button>
+    <button type="submit" name="accion" value="compilar" class="btn btn-success">Guardar y compilar</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</div>

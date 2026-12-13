@@ -1,0 +1,44 @@
+erDiagram
+    EsquemasBD ||--o{ Compilaciones : "EsquemaBDId"
+    Compilaciones ||--o{ TablasGeneradas : "CompilacionId"
+    EsquemasBD {
+        ENTERO Id PK
+        TEXTO Nombre UK "NO NULO"
+        TEXTO Descripcion
+        TEXTO Autor
+        TEXTO_LARGO CodigoFuente "NO NULO"
+        TEXTO Estado "NO NULO"
+        FECHAHORA FechaCreacion "NO NULO"
+        FECHAHORA FechaModificacion "NO NULO"
+        FECHAHORA UltimaCompilacion
+    }
+    Compilaciones {
+        ENTERO Id PK
+        ENTERO EsquemaBDId FK "NO NULO"
+        FECHAHORA Fecha "NO NULO"
+        BOOLEANO Exitosa "NO NULO"
+        TEXTO NombreBaseDatos "NO NULO"
+        ENTERO CantidadTokens "NO NULO"
+        ENTERO CantidadErrores "NO NULO"
+        ENTERO CantidadAdvertencias "NO NULO"
+        ENTERO CantidadTablas "NO NULO"
+        ENTERO CantidadRelaciones "NO NULO"
+        ENTERO CantidadRestricciones "NO NULO"
+        ENTERO CantidadIndices "NO NULO"
+        REAL DuracionMs "NO NULO"
+        BOOLEANO EjecucionValidada
+        TEXTO_LARGO CodigoFuente "NO NULO"
+        TEXTO_LARGO ScriptGenerado
+        TEXTO MotorScript
+        TEXTO_LARGO Mensajes
+    }
+    TablasGeneradas {
+        ENTERO Id PK
+        ENTERO CompilacionId FK "NO NULO"
+        TEXTO Nombre "NO NULO"
+        ENTERO Columnas "NO NULO"
+        TEXTO LlavePrimaria "NO NULO"
+        ENTERO LlavesForaneas "NO NULO"
+        ENTERO Restricciones "NO NULO"
+        TEXTO Referencias
+    }

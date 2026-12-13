@@ -1,0 +1,11 @@
+@model EsquemaBD
+@{
+    ViewData["Title"] = "Nuevo esquema";
+}
+
+<nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a asp-action="Index">Esquemas</a></li><li class="breadcrumb-item active">Nuevo</li></ol></nav>
+<h1 class="h3 mb-3">Nuevo esquema de base de datos</h1>
+
+<form asp-action="Crear" method="post">
+    <partial name="_Formulario" model="Model" />
+</form>

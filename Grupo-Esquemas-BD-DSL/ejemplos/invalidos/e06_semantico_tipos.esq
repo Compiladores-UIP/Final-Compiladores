@@ -1,0 +1,8 @@
+// Error semántico: tipo inexistente y parámetros de tipo inválidos
+// ESPERADO: SEM003, SEM007
+TABLA Producto {
+    Id: ENTERO PK
+    Nombre: VARCHAR(50)
+    Precio: DECIMAL(5, 8)
+    Cantidad: ENTERO(10)
+}

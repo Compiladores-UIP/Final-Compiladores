@@ -1,0 +1,14 @@
+// Error semántico: tabla referenciada inexistente, columna que no es clave, tipos incompatibles y FK no deducible
+// ESPERADO: SEM008, SEM009, SEM010, SEM011
+TABLA Cliente {
+    Id: ENTERO PK
+    Correo: TEXTO(150)
+}
+
+TABLA Pedido {
+    Id: ENTERO PK
+    ClienteId: ENTERO FK(Clientes)
+    CorreoCliente: TEXTO(150) FK(Cliente.Correo)
+    ClienteCodigo: TEXTO(10) FK(Cliente)
+    VendedorId: ENTERO FK
+}

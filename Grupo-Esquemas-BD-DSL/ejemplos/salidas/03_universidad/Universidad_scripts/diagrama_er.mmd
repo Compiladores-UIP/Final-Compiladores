@@ -1,0 +1,39 @@
+erDiagram
+    Facultad ||--o{ Profesor : "FacultadCodigo"
+    Profesor |o--o{ Curso : "ProfesorId"
+    Curso |o--o{ Curso : "PrerrequisitoId"
+    Estudiante ||--o{ Matricula : "EstudianteId"
+    Curso ||--o{ Matricula : "CursoId"
+    Facultad {
+        CARACTER Codigo PK
+        TEXTO Nombre UK "NO NULO"
+    }
+    Profesor {
+        ENTERO Id PK
+        TEXTO Nombre "NO NULO"
+        TEXTO Correo UK "NO NULO"
+        CARACTER FacultadCodigo FK "NO NULO"
+    }
+    Curso {
+        ENTERO Id PK
+        TEXTO Codigo UK "NO NULO"
+        TEXTO Nombre "NO NULO"
+        ENTERO Creditos "NO NULO"
+        TEXTO_LARGO Descripcion
+        ENTERO ProfesorId FK
+        ENTERO PrerrequisitoId FK
+    }
+    Estudiante {
+        UUID Id PK
+        TEXTO Carnet UK "NO NULO"
+        TEXTO Nombre "NO NULO"
+        FECHA FechaNacimiento "NO NULO"
+        REAL Promedio
+    }
+    Matricula {
+        UUID EstudianteId PK, FK
+        ENTERO CursoId PK, FK
+        TEXTO Periodo PK
+        DECIMAL Nota
+        FECHAHORA FechaMatricula "NO NULO"
+    }

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    Aplicación web (ASP.NET Core MVC): editor del compilador, visualización de
+    las fases (tokens, AST, tabla de símbolos, scripts SQL, diagrama ER, ejecución)
+    y CRUD de esquemas de base de datos e historial con Entity Framework Core.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RollForward>Major</RollForward>
+    <RootNamespace>CompiladorEsquemasBD.Web</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.11" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.11" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.11" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CompiladorEsquemasBD.Core\CompiladorEsquemasBD.Core.csproj" />
+  </ItemGroup>
+
+</Project>

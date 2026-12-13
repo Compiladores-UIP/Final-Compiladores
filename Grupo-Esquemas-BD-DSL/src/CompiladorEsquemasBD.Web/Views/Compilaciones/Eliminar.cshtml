@@ -1,0 +1,21 @@
+@model Compilacion
+@{
+    ViewData["Title"] = "Eliminar compilación";
+}
+
+<nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a asp-action="Index">Historial</a></li><li class="breadcrumb-item active">Eliminar #@Model.Id</li></ol></nav>
+
+<div class="card border-danger" style="max-width: 640px">
+    <div class="card-header text-bg-danger fw-semibold">¿Eliminar la compilación #@Model.Id?</div>
+    <div class="card-body">
+        <dl class="row mb-3">
+            <dt class="col-4">Esquema</dt><dd class="col-8">@(Model.EsquemaBD?.Nombre ?? "—")</dd>
+            <dt class="col-4">Fecha</dt><dd class="col-8">@Model.Fecha.ToString("dd/MM/yyyy HH:mm:ss")</dd>
+            <dt class="col-4">Resultado</dt><dd class="col-8">@(Model.Exitosa ? "Exitosa" : $"{Model.CantidadErrores} errores")</dd>
+        </dl>
+        <form asp-action="Eliminar" asp-route-id="@Model.Id" method="post" class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+            <a asp-action="Detalle" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>

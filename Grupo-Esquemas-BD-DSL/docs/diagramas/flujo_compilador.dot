@@ -1,0 +1,22 @@
+digraph flujo {
+  graph [rankdir=LR, fontname="DejaVu Sans", nodesep=0.9, ranksep=0.28, pad=0.2];
+  node  [fontname="DejaVu Sans", fontsize=10, color="black"];
+  edge  [color="black", arrowsize=0.7];
+  src  [label="Código fuente\n(.esq)", shape=note];
+  f1   [label="1. Análisis\nléxico", shape=box, style=rounded];
+  tok  [label="Tokens", shape=parallelogram];
+  f2   [label="2. Análisis\nsintáctico", shape=box, style=rounded];
+  ast  [label="AST", shape=parallelogram];
+  f3   [label="3. Análisis\nsemántico", shape=box, style=rounded];
+  ts   [label="Tabla de\nsímbolos +\nModeloEsquema", shape=parallelogram];
+  f4   [label="4. Generación\nde código", shape=box, style=rounded];
+  out  [label="Scripts SQL x4\ndiagrama ER\ndiccionario", shape=folder];
+  f5   [label="5. Ejecución\n(SQLite)", shape=box, style=rounded];
+  diag [label="ListaDiagnosticos\nerrores y advertencias\ncódigo · línea:columna · sugerencia", shape=box, style="rounded,dashed"];
+  src -> f1 -> tok -> f2 -> ast -> f3 -> ts -> f4 -> out -> f5;
+  {rank=same; ts; diag;}
+  f1 -> diag [style=dashed, arrowsize=0.5, constraint=false];
+  f2 -> diag [style=dashed, arrowsize=0.5, constraint=false];
+  f3 -> diag [style=dashed, arrowsize=0.5, constraint=false];
+  f4 -> diag [style=dashed, arrowsize=0.5, constraint=false];
+}

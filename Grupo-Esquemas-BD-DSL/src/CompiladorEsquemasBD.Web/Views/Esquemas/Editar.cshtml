@@ -1,0 +1,12 @@
+@model EsquemaBD
+@{
+    ViewData["Title"] = "Editar esquema";
+}
+
+<nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a asp-action="Index">Esquemas</a></li><li class="breadcrumb-item"><a asp-action="Detalle" asp-route-id="@Model.Id">@Model.Nombre</a></li><li class="breadcrumb-item active">Editar</li></ol></nav>
+<h1 class="h3 mb-3">Editar esquema</h1>
+
+<form asp-action="Editar" asp-route-id="@Model.Id" method="post">
+    <input type="hidden" asp-for="Id" />
+    <partial name="_Formulario" model="Model" />
+</form>

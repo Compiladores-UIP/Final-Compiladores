@@ -1,0 +1,12 @@
+erDiagram
+    Rol |o--o{ Usuario : "RolId"
+    Usuario {
+        ENTERO Id PK
+        TEXTO Nombre
+        TEXTO Email UK
+        ENTERO RolId FK
+    }
+    Rol {
+        ENTERO Id PK
+        TEXTO Nombre
+    }

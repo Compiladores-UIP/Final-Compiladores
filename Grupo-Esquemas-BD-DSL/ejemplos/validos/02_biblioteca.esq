@@ -1,0 +1,49 @@
+// Ejemplo 2: Biblioteca con autores, libros, socios y préstamos
+BASEDATOS Biblioteca {
+    DESCRIPCION "Control de libros y préstamos de una biblioteca"
+    MOTOR SQLSERVER
+}
+
+TABLA Autor {
+    Id: ENTERO PK AUTOINCREMENTO
+    Nombre: TEXTO(100) NO_NULO
+    Pais: TEXTO(60)
+}
+
+TABLA Categoria {
+    Id: ENTERO PK AUTOINCREMENTO
+    Nombre: TEXTO(60) NO_NULO UNICO
+}
+
+/* Cada libro tiene un autor obligatorio y una categoría opcional */
+TABLA Libro {
+    Id: ENTERO PK AUTOINCREMENTO
+    Isbn: CARACTER(13) NO_NULO UNICO
+    Titulo: TEXTO(150) NO_NULO
+    Anio: ENTERO VERIFICAR(ENTRE 1450 Y 2100)
+    Precio: DECIMAL(10, 2) NO_NULO DEFECTO 0 VERIFICAR(>= 0)
+    Ejemplares: ENTERO NO_NULO DEFECTO 1 VERIFICAR(>= 0)
+    AutorId: ENTERO NO_NULO FK(Autor.Id) EN_BORRAR RESTRINGIR
+    CategoriaId: ENTERO FK(Categoria) EN_BORRAR NULO
+}
+
+TABLA Socio {
+    Id: ENTERO PK AUTOINCREMENTO
+    Cedula: TEXTO(20) NO_NULO UNICO
+    Nombre: TEXTO(100) NO_NULO
+    Email: TEXTO(150) UNICO
+    Activo: BOOLEANO NO_NULO DEFECTO VERDADERO
+    FechaRegistro: FECHAHORA NO_NULO DEFECTO AHORA
+}
+
+TABLA Prestamo {
+    Id: ENTERO PK AUTOINCREMENTO
+    LibroId: ENTERO NO_NULO FK(Libro) EN_BORRAR CASCADA
+    SocioId: ENTERO NO_NULO FK(Socio) EN_BORRAR CASCADA
+    FechaPrestamo: FECHA NO_NULO DEFECTO AHORA
+    FechaDevolucion: FECHA
+    Estado: TEXTO(15) NO_NULO DEFECTO "PRESTADO" VERIFICAR(EN ("PRESTADO", "DEVUELTO", "ATRASADO"))
+}
+
+INDICE IX_Libro_Titulo EN Libro(Titulo)
+INDICE IX_Prestamo_Socio_Fecha EN Prestamo(SocioId, FechaPrestamo)

@@ -1,0 +1,18 @@
+// Error semántico: tabla sin PK, dos PK, PK de tipo BOOLEANO y AUTOINCREMENTO sobre TEXTO
+// ESPERADO: SEM004, SEM005, SEM006, SEM012
+TABLA Bitacora {
+    Mensaje: TEXTO(200)
+}
+
+TABLA Sesion {
+    Token: TEXTO(64) PK
+    UsuarioId: ENTERO PK
+}
+
+TABLA Bandera {
+    Activa: BOOLEANO PK
+}
+
+TABLA Codigo {
+    Valor: TEXTO(10) PK AUTOINCREMENTO
+}

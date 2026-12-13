@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Compilador de línea de comandos: esqc archivo.esq -o carpeta -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RollForward>Major</RollForward>
+    <AssemblyName>esqc</AssemblyName>
+    <RootNamespace>CompiladorEsquemasBD.Cli</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CompiladorEsquemasBD.Core\CompiladorEsquemasBD.Core.csproj" />
+  </ItemGroup>
+
+</Project>

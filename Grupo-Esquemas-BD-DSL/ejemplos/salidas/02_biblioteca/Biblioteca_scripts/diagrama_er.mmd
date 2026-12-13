@@ -1,0 +1,40 @@
+erDiagram
+    Autor ||--o{ Libro : "AutorId"
+    Categoria |o--o{ Libro : "CategoriaId"
+    Libro ||--o{ Prestamo : "LibroId"
+    Socio ||--o{ Prestamo : "SocioId"
+    Autor {
+        ENTERO Id PK
+        TEXTO Nombre "NO NULO"
+        TEXTO Pais
+    }
+    Categoria {
+        ENTERO Id PK
+        TEXTO Nombre UK "NO NULO"
+    }
+    Libro {
+        ENTERO Id PK
+        CARACTER Isbn UK "NO NULO"
+        TEXTO Titulo "NO NULO"
+        ENTERO Anio
+        DECIMAL Precio "NO NULO"
+        ENTERO Ejemplares "NO NULO"
+        ENTERO AutorId FK "NO NULO"
+        ENTERO CategoriaId FK
+    }
+    Socio {
+        ENTERO Id PK
+        TEXTO Cedula UK "NO NULO"
+        TEXTO Nombre "NO NULO"
+        TEXTO Email UK
+        BOOLEANO Activo "NO NULO"
+        FECHAHORA FechaRegistro "NO NULO"
+    }
+    Prestamo {
+        ENTERO Id PK
+        ENTERO LibroId FK "NO NULO"
+        ENTERO SocioId FK "NO NULO"
+        FECHA FechaPrestamo "NO NULO"
+        FECHA FechaDevolucion
+        TEXTO Estado "NO NULO"
+    }

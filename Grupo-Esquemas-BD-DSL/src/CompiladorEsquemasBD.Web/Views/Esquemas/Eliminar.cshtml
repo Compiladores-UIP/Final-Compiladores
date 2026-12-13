@@ -1,0 +1,24 @@
+@model EsquemaBD
+@{
+    ViewData["Title"] = "Eliminar esquema";
+    var compilaciones = (int)(ViewData["Compilaciones"] ?? 0);
+}
+
+<nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a asp-action="Index">Esquemas</a></li><li class="breadcrumb-item active">Eliminar</li></ol></nav>
+
+<div class="card border-danger" style="max-width: 720px">
+    <div class="card-header text-bg-danger fw-semibold">¿Eliminar este esquema?</div>
+    <div class="card-body">
+        <dl class="row mb-3">
+            <dt class="col-4">Nombre</dt><dd class="col-8">@Model.Nombre</dd>
+            <dt class="col-4">Descripción</dt><dd class="col-8">@(Model.Descripcion ?? "—")</dd>
+            <dt class="col-4">Estado</dt><dd class="col-8"><partial name="_EstadoEsquema" model="Model.Estado" /></dd>
+            <dt class="col-4">Compilaciones</dt><dd class="col-8">@compilaciones</dd>
+        </dl>
+        <p class="text-danger small">Se eliminarán también sus @compilaciones compilaciones del historial y sus tablas registradas. Esta acción no se puede deshacer.</p>
+        <form asp-action="Eliminar" asp-route-id="@Model.Id" method="post" class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+            <a asp-action="Detalle" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>

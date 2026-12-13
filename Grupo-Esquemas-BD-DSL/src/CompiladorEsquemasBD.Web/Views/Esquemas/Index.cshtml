@@ -1,0 +1,81 @@
+@model List<EsquemaBD>
+@{
+    ViewData["Title"] = "Esquemas de base de datos";
+    var conteos = ViewData["Conteos"] as Dictionary<int, int> ?? new();
+    var estados = new[] { EstadosEsquema.SinCompilar, EstadosEsquema.Exitosa, EstadosEsquema.ConAdvertencias, EstadosEsquema.ConErrores };
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div>
+        <h1 class="h3 mb-1">Esquemas de base de datos</h1>
+        <p class="text-muted mb-0">CRUD de los esquemas EsquemaDSL guardados en la base de datos. Cada esquema se puede compilar para generar sus scripts SQL y el resultado queda en el historial.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Crear">+ Nuevo esquema</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <input type="search" name="buscar" value="@ViewData["Buscar"]" class="form-control" placeholder="Buscar por nombre o descripción..." />
+    </div>
+    <div class="col-md-3">
+        <select name="estado" class="form-select">
+            <option value="">Todos los estados</option>
+            @foreach (var e in estados)
+            {
+                if ((ViewData["Estado"] as string) == e)
+                {
+                    <option value="@e" selected>@e</option>
+                }
+                else
+                {
+                    <option value="@e">@e</option>
+                }
+            }
+        </select>
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+        <button class="btn btn-outline-primary flex-grow-1" type="submit">Filtrar</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Limpiar</a>
+    </div>
+</form>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Estado</th>
+                    <th class="text-end">Compilaciones</th>
+                    <th>Modificado</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr><td colspan="6" class="text-center text-muted py-4">No hay esquemas que coincidan con la búsqueda.</td></tr>
+                }
+                @foreach (var d in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold"><a asp-action="Detalle" asp-route-id="@d.Id">@d.Nombre</a></td>
+                        <td class="small text-muted">@d.Descripcion</td>
+                        <td><partial name="_EstadoEsquema" model="d.Estado" /></td>
+                        <td class="text-end">@conteos.GetValueOrDefault(d.Id)</td>
+                        <td class="small text-nowrap">@d.FechaModificacion.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td class="text-end text-nowrap">
+                            <form asp-action="Compilar" asp-route-id="@d.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-primary">Compilar</button>
+                            </form>
+                            <a class="btn btn-sm btn-outline-secondary" asp-action="Detalle" asp-route-id="@d.Id">Ver</a>
+                            <a class="btn btn-sm btn-outline-secondary" asp-action="Editar" asp-route-id="@d.Id">Editar</a>
+                            <a class="btn btn-sm btn-outline-danger" asp-action="Eliminar" asp-route-id="@d.Id">Eliminar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
