@@ -32,4 +32,4 @@ Cinco grupos aplicaron técnicas de compilación a problemas distintos. Un lengu
 - **Byte Wars.** Edita un programa BWL y observa cómo sus instrucciones controlan la nave. [Abrir Byte Wars](https://bytewars.zachrissondev.com/)
 - **MVC DSL.** Generador MVC desde DSL. [Abri MVC DSL](https://grupo-5-mvc-dsl.vercel.app/)
 - **BD DSL.** Transforma un lenguaje DSL en código SQL para generar automáticamente tablas, relaciones y restricciones de bases de datos. [Abri BD DSL](https://esquema-bd.vercel.app/)
-- **Redes DSL.** Traduce un DSL de redes a configuración Cisco IOS y JSON. [Abri Redes DSL](https://dj6qhxkl-5170.use2.devtunnels.ms/)
+- **Redes DSL.** Traduce un DSL de redes a configuración Cisco IOS y JSON. [Abri Redes DSL](https://compiladorredesvercelfinal.vercel.app)
